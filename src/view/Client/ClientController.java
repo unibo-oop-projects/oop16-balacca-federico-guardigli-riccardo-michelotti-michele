@@ -62,6 +62,14 @@ public class ClientController {
             e1.printStackTrace();
         }
         
+        FlowPane flowpane;
+        try {
+            flowpane = FXMLLoader.load(getClass().getResource("../Filterbar/FilterBar.fxml"));
+            client_filterbar.getChildren().add(flowpane);
+        } catch (IOException e1) {
+            e1.printStackTrace();
+        }
+        
         HamburgerBasicCloseTransition transition = new HamburgerBasicCloseTransition(client_hamburger);
         transition.setRate(-1);
         client_hamburger.addEventHandler(MouseEvent.MOUSE_PRESSED,(e)->{
