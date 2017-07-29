@@ -12,9 +12,12 @@ public class Main extends Application {
 	public void start(Stage primaryStage) {
 		try {
 			BorderPane root = (BorderPane)FXMLLoader.load(getClass().getResource("/view/Client/Client.fxml"));
-			Scene scene = new Scene(root,400,400);
+			Scene scene = new Scene(root,800,600);
 			scene.getStylesheets().add(getClass().getResource("/view/Client/Client.css").toExternalForm());
 			primaryStage.setScene(scene);
+			primaryStage.setMinWidth(800);
+			primaryStage.setMinHeight(600);
+			
 			primaryStage.show();
 		} catch(Exception e) {
 			e.printStackTrace();
