@@ -29,7 +29,7 @@
    <top>
       <BorderPane fx:id="client_toppane" prefHeight="49.0" BorderPane.alignment="CENTER">
          <center>
-            <TextField fx:id="client_txtbox" onAction="#client_txtbox_enter" promptText="Cosa vuoi cercare?" BorderPane.alignment="CENTER">
+            <TextField fx:id="client_txtbox" onAction="#client_txtbox_enter" promptText="Search here..." BorderPane.alignment="CENTER">
                <font>
                   <Font size="14.0" />
                </font>
