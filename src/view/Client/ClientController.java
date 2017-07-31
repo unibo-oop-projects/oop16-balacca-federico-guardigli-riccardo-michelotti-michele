@@ -109,7 +109,7 @@ public class ClientController {
         for(int i=0;i<20;i++)
         {
 	        ImageView icon1;
-			icon1 = new ImageView("tshirt.png");
+			icon1 = new ImageView(new Image("tshirt.png",true));
 	        icon1.setCache(true);
 	        icon1.setFitHeight(150);
 	        icon1.setFitWidth(150);
