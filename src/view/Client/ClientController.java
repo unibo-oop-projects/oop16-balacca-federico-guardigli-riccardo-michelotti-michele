@@ -5,13 +5,18 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.transitions.hamburger.HamburgerBasicCloseTransition;
 
 import java.io.IOException;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
@@ -54,6 +59,18 @@ public class ClientController {
     
     @FXML
     void initialize() {
+    	setup_fxmls();
+    	icon_test();
+        
+    }
+    
+    @FXML
+    void client_txtbox_enter(ActionEvent event) {
+    	
+    }
+    
+    void setup_fxmls(){
+    	
         VBox box;
         try {
             box = FXMLLoader.load(getClass().getResource("../Sidebar/Sidebar.fxml"));
@@ -81,12 +98,32 @@ public class ClientController {
             else{        
                 client_drawer.open();
             }
-        });
+        });   
     }
     
-    @FXML
-    void client_txtbox_enter(ActionEvent event) {
+    void icon_test(){
     	
+        client_flowpane.setVgap(10);
+        client_flowpane.setHgap(10);
+        
+        for(int i=0;i<20;i++)
+        {
+	        ImageView icon1;
+			icon1 = new ImageView("tshirt.png");
+	        icon1.setCache(true);
+	        icon1.setFitHeight(150);
+	        icon1.setFitWidth(150);
+	        icon1.setPreserveRatio(true);
+	        icon1.setSmooth(true);
+	        client_flowpane.getChildren().add(icon1);
+	        
+	        icon1.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
+                @Override
+                public void handle(MouseEvent event) {
+                	System.out.println("You clicked");
+                }
+            });
+        }
     }
 	
 }
