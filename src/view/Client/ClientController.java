@@ -5,8 +5,9 @@ import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.transitions.hamburger.HamburgerBasicCloseTransition;
 
 import java.io.IOException;
-import java.net.URISyntaxException;
-import java.net.URL;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Random;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -103,13 +104,23 @@ public class ClientController {
     
     void icon_test(){
     	
+    	List<String> list = new LinkedList<String>();
+    	
+    	list.add("tshirt.png");
+    	list.add("hat.png");
+    	list.add("shoes.png");
+    	list.add("trousers.png");
+    	
+    	Random rand = new Random();
+    	
+    	
         client_flowpane.setVgap(10);
         client_flowpane.setHgap(10);
         
-        for(int i=0;i<20;i++)
+        for(int i=0;i<40;i++)
         {
 	        ImageView icon1;
-			icon1 = new ImageView(new Image("tshirt.png",true));
+			icon1 = new ImageView(new Image(list.get(rand.nextInt(list.size())),true));
 	        icon1.setCache(true);
 	        icon1.setFitHeight(150);
 	        icon1.setFitWidth(150);
