@@ -13,6 +13,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
@@ -114,11 +115,12 @@ public class ClientController {
     	Random rand = new Random();
     	
     	
-        client_flowpane.setVgap(10);
-        client_flowpane.setHgap(10);
+        client_flowpane.setVgap(20);
+        client_flowpane.setHgap(20);
         
         for(int i=0;i<40;i++)
         {
+        	
 	        ImageView icon1;
 			icon1 = new ImageView(new Image(list.get(rand.nextInt(list.size())),true));
 	        icon1.setCache(true);
@@ -126,9 +128,14 @@ public class ClientController {
 	        icon1.setFitWidth(150);
 	        icon1.setPreserveRatio(true);
 	        icon1.setSmooth(true);
-	        client_flowpane.getChildren().add(icon1);
 	        
-	        icon1.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
+	        Label label = new Label("NOME PRODOTTO\nPREZZO PRODOTTO");
+	        label.setGraphic(icon1);
+	        label.setContentDisplay(ContentDisplay.TOP);
+	        
+	        client_flowpane.getChildren().add(label);
+	        
+	        label.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
                 @Override
                 public void handle(MouseEvent event) {
                 	System.out.println("You clicked");
