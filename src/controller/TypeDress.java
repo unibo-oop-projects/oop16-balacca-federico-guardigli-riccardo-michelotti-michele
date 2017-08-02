@@ -1,5 +1,10 @@
 package controller;
 
-public enum TypeDress {
+public enum TypeDress { 
+	
+	JERSEY, TSHIRT, UNDERSHIRT, TROUSERS,
+	JEANS, SKIRT, LONGSKIRT, UNDERWEAR_WOMAN,
+	JACKET,UNDERWEAR_MAN, HAT, SCARF,
+	SHOES, BOOTS, SANDALS, FLIP_FLOP
 
 }

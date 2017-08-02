@@ -8,15 +8,39 @@ import model.Garment;
 
 public class SearchImpl implements Search {
 	
-	List<Garment> SearchList = new ArrayList<>();
 
 	@Override
 	public List<Garment> searchByType(List<Garment> list, TypeDress typeDress) {
 		
 		
-		this.SearchList = list.stream().filter(x -> x.getTypeDress() == typeDress).collect(Collectors.toList());
+		 return  list.stream().filter(x -> x.getTypeDress() == typeDress).collect(Collectors.toList());
 		
-		return this.SearchList;
+		
+	}
+
+
+	@Override
+	public List<Garment> searchByDiscount(List<Garment> list, boolean discount) {
+		
+		
+		
+		return list.stream().filter(x -> x.getDiscount() == discount).collect(Collectors.toList());
+	}
+
+
+	@Override
+	public List<Garment> searchByBrand(List<Garment> list, String brand) {
+		
+	    return list.stream().filter(x -> x.getBrand() == brand).collect(Collectors.toList());;
+	    
+	}
+
+
+	@Override
+	public List<Garment> searchByName(List<Garment> list, String name) {
+		
+		return list.stream().filter(x -> x.getName() == name).collect(Collectors.toList());;
+	
 	}
 
 }
