@@ -81,10 +81,10 @@ public class ClientController {
             e1.printStackTrace();
         }
         
-        FlowPane flowpane;
+        BorderPane borderpane;
         try {
-            flowpane = FXMLLoader.load(getClass().getResource("../Filterbar/FilterBar.fxml"));
-            client_filterbar.getChildren().add(flowpane);
+            borderpane = FXMLLoader.load(getClass().getResource("../Filterbar/FilterBar.fxml"));
+            client_filterbar.getChildren().add(borderpane);
         } catch (IOException e1) {
             e1.printStackTrace();
         }
