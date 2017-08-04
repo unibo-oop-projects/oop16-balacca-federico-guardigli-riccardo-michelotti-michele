@@ -43,6 +43,8 @@ public class FilterBarController {
 
     @FXML
     void initialize() {
+    	sld_pricerange.setLowValue(10);
+    	sld_pricerange.setHighValue(50);
     	chb_filtertype.getItems().setAll(TypeDress.values());
     }
 }

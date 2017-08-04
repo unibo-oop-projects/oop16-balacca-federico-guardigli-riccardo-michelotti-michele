@@ -51,7 +51,7 @@
                   <Font size="18.0" />
                </font>
             </Label>
-            <RangeSlider fx:id="sld_pricerange" highValue="60.0" highValueChanging="true" lowValue="20.0" lowValueChanging="true" majorTickUnit="10.0" max="100.0" min="10.0" minorTickCount="0" prefHeight="36.0" prefWidth="168.0" showTickLabels="true" />
+            <RangeSlider fx:id="sld_pricerange" majorTickUnit="10.0" max="100.0" min="10.0" minorTickCount="0" prefHeight="36.0" prefWidth="168.0" showTickLabels="true" />
             <JFXCheckBox fx:id="ckb_sale" alignment="CENTER" text="Is on sale?">
                <font>
                   <Font size="18.0" />
