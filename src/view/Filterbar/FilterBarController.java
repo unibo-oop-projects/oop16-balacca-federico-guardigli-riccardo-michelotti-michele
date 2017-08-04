@@ -11,8 +11,13 @@ import com.jfoenix.controls.JFXToggleButton;
 
 import controller.TypeDress;
 import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Insets;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.FlowPane;
 
 public class FilterBarController {
 
@@ -21,7 +26,9 @@ public class FilterBarController {
 
     @FXML
     private URL location;
-
+    
+    @FXML
+    private FlowPane flp_advancedfilters;
 
     @FXML
     private RangeSlider sld_pricerange;
@@ -40,6 +47,17 @@ public class FilterBarController {
 
     @FXML
     private JFXToggleButton tgl_filters;
+    
+    @FXML
+    void ToggleFilters(MouseEvent event) {
+    	if(!flp_advancedfilters.isDisabled()){
+    		flp_advancedfilters.setDisable(true);
+    	}
+    	else{
+    		flp_advancedfilters.setDisable(false);
+    		
+    	}
+    }
 
     @FXML
     void initialize() {

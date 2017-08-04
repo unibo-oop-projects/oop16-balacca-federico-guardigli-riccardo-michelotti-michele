@@ -20,7 +20,7 @@
                </font>
             </Label>
             <JFXComboBox fx:id="chb_filtertype" labelFloat="true" />
-            <JFXToggleButton fx:id="tgl_filters" graphicTextGap="2.0" text="Filters">
+            <JFXToggleButton fx:id="tgl_filters" graphicTextGap="2.0" onMouseClicked="#ToggleFilters" selected="true" text="Filters">
                <font>
                   <Font size="18.0" />
                </font>
@@ -32,7 +32,7 @@
       </FlowPane>
    </top>
    <center>
-      <FlowPane hgap="10.0" prefWidth="773.0" prefWrapLength="500.0" vgap="10.0" BorderPane.alignment="CENTER">
+      <FlowPane fx:id="flp_advancedfilters" hgap="10.0" prefWidth="773.0" prefWrapLength="500.0" vgap="10.0" BorderPane.alignment="CENTER">
          <children>
             <Label alignment="CENTER" text="Choose brand">
                <font>
