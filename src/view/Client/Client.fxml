@@ -23,7 +23,10 @@
    <bottom>
    </bottom>
    <left>
-      <JFXDrawer fx:id="client_drawer" defaultDrawerSize="190.0" overLayVisible="false" BorderPane.alignment="CENTER" />
+      <JFXDrawer fx:id="client_drawer" defaultDrawerSize="190.0" overLayVisible="false" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets top="10.0" />
+         </BorderPane.margin></JFXDrawer>
    </left>
    <top>
       <BorderPane fx:id="client_toppane" prefHeight="49.0" BorderPane.alignment="CENTER">
