@@ -2,10 +2,9 @@
 
 <?import com.jfoenix.controls.JFXDrawer?>
 <?import com.jfoenix.controls.JFXHamburger?>
+<?import com.jfoenix.controls.JFXTextField?>
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.text.Font?>
@@ -24,25 +23,18 @@
    <bottom>
    </bottom>
    <left>
-      <JFXDrawer fx:id="client_drawer" defaultDrawerSize="190.0" overLayVisible="false" BorderPane.alignment="CENTER" />
+      <JFXDrawer fx:id="client_drawer" defaultDrawerSize="190.0" overLayVisible="false" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets top="10.0" />
+         </BorderPane.margin></JFXDrawer>
    </left>
    <top>
       <BorderPane fx:id="client_toppane" prefHeight="49.0" BorderPane.alignment="CENTER">
-         <center>
-            <TextField fx:id="client_txtbox" onAction="#client_txtbox_enter" promptText="Search here..." BorderPane.alignment="CENTER">
-               <font>
-                  <Font size="14.0" />
-               </font>
-               <BorderPane.margin>
-                  <Insets left="10.0" />
-               </BorderPane.margin>
-               <cursor>
-                  <Cursor fx:constant="TEXT" />
-               </cursor>
-            </TextField>
-         </center>
          <left>
-            <JFXHamburger fx:id="client_hamburger" prefHeight="86.0" prefWidth="30.0" BorderPane.alignment="CENTER" />
+            <JFXHamburger fx:id="client_hamburger" prefHeight="86.0" prefWidth="30.0" BorderPane.alignment="CENTER">
+               <BorderPane.margin>
+                  <Insets top="5.0" />
+               </BorderPane.margin></JFXHamburger>
          </left>
          <padding>
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
@@ -50,6 +42,19 @@
          <bottom>
             <FlowPane fx:id="client_filterbar" BorderPane.alignment="CENTER" />
          </bottom>
+         <center>
+            <JFXTextField fx:id="client_txtbox" labelFloat="true" promptText="Search here..." BorderPane.alignment="CENTER">
+               <font>
+                  <Font size="14.0" />
+               </font>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <BorderPane.margin>
+                  <Insets left="10.0" top="5.0" />
+               </BorderPane.margin>
+            </JFXTextField>
+         </center>
       </BorderPane>
    </top>
    <padding>

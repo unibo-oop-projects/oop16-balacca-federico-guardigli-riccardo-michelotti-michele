@@ -2,6 +2,7 @@ package view.Client;
 
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
+import com.jfoenix.controls.JFXTextField;
 import com.jfoenix.transitions.hamburger.HamburgerBasicCloseTransition;
 
 import java.io.IOException;
@@ -43,7 +44,7 @@ public class ClientController {
     private BorderPane client_toppane;
 
     @FXML
-    private TextField client_txtbox;
+    private JFXTextField client_txtbox;
 
     @FXML
     private JFXHamburger client_hamburger;
