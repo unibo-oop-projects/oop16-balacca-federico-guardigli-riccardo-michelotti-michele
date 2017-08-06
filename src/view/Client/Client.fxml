@@ -43,7 +43,7 @@
             <FlowPane fx:id="client_filterbar" BorderPane.alignment="CENTER" />
          </bottom>
          <center>
-            <JFXTextField fx:id="client_txtbox" labelFloat="true" promptText="Search here..." BorderPane.alignment="CENTER">
+            <JFXTextField fx:id="client_txtbox" labelFloat="true" onAction="#Search" promptText="Search here..." BorderPane.alignment="CENTER">
                <font>
                   <Font size="14.0" />
                </font>

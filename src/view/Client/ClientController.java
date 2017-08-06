@@ -68,7 +68,7 @@ public class ClientController {
     }
     
     @FXML
-    void client_txtbox_enter(ActionEvent event) {
+    void Search(ActionEvent event) {
     	
     }
     
