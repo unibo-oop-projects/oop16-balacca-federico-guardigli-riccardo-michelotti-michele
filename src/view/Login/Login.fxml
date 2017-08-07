@@ -7,20 +7,23 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
-
+<?import javafx.scene.text.Font?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.Login.LoginController">
    <center>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" fillWidth="false" prefHeight="200.0" prefWidth="100.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
             <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="avatar.png" />
                </image>
             </ImageView>
-            <JFXTextField alignment="CENTER" labelFloat="true" promptText="Username" />
-            <JFXPasswordField alignment="CENTER" labelFloat="true" promptText="Password" />
-            <JFXButton text="Login" />
+            <JFXTextField alignment="CENTER" labelFloat="true" prefColumnCount="14" promptText="Username" />
+            <JFXPasswordField alignment="CENTER" labelFloat="true" prefColumnCount="14" promptText="Password" />
+            <JFXButton fx:id="btn_login" buttonType="RAISED" onMouseClicked="#Login" ripplerFill="LIME" text="Login">
+               <font>
+                  <Font size="14.0" />
+               </font></JFXButton>
          </children>
       </VBox>
    </center>
