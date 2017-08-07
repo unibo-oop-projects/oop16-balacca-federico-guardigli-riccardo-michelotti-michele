@@ -33,6 +33,9 @@ public class ClientController {
     
     @FXML
     private BorderPane client_container;
+    
+    @FXML
+    private VBox vbox_menu;
 
     @FXML
     private ScrollPane client_scrollpane;
@@ -76,8 +79,8 @@ public class ClientController {
     	
         VBox box;
         try {
-            box = FXMLLoader.load(getClass().getResource("../Sidebar/Sidebar.fxml"));
-            client_drawer.setSidePane(box);
+            box = FXMLLoader.load(getClass().getResource("../Menu/Menu.fxml"));
+            vbox_menu.getChildren().setAll(box);
         } catch (IOException e1) {
             e1.printStackTrace();
         }
@@ -88,20 +91,7 @@ public class ClientController {
             client_filterbar.getChildren().add(borderpane);
         } catch (IOException e1) {
             e1.printStackTrace();
-        }
-        
-        HamburgerBasicCloseTransition transition = new HamburgerBasicCloseTransition(client_hamburger);
-        transition.setRate(-1);
-        client_hamburger.addEventHandler(MouseEvent.MOUSE_PRESSED,(e)->{
-            transition.setRate(transition.getRate()*-1);
-            transition.play();
-            if(client_drawer.isShown()){
-                client_drawer.close();
-            }
-            else{        
-                client_drawer.open();
-            }
-        });   
+        }  
     }
     
     void icon_test(){
