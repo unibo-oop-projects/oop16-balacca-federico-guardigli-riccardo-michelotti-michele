@@ -6,9 +6,11 @@ public class GarmentImpl implements Garment{
 	private Double price;
 	private String brand;
 	private Integer discount;
+	private Integer shelfN;
 	
 	public GarmentImpl(String name, Double price, String brand, Integer discount) {
 		// TODO Auto-generated constructor stub
+		super();
 		this.name=name;
 		this.price=price;
 		this.brand=brand;
@@ -49,6 +51,18 @@ public class GarmentImpl implements Garment{
 	public void setPrice(Double fPrice) {
 		// TODO Auto-generated method stub
 		this.price=fPrice;
+	}
+
+	@Override
+	public void setShelfNum(Integer nShelf) {
+		// TODO Auto-generated method stub
+		this.shelfN=nShelf;
+	}
+
+	@Override
+	public Integer getShelfNum() {
+		// TODO Auto-generated method stub
+		return this.shelfN;
 	}
 
 }

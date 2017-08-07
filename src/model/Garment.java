@@ -8,5 +8,7 @@ public interface Garment {
 	public Integer getDiscount(); //getSconto
 	public void setDiscount(Integer n);
 	public void setPrice(Double fPrice);
+	public void setShelfNum(Integer nShelf);
+	public Integer getShelfNum();
 
 }
