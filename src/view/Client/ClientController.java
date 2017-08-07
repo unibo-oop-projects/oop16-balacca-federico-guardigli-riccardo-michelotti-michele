@@ -77,13 +77,7 @@ public class ClientController {
     
     void setup_fxmls(){
     	
-        VBox box;
-        try {
-            box = FXMLLoader.load(getClass().getResource("../Menu/Menu.fxml"));
-            vbox_menu.getChildren().setAll(box);
-        } catch (IOException e1) {
-            e1.printStackTrace();
-        }
+    	view.utils.Utils.LoadSidebar(vbox_menu);
         
         BorderPane borderpane;
         try {

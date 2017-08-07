@@ -4,6 +4,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
 
 public class AdminController {
 
@@ -24,6 +25,9 @@ public class AdminController {
 
     @FXML
     private JFXButton btn_RemoveGarment;
+    
+    @FXML
+    private VBox vbox_menu;
 
     @FXML
     void AddGarment(MouseEvent event) {
@@ -47,6 +51,7 @@ public class AdminController {
 
     @FXML
     void initialize() {
+    	view.utils.Utils.LoadSidebar(vbox_menu);
 
     }
 }
