@@ -10,7 +10,7 @@ public  class SearchImpl {
 	
 
 
-	public static List<Garment> searchByType(List<Garment> list, TypeDress typeDress) {
+	public static List<Garment> searchByType(final List<Garment> list, final TypeDress typeDress) {
 		
 		
 		 return  list.stream().filter(x -> x.getTypeDress() == typeDress).collect(Collectors.toList());
@@ -20,7 +20,7 @@ public  class SearchImpl {
 
 
 	
-	public static List<Garment> searchByDiscount(List<Garment> list, boolean discount) {
+	public static List<Garment> searchByDiscount(final List<Garment> list, final boolean discount) {
 		
 		
 		
@@ -29,7 +29,7 @@ public  class SearchImpl {
 
 
 	
-	public static List<Garment> searchByBrand(List<Garment> list, String brand) {
+	public static List<Garment> searchByBrand(final List<Garment> list, final String brand) {
 		
 	    return list.stream().filter(x -> x.getBrand() == brand).collect(Collectors.toList());;
 	    
@@ -37,10 +37,15 @@ public  class SearchImpl {
 
 
 	
-	public static List<Garment> searchByName(List<Garment> list, String name) {
+	public static List<Garment> searchByName(final List<Garment> list, final String name) {
 		
-		return list.stream().filter(x -> x.getName() == name).collect(Collectors.toList());;
+		return list.stream().filter(x -> x.getName() == name).collect(Collectors.toList());
 	
+	}
+	
+	public static List<Garment> searchByPrice(final List<Garment> list, final int min, final int max) {
+		
+		return list.stream().filter(x -> x.getPrice() >= min).filter(x-> x.getPrice() <= max).collect(Collectors.toList());
 	}
 
 }
