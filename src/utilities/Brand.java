@@ -1,6 +1,5 @@
 package utilities;
 
-public interface Brand {
-	ADIDAS, NIKE, 
+public enum Brand {
 
 }
