@@ -1,6 +1,6 @@
 package utilities;
 
 public enum DressSize {
-	S, M, L, XL, XXL, NOONE
+	S, M, L, XL, XXL, NONE
 
 }
