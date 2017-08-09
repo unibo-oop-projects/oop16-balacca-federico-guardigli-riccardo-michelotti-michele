@@ -28,6 +28,7 @@ public class LoginController {
 
     @FXML
     void Login(MouseEvent event) {
+    	view.utils.Utils.ChangeFxml(btn_login, "/view/Admin/Admin.fxml");
 
     }
 
