@@ -20,7 +20,6 @@ public final class Utils {
 		    stage.setScene(scene);
 		    stage.show();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
     }
@@ -28,7 +27,7 @@ public final class Utils {
 	public final static void LoadSidebar(Node menu){
         VBox box;
         try {
-            box = FXMLLoader.load(view.utils.Utils.class.getResource("../Menu/Menu.fxml"));
+            box = FXMLLoader.load(view.utils.Utils.class.getResource("/view/Menu/Menu.fxml"));
             ((Pane) menu).getChildren().setAll(box);
         } catch (IOException e1) {
             e1.printStackTrace();
