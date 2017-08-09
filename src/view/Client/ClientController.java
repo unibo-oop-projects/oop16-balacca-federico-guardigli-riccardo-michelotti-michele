@@ -1,5 +1,6 @@
 package view.Client;
 
+import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXTextField;
@@ -64,6 +65,9 @@ public class ClientController {
     private FlowPane client_flowpane;
     
     @FXML
+    private JFXButton btn_voice;
+    
+    @FXML
     void initialize() {
     	setup_fxmls();
     	icon_test();
@@ -72,6 +76,11 @@ public class ClientController {
     
     @FXML
     void Search(ActionEvent event) {
+    	
+    }
+    
+    @FXML
+    void StartVoice(MouseEvent event) {
     	
     }
     

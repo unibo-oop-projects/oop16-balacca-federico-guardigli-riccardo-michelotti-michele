@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.jfoenix.controls.JFXButton?>
 <?import com.jfoenix.controls.JFXTextField?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.ScrollPane?>
@@ -8,6 +9,7 @@
 <?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import org.controlsfx.glyphfont.Glyph?>
 
 <AnchorPane focusTraversable="true" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.Client.ClientController">
    <children>
@@ -48,6 +50,12 @@
                <BorderPane.margin>
                   <Insets />
                </BorderPane.margin>
+               <right>
+                  <JFXButton fx:id="btn_voice" buttonType="RAISED" onMouseClicked="#StartVoice" ripplerFill="LIME" BorderPane.alignment="CENTER" />
+               		<graphic>
+               		<Glyph fontFamily="FontAwesome" icon="MICROPHONE"/> 
+               		</graphic>
+               </right>
             </BorderPane>
          </top>
       </BorderPane>
