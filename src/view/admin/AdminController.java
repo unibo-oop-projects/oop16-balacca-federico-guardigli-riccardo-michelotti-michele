@@ -31,12 +31,12 @@ public class AdminController {
 
     @FXML
     void AddGarment(MouseEvent event) {
-
+    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/itemdetails/Itemdetails.fxml");
     }
 
     @FXML
     void ChangeGarment(MouseEvent event) {
-
+    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml");
     }
 
     @FXML
@@ -46,7 +46,7 @@ public class AdminController {
 
     @FXML
     void RemoveGarment(MouseEvent event) {
-
+    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml");
     }
 
     @FXML
