@@ -129,7 +129,7 @@ public class ClientController {
 	        label.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
                 @Override
                 public void handle(MouseEvent event) {
-                	System.out.println("You clicked");
+                	view.utils.Utils.NewWindow();
                 }
             });
         }

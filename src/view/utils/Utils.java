@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 public final class Utils {
 	
@@ -23,6 +24,20 @@ public final class Utils {
 			e.printStackTrace();
 		}
     }
+	
+	public final static void NewWindow(){
+		try {
+        	FXMLLoader fxmlLoader = new FXMLLoader(view.utils.Utils.class.getResource("/view/itemdetails/itemdetails.fxml"));
+            Parent root1 = (Parent) fxmlLoader.load();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root1));  
+            stage.resizableProperty().setValue(Boolean.FALSE);
+            stage.show();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
 	
 	public final static void LoadSidebar(Node menu){
         VBox box;
