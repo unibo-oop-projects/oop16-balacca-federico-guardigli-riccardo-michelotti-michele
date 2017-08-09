@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
@@ -44,64 +44,57 @@
             </BorderPane>
          </top>
          <center>
-            <FlowPane alignment="CENTER" columnHalignment="CENTER" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <FlowPane alignment="CENTER" columnHalignment="CENTER" BorderPane.alignment="CENTER">
                <children>
-                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                  <VBox spacing="10.0">
                      <children>
-                        <Label text="Nome :">
+                        <Label text="Name :">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <Label text="Prezzo :">
+                        <Label text="Price :">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <Label text="Taglia :">
+                        <Label text="Size :">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <Label text="Colore :">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                        </Label>
-                        <Label text="Label">
+                        <Label text="Color :">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
                      </children></VBox>
-                  <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                  <VBox spacing="10.0">
                      <children>
-                        <Label text="Label">
+                        <Label fx:id="lbl_name" text="Label">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <Label text="Label">
+                        <Label fx:id="lbl_price" text="Label">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <Label text="Label">
+                        <Label fx:id="lbl_size" text="Label">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <Label text="Label">
+                        <Label fx:id="lbl_color" text="Label">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </Label>
-                        <Label text="Label">
-                           <font>
-                              <Font size="18.0" />
-                           </font>
-                        </Label>
-                     </children></VBox>
+                     </children>
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding></VBox>
                </children>
             </FlowPane>
          </center>
