@@ -1,11 +1,9 @@
-package view.Client;
+package view.client;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXTextField;
-import com.jfoenix.transitions.hamburger.HamburgerBasicCloseTransition;
-
 import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
@@ -18,7 +16,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -90,7 +87,7 @@ public class ClientController {
         
         BorderPane borderpane;
         try {
-            borderpane = FXMLLoader.load(getClass().getResource("../Filterbar/FilterBar.fxml"));
+            borderpane = FXMLLoader.load(getClass().getResource("/view/filterbar/FilterBar.fxml"));
             client_filterbar.getChildren().add(borderpane);
         } catch (IOException e1) {
             e1.printStackTrace();

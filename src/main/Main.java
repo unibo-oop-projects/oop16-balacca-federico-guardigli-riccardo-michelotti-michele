@@ -12,9 +12,9 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			AnchorPane root = (AnchorPane)FXMLLoader.load(getClass().getResource("/view/Client/Client.fxml"));
+			AnchorPane root = (AnchorPane)FXMLLoader.load(getClass().getResource("/view/client/Client.fxml"));
 			Scene scene = new Scene(root,800,600);
-			scene.getStylesheets().add(getClass().getResource("/view/Client/Client.css").toExternalForm());
+			scene.getStylesheets().add(getClass().getResource("/view/client/Client.css").toExternalForm());
 			primaryStage.setScene(scene);
 			primaryStage.setMinWidth(800);
 			primaryStage.setMinHeight(600);

@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.Sidebar.SidebarController">
+<VBox style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.sidebar.SidebarController">
    <children>
       <JFXButton fx:id="btn_menu" buttonType="RAISED" onAction="#OpenMenu" onMouseClicked="#OpenAdmin" prefHeight="74.0" prefWidth="213.0" ripplerFill="LIME" style="-fx-background-color: #f1f1f1;" text="Main&#10;Menu" textAlignment="CENTER" wrapText="true">
          <font>

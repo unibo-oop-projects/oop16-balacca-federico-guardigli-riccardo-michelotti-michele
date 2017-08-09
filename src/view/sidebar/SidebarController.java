@@ -1,4 +1,4 @@
-package view.Sidebar;
+package view.sidebar;
 
 import java.io.IOException;
 
@@ -47,18 +47,18 @@ public class SidebarController {
 
     @FXML
     void OpenAdmin(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_about,"/view/Login/Login.fxml");
+    	view.utils.Utils.ChangeFxml(btn_about,"/view/login/Login.fxml");
 
     }
     
     @FXML
     void OpenMenu(ActionEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_about,"/view/Client/Client.fxml");
+    	view.utils.Utils.ChangeFxml(btn_about,"/view/client/Client.fxml");
     }
 
     @FXML
     void OpenSettings(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_about,"/view/Itemdetails/Itemdetails.fxml");
+    	view.utils.Utils.ChangeFxml(btn_about,"/view/itemdetails/Itemdetails.fxml");
 
     }
     

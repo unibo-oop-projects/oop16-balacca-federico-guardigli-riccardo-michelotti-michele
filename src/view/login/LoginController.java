@@ -1,4 +1,4 @@
-package view.Login;
+package view.login;
 
 import java.io.IOException;
 import java.net.URL;
@@ -28,7 +28,7 @@ public class LoginController {
 
     @FXML
     void Login(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_login, "/view/Admin/Admin.fxml");
+    	view.utils.Utils.ChangeFxml(btn_login, "/view/admin/Admin.fxml");
 
     }
 

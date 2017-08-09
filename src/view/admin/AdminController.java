@@ -1,4 +1,4 @@
-package view.Admin;
+package view.admin;
 import com.jfoenix.controls.JFXButton;
 import java.net.URL;
 import java.util.ResourceBundle;
