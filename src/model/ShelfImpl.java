@@ -1,8 +1,9 @@
 package model;
 
+import java.io.Serializable;
 import java.util.List;
 
-public class ShelfImpl implements Shelf{
+public class ShelfImpl implements Shelf, Serializable{
 	
 	private int progressiveNum;
 	private int[][] pos;

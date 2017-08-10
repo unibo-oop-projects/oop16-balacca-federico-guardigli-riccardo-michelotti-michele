@@ -20,7 +20,7 @@ public  class SearchImpl {
 
 
 	
-	public static List<Garment> searchByDiscount(final List<Garment> list, final boolean discount) {
+	public static List<Garment> searchByDiscount(final List<Garment> list, final Integer discount) {
 		
 		
 		
@@ -31,7 +31,7 @@ public  class SearchImpl {
 	
 	public static List<Garment> searchByBrand(final List<Garment> list, final String brand) {
 		
-	    return list.stream().filter(x -> x.getBrand() == brand).collect(Collectors.toList());;
+	    return list.stream().filter(x -> x.getBrand() == brand).collect(Collectors.toList());
 	    
 	}
 

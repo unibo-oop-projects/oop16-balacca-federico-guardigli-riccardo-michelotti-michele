@@ -1,20 +1,27 @@
 package model;
 
+import utilities.TypeDress;
+
 public class GarmentImpl implements Garment{
 	
 	private String name;
 	private Double price;
 	private String brand;
-	private Integer discount;
+	private boolean discount;
 	private Integer shelfN;
+	private TypeDress type;
+	private String URI;
 	
-	public GarmentImpl(String name, Double price, String brand, Integer discount) {
+	public GarmentImpl(String name, Double price, String brand, boolean discount, Integer shelfN, TypeDress type, String URI) {
 		// TODO Auto-generated constructor stub
 		super();
 		this.name=name;
 		this.price=price;
 		this.brand=brand;
 		this.discount=discount;
+		this.shelfN=shelfN;
+		this.type=type;
+		this.URI=URI;
 	}
 
 	@Override
@@ -36,15 +43,15 @@ public class GarmentImpl implements Garment{
 	}
 
 	@Override
-	public Integer getDiscount() {
+	public Boolean getDiscount() {
 		// TODO Auto-generated method stub
 		return discount;
 	}
 
 	@Override
-	public void setDiscount(Integer n) {
+	public void setDiscount(Boolean b) {
 		// TODO Auto-generated method stub
-		this.discount=n;
+		this.discount=b;
 	}
 
 	@Override
@@ -63,6 +70,24 @@ public class GarmentImpl implements Garment{
 	public Integer getShelfNum() {
 		// TODO Auto-generated method stub
 		return this.shelfN;
+	}
+
+	@Override
+	public TypeDress getTypeDress() {
+		// TODO Auto-generated method stub
+		return this.type;
+	}
+
+	@Override
+	public void setPhoto(String path) {
+		// TODO Auto-generated method stub
+		this.URI=path;
+	}
+
+	@Override
+	public String getPhoto() {
+		// TODO Auto-generated method stub
+		return this.URI;
 	}
 
 }

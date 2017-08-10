@@ -2,17 +2,19 @@ package model;
 
 import java.io.Serializable;
 
+import utilities.TypeDress;
+
 public class ShoesImpl extends GarmentImpl implements Serializable {
 	
-	Character size;
+	private int size;
 
-	public ShoesImpl(String name, Double price, String brand, Integer discount, Character size) {
-		super(name, price, brand, discount);
+	public ShoesImpl(String name, Double price, String brand, Boolean discount, Integer size, Integer shelfN, TypeDress type, String URI) {
+		super(name, price, brand, discount, shelfN, type, URI);
 		this.size=size;
 		// TODO Auto-generated constructor stub
 	}
 
-	public Character getSize() {
+	public Integer getSize() {
 		// TODO Auto-generated method stub
 		return size;
 	}

@@ -1,14 +1,19 @@
 package model;
 
+import utilities.TypeDress;
+
 public interface Garment {
 	
 	public String getName();
 	public Double getPrice();
 	public String getBrand();
-	public Integer getDiscount(); //getSconto
-	public void setDiscount(Integer n);
+	public Boolean getDiscount(); //getSconto
+	public void setDiscount(Boolean b);
 	public void setPrice(Double fPrice);
 	public void setShelfNum(Integer nShelf);
 	public Integer getShelfNum();
+	public TypeDress getTypeDress();
+	public void setPhoto(String path);
+	public String getPhoto();
 
 }
