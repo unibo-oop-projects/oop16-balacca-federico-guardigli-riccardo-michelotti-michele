@@ -47,7 +47,7 @@ public class ItemdetailsController {
     @FXML
     private VBox vbox_menu;
     
-    Boolean Admin=false;
+    private Boolean Admin=false;
 
     @FXML
     void initialize() {
