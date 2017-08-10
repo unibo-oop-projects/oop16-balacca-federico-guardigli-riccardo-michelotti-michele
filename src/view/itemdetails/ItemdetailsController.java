@@ -1,7 +1,15 @@
 package view.itemdetails;
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXTextField;
+
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 
 public class ItemdetailsController {
@@ -11,13 +19,81 @@ public class ItemdetailsController {
 
     @FXML
     private URL location;
+    
+    @FXML
+    private BorderPane borderpane_itemdetail;
+    
+    @FXML
+    private ImageView img_item;
+
+    @FXML
+    private Label lbl_title;
+
+    @FXML
+    private JFXTextField txt_name;
+
+    @FXML
+    private JFXTextField txt_price;
+
+    @FXML
+    private JFXTextField txt_size;
+
+    @FXML
+    private JFXTextField txt_color;
+    
+    @FXML
+    private JFXButton btn_form;
 
     @FXML
     private VBox vbox_menu;
+    
+    Boolean Admin=false;
 
     @FXML
     void initialize() {
-    	view.utils.Utils.LoadSidebar(vbox_menu);
+    	if(Admin) {
+    		IsAdmin();
+    	}
+    }
+    
+    @FXML
+    void SendForm(MouseEvent event) {
 
     }
+    
+    void IsAdmin(){
+    	txt_name.setEditable(true);
+    	txt_price.setEditable(true);
+    	txt_size.setEditable(true);
+    	txt_color.setEditable(true);
+    	btn_form.setOpacity(1);
+    	btn_form.setDisable(false);
+    	
+    }
+
+    //TODO Set image
+
+	public void setLbl_title(String title) {
+		this.lbl_title.setText(title);
+	}
+
+	public void setTxt_name(String name) {
+		this.txt_name.setText(name);
+	}
+
+	public void setTxt_price(String price) {
+		this.txt_price.setText(price);
+	}
+
+	public void setTxt_size(String size) {
+		this.txt_size.setText(size);
+	}
+
+	public void setTxt_color(String color) {
+		this.txt_color.setText(color);
+	}
+
+	public void setAdmin(Boolean admin) {
+		Admin = admin;
+	}
 }
