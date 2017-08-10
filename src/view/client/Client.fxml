@@ -51,7 +51,7 @@
                   <Insets />
                </BorderPane.margin>
                <right>
-                  <JFXButton fx:id="btn_voice" buttonType="RAISED" onMouseClicked="#StartVoice" ripplerFill="LIME" BorderPane.alignment="CENTER" />
+                  <JFXButton fx:id="btn_voice" buttonType="RAISED" onMouseClicked="#StartVoice" ripplerFill="LIME" text="START VOICE" BorderPane.alignment="CENTER" />
                </right>
                <top>
                   <Label fx:id="lbl_title" BorderPane.alignment="CENTER">
