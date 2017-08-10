@@ -73,7 +73,7 @@ public class ClientController {
     @FXML
     private JFXButton btn_voice;
     
-    private Boolean Admin=true;
+    private Boolean Admin=false;
     
     private int mode=0; // 0=delete 1=modify 
     
