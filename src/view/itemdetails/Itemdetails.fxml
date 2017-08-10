@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.itemdetails.ItemdetailsController">
+   <children>
+      <BorderPane fx:id="borderpane_itemdetail" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <top>
+            <BorderPane BorderPane.alignment="CENTER">
+               <top>
+                  <Label fx:id="lbl_title" text="Item detail" BorderPane.alignment="CENTER">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+               </top>
+               <center>
+                  <FlowPane alignment="CENTER" hgap="10.0" BorderPane.alignment="CENTER">
+                     <children>
+                        <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="tshirt.png" />
+                           </image>
+                        </ImageView>
+                        <Label text="SHOP MAP PLACEHOLDER">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <padding>
+                        <Insets top="10.0" />
+                     </padding>
+                  </FlowPane>
+               </center>
+            </BorderPane>
+         </top>
+         <center>
+            <FlowPane alignment="CENTER" columnHalignment="CENTER" prefWidth="400.0" BorderPane.alignment="CENTER">
+               <children>
+                  <VBox spacing="20.0">
+                     <children>
+                        <Label text="Name :">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                        <Label text="Price :">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                        <Label text="Size :">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                        <Label text="Color :">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                     </children></VBox>
+                  <VBox spacing="10.0">
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding>
+                     <children>
+                        <JFXTextField fx:id="txt_name" editable="false">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </JFXTextField>
+                        <JFXTextField fx:id="txt_price" editable="false">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </JFXTextField>
+                        <JFXTextField fx:id="txt_size" editable="false">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </JFXTextField>
+                        <JFXTextField fx:id="txt_color" editable="false" prefWidth="185.0">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </JFXTextField>
+                     </children></VBox>
+               </children>
+            </FlowPane>
+         </center>
+         <bottom>
+            <JFXButton fx:id="btn_form" buttonType="RAISED" disable="true" onMouseClicked="#SendForm" opacity="0.0" ripplerFill="LIME" style="-fx-background-color: #f1f1f1;" text="OK" BorderPane.alignment="CENTER">
+               <font>
+                  <Font size="18.0" />
+               </font>
+               <BorderPane.margin>
+                  <Insets top="10.0" />
+               </BorderPane.margin>
+            </JFXButton>
+         </bottom>
+      </BorderPane>
+      <VBox fx:id="vbox_menu" pickOnBounds="false" AnchorPane.leftAnchor="5.0" AnchorPane.topAnchor="20.0" />
+   </children>
+</AnchorPane>

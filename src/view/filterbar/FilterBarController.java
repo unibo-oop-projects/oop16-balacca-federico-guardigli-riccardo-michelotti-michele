@@ -1,4 +1,4 @@
-package view.Filterbar;
+package view.filterbar;
 
 import java.net.URL;
 import java.util.ResourceBundle;
