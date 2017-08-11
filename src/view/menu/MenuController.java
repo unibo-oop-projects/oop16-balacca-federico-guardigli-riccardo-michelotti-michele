@@ -31,7 +31,7 @@ public class MenuController {
     	
         VBox box;
         try {
-            box = FXMLLoader.load(getClass().getResource("../sidebar/Sidebar.fxml"));
+            box = FXMLLoader.load(getClass().getResource("/view/sidebar/Sidebar.fxml"));
             jfx_drawer.setSidePane(box);
         } catch (IOException e1) {
             e1.printStackTrace();

@@ -42,7 +42,7 @@ public class SidebarController {
 
     @FXML
     void OpenAbout(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_about,"/view/about/about.fxml");
+    	view.utils.Utils.ChangeFxml(btn_about,"/view/about/About.fxml");
     }
 
     @FXML

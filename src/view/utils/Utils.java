@@ -27,7 +27,7 @@ public final class Utils {
 	
 	public final static void NewWindow(){
 		try {
-        	FXMLLoader fxmlLoader = new FXMLLoader(view.utils.Utils.class.getResource("/view/itemdetails/itemdetails.fxml"));
+        	FXMLLoader fxmlLoader = new FXMLLoader(Utils.class.getResource("/view/itemdetails/Itemdetails.fxml"));
             Parent root1 = (Parent) fxmlLoader.load();
             Stage stage = new Stage();
             stage.setScene(new Scene(root1));  
@@ -42,7 +42,7 @@ public final class Utils {
 	public final static void LoadSidebar(Node menu){
         VBox box;
         try {
-            box = FXMLLoader.load(view.utils.Utils.class.getResource("/view/Menu/Menu.fxml"));
+            box = FXMLLoader.load(Utils.class.getResource("/view/menu/Menu.fxml"));
             ((Pane) menu).getChildren().setAll(box);
         } catch (IOException e1) {
             e1.printStackTrace();
