@@ -7,7 +7,9 @@ import com.jfoenix.controls.JFXTextField;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -71,6 +73,15 @@ public class ItemdetailsController {
     
     @FXML
     void UpdateImage(ActionEvent event) {
+    	try{
+    		img_item.setImage(new Image(txt_url.getText()));
+    	}catch (Exception e) {
+    		Alert alert = new Alert(AlertType.ERROR);
+    		alert.setTitle("Error");
+    		alert.setHeaderText("ERROR");
+    		alert.setContentText("The URL that you submitted is wrong or the resource was not found");
+    		alert.show();
+		}
     }
 
     
