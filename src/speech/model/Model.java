@@ -14,6 +14,7 @@ import java.util.Map;
 
 // Use of the pattern Model/Controller for SpeechRecognition. 
 //It will be connected to the principal view of the project
+
 /**
  * The model implements the business logic.
  * Use of the singleton: it provides a single controller
