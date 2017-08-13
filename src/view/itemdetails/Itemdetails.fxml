@@ -50,6 +50,11 @@
                <children>
                   <VBox spacing="20.0">
                      <children>
+                        <Label fx:id="lbl_url" opacity="0.0" text="URL :">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
                         <Label text="Name :">
                            <font>
                               <Font size="18.0" />
@@ -76,6 +81,11 @@
                         <Insets left="20.0" />
                      </padding>
                      <children>
+                        <JFXTextField fx:id="txt_url" disable="true" editable="false" onAction="#UpdateImage" opacity="0.0">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </JFXTextField>
                         <JFXTextField fx:id="txt_name" editable="false">
                            <font>
                               <Font size="18.0" />

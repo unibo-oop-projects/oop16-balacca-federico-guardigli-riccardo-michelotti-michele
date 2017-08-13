@@ -5,8 +5,10 @@ import java.util.ResourceBundle;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
@@ -28,6 +30,12 @@ public class ItemdetailsController {
 
     @FXML
     private Label lbl_title;
+    
+    @FXML
+    private Label lbl_url;
+
+    @FXML
+    private JFXTextField txt_url;
 
     @FXML
     private JFXTextField txt_name;
@@ -47,7 +55,7 @@ public class ItemdetailsController {
     @FXML
     private VBox vbox_menu;
     
-    private Boolean Admin=false;
+    private Boolean Admin=true;
 
     @FXML
     void initialize() {
@@ -61,7 +69,16 @@ public class ItemdetailsController {
 
     }
     
+    @FXML
+    void UpdateImage(ActionEvent event) {
+    }
+
+    
     void IsAdmin(){
+    	lbl_url.setOpacity(1);
+    	txt_url.setOpacity(1);
+    	txt_url.setEditable(true);
+    	txt_url.setDisable(false);
     	txt_name.setEditable(true);
     	txt_price.setEditable(true);
     	txt_size.setEditable(true);
