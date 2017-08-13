@@ -1,0 +1,149 @@
+
+#JSGF V1.0;
+
+
+
+grammar dialog;
+
+
+
+//<statement> = this <object> is <OK>;
+
+
+
+//object gli do un range di valori come nell'esempio di digit, ma nel mio caso i vestiti
+<digit> = oh    |
+
+
+          zero  |
+
+
+          one   |
+
+
+          two   |
+
+
+          three |
+
+
+          four  |
+
+
+          five  |
+
+
+          six   |
+
+
+          seven |
+
+
+          eight |
+
+
+          nine  ;
+
+
+
+
+<discount> =  ten    |
+              twenty |
+	      thirty |
+	      fourty |
+              fifty  ;
+		      
+
+<number> = <digit>+ [point <digit>+];
+
+
+
+//NON CANCELLARE NIENTE INERENTE AL WEATHER COMMAND ALTRIMENTI NON VANNO PIù LE PREVISIONI, notare che Monday... Sunday sono i comandi che l'utente dice a parola
+// nel grammar  mettere le frai in più tra [] per fare frasi più belle e guarda tutorial
+<weather_command> = monday	|
+		    tuesday     |
+		    wednesday   |
+		    thursday    |
+		    friday	|
+		    saturday    |
+		    back	|
+		    sunday     ;
+
+		    
+
+
+<menu_command> =  trendy [[or] discounts]    |
+
+ 
+                 shopping  [with [the] salesperson]   |
+
+
+                  weather [forecast]         |
+		  [go to [the]] calculator   |              
+                  exit [[the] program]       ;
+
+
+// se non va bene sostituisci calculator con bank account
+
+<calculator_command> = [show | check] balance |
+
+                       deposit <number>       |
+
+                       withdraw <number>      |
+
+                       back                   ;
+
+
+
+
+
+
+//diversi <shopping command> ognuno per la frase del cliente, a ogni frase su console la risposta del shop assistant
+<shopping_command> =  jersey | 
+		      undershirt |
+		      trousers  |
+		      shoes    |
+		      jeans   |
+		      skirt |
+		      dress |
+		      underwear|
+		      jacket|
+
+		      hat  |
+		      flip flop  |
+		      scarf    |
+		      boots |
+		      shirt |
+		      sandals;
+
+<trousers_command> =  smaller |
+		      bigger  |
+		      ok      ;
+
+
+<ok_command> =  cheaper |
+		more expensive |
+		discount |
+		yes ;	
+
+<yes_command> = ok |
+		no;
+ 
+		
+                            
+                                                                 
+
+<trendy_command>= shop [window]             |
+		  discounts	          |
+		  back			  ;
+
+//<calculator_command>= [show] final prize   	    			  |
+		     // add discount <discount> to [the price] <number>     |
+		      //withdraw <number>              			  |
+		     // add <number>	            			  |
+		  //    back                          			  ;
+
+
+
+public <command> = <menu_command> | <weather_command> | <calculator_command> | <trendy_command> | <shopping_command> | <trousers_command> |  <ok_command> | <yes_command>;
+
