@@ -6,12 +6,12 @@
 grammar dialog;
 
 
-
+//a object posso dare un range di valori come nell'esempio di digit, nel mio caso metterò i vestiti
 //<statement> = this <object> is <OK>;
 
 
 
-//object gli do un range di valori come nell'esempio di digit, ma nel mio caso i vestiti
+
 <digit> = oh    |
 
 
@@ -59,7 +59,6 @@ grammar dialog;
 
 
 //NON CANCELLARE NIENTE INERENTE AL WEATHER COMMAND ALTRIMENTI NON VANNO PIù LE PREVISIONI, notare che Monday... Sunday sono i comandi che l'utente dice a parola
-// nel grammar  mettere le frai in più tra [] per fare frasi più belle e guarda tutorial
 <weather_command> = monday	|
 		    tuesday     |
 		    wednesday   |
@@ -83,8 +82,8 @@ grammar dialog;
                   exit [[the] program]       ;
 
 
-// se non va bene sostituisci calculator con bank account
 
+//calculator
 <calculator_command> = [show | check] balance |
 
                        deposit <number>       |
@@ -116,23 +115,25 @@ grammar dialog;
 		      shirt |
 		      sandals;
 
+//dopo la scelta del tipo di vestito, sezione taglia
 <trousers_command> =  smaller |
 		      bigger  |
 		      ok      ;
 
-
+//sezione prezzo
 <ok_command> =  cheaper |
 		more expensive |
 		discount |
 		yes ;	
 
+//sezione fine dialogo
 <yes_command> = ok |
 		no;
  
 		
                             
                                                                  
-
+//trendy
 <trendy_command>= shop [window]             |
 		  discounts	          |
 		  back			  ;
