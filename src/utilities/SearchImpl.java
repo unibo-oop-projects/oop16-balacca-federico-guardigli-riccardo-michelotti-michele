@@ -20,7 +20,7 @@ public  class SearchImpl {
 
 
 	
-	public static List<Garment> searchByDiscount(final List<Garment> list, final Integer discount) {
+	public static List<Garment> searchByDiscount(final List<Garment> list, final Boolean discount) {
 		
 		
 		

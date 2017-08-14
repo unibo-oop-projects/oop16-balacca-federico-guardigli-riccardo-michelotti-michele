@@ -5,7 +5,7 @@ import java.io.Serializable;
 
 public class Test implements Serializable{
 	
-	public static void main(String[] args){
+	/*public static void main(String[] args){
 		String fileName="employee.ser";
 		DressImpl dress = new DressImpl("T-Shirt", 50.00 , "Nike", 0, 'S');
 		
@@ -26,5 +26,5 @@ public class Test implements Serializable{
 		
 		System.out.println("dress Object::"+dress);
 		System.out.println("dressNew Object::"+dressNew);
-	}
+	}*/
 }

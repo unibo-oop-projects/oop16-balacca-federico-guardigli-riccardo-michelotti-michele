@@ -1,8 +1,14 @@
 package model;
 
+import java.io.IOException;
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
 import utilities.TypeDress;
 
-public class GarmentImpl implements Garment{
+public class GarmentImpl implements Garment, Serializable{
 	
 	private String name;
 	private Double price;
@@ -11,6 +17,9 @@ public class GarmentImpl implements Garment{
 	private Integer shelfN;
 	private TypeDress type;
 	private String URI;
+	private String garmentPath; // aggiungere path
+	private List<GarmentImpl> garmentList = new ArrayList();
+	private List<GarmentImpl> deserializedList = new ArrayList<>();
 	
 	public GarmentImpl(String name, Double price, String brand, boolean discount, Integer shelfN, TypeDress type, String URI) {
 		// TODO Auto-generated constructor stub
@@ -89,5 +98,37 @@ public class GarmentImpl implements Garment{
 		// TODO Auto-generated method stub
 		return this.URI;
 	}
+	
+	public void newGarment(String name, Double price, String brand, boolean discount, Integer shelfN, TypeDress type, String URI) {
+		GarmentImpl garment = new GarmentImpl(name, price, brand, discount, shelfN, type, URI);
+		garmentList.add(garment);
+	}
+
+	@Override
+	public void serializeListGarment() {
+		// TODO Auto-generated method stub
+		try {
+			SerializationUtil.serialize(garmentList,garmentPath) ;
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+
+	@Override
+	public List<GarmentImpl> deserializeListGarment() {
+		// TODO Auto-generated method stub
+		try {
+			deserializedList.addAll((Collection<? extends GarmentImpl>) SerializationUtil.deserialize(garmentPath));
+		} catch (ClassNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return this.deserializeListGarment();
+	}
+
 
 }
