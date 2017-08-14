@@ -5,12 +5,17 @@ import java.util.ResourceBundle;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import view.utils.Utils;
 
 public class ItemdetailsController {
 
@@ -28,6 +33,12 @@ public class ItemdetailsController {
 
     @FXML
     private Label lbl_title;
+    
+    @FXML
+    private Label lbl_url;
+
+    @FXML
+    private JFXTextField txt_url;
 
     @FXML
     private JFXTextField txt_name;
@@ -47,7 +58,7 @@ public class ItemdetailsController {
     @FXML
     private VBox vbox_menu;
     
-    private Boolean Admin=false;
+    private Boolean Admin=true;
 
     @FXML
     void initialize() {
@@ -61,7 +72,26 @@ public class ItemdetailsController {
 
     }
     
+    @FXML
+    void UpdateImage(ActionEvent event) {
+    	try{
+    		img_item.setImage(new Image(txt_url.getText()));
+    	}catch (Exception e) {
+    		Alert alert = new Alert(AlertType.ERROR);
+    		alert.setTitle("Error");
+    		alert.setHeaderText("ERROR");
+    		alert.setContentText("The URL that you submitted is wrong or the resource was not found");
+    		alert.show();
+    		Utils.PlaySound("error.wav");
+		}
+    }
+
+    
     void IsAdmin(){
+    	lbl_url.setOpacity(1);
+    	txt_url.setOpacity(1);
+    	txt_url.setEditable(true);
+    	txt_url.setDisable(false);
     	txt_name.setEditable(true);
     	txt_price.setEditable(true);
     	txt_size.setEditable(true);

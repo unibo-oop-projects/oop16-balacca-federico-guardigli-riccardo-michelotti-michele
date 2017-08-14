@@ -4,7 +4,6 @@
 <?import com.jfoenix.controls.JFXTextField?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
@@ -27,11 +26,7 @@
                <center>
                   <FlowPane alignment="CENTER" hgap="10.0" BorderPane.alignment="CENTER">
                      <children>
-                        <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="tshirt.png" />
-                           </image>
-                        </ImageView>
+                        <ImageView fx:id="img_item" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
                         <Label text="SHOP MAP PLACEHOLDER">
                            <font>
                               <Font size="18.0" />
@@ -50,6 +45,11 @@
                <children>
                   <VBox spacing="20.0">
                      <children>
+                        <Label fx:id="lbl_url" opacity="0.0" text="URL :">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
                         <Label text="Name :">
                            <font>
                               <Font size="18.0" />
@@ -76,6 +76,11 @@
                         <Insets left="20.0" />
                      </padding>
                      <children>
+                        <JFXTextField fx:id="txt_url" disable="true" editable="false" onAction="#UpdateImage" opacity="0.0">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </JFXTextField>
                         <JFXTextField fx:id="txt_name" editable="false">
                            <font>
                               <Font size="18.0" />

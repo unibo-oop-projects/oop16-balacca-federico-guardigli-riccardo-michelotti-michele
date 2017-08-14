@@ -1,8 +1,6 @@
 package view.client;
 
 import com.jfoenix.controls.JFXButton;
-import com.jfoenix.controls.JFXDialog;
-import com.jfoenix.controls.JFXDialogLayout;
 import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXTextField;
@@ -27,9 +25,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
-import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Text;
+import view.utils.Utils;
 
 
 public class ClientController {
@@ -79,6 +76,11 @@ public class ClientController {
     
     @FXML
     void initialize() {
+    	btn_voice.setText("");
+    	ImageView iconmic = new ImageView(new Image("mic.png",true));
+        iconmic.setFitHeight(32);
+        iconmic.setFitWidth(32);
+    	btn_voice.setGraphic(iconmic);
     	setup_fxmls();
     	icon_test();
     	if(Admin){
@@ -94,12 +96,15 @@ public class ClientController {
     
     @FXML
     void StartVoice(MouseEvent event) {
+    	Utils.PlaySound("SpeechOn.wav");
+    	//TODO voice init goes here
+    	Utils.NewWindow("/view/speech/Speech.fxml");
     	
     }
     
     void setup_fxmls(){
     	
-    	view.utils.Utils.LoadSidebar(vbox_menu);
+    	Utils.LoadSidebar(vbox_menu);
         
         BorderPane borderpane;
         try {
@@ -120,17 +125,6 @@ public class ClientController {
 	}
     
     void icon_test(){
-    	
-    	List<String> list = new LinkedList<String>();
-    	
-    	list.add("tshirt.png");
-    	list.add("hat.png");
-    	list.add("shoes.png");
-    	list.add("trousers.png");
-    	
-    	Random rand = new Random();
-    	
-    	
         client_flowpane.setVgap(20);
         client_flowpane.setHgap(20);
         
@@ -138,7 +132,7 @@ public class ClientController {
         {
         	
 	        ImageView icon1;
-			icon1 = new ImageView(new Image(list.get(rand.nextInt(list.size())),true));
+			icon1 = new ImageView(new Image("null.png",true));
 	        icon1.setCache(true);
 	        icon1.setFitHeight(150);
 	        icon1.setFitWidth(150);
@@ -156,7 +150,7 @@ public class ClientController {
                 public void handle(MouseEvent event) {
                 	
                 	if(!Admin){
-                	view.utils.Utils.NewWindow();
+                	Utils.NewWindow("/view/itemdetails/Itemdetails.fxml");
                 	}
                 	
                 	if(Admin && mode==0){
