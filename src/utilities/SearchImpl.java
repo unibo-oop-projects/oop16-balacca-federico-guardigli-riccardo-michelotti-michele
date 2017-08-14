@@ -20,21 +20,27 @@ public  class SearchImpl {
 
 
 	
-	public static List<Garment> searchByDiscount(final List<Garment> list, final Boolean discount) {
+	public static List<Garment> searchByDiscount(final List<Garment> list) {
 		
 		
 		
-		return list.stream().filter(x -> x.getDiscount() == discount).collect(Collectors.toList());
+		return list.stream().filter(x -> x.getDiscount() == true).collect(Collectors.toList());
 	}
 
 
 	
-	public static List<Garment> searchByBrand(final List<Garment> list, final String brand) {
+	public static List<Garment> searchByBrand(final List<Garment> list, final Brand brand) {
 		
 	    return list.stream().filter(x -> x.getBrand() == brand).collect(Collectors.toList());
 	    
 	}
 
+	
+	public static List<Garment> searchBySize(final List<Garment> list, final DressSize size){
+		
+		return list.stream().filter(x -> x.getSize() == size).collect(Collectors.toList());
+		
+	}
 
 	
 	public static List<Garment> searchByName(final List<Garment> list, final String name) {

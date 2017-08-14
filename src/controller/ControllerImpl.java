@@ -8,6 +8,7 @@ import utilities.DressSize;
 import utilities.TypeDress;
 import utilities.SearchImpl;
 import model.ShopImpl;
+import view.filterbar.FilterBarController;
 
 public class ControllerImpl implements Controller{
 
@@ -26,9 +27,33 @@ public class ControllerImpl implements Controller{
 	}
 
 	@Override
-	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale) {
+	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale ) {
 		
-		return null;
+		refresh();
+		
+		if(dress != TypeDress.ANY){
+			
+			this.itemViewList = SearchImpl.searchByType(itemViewList, dress);
+		}
+		
+		if( brand != Brand.ANY){
+			
+			this.itemViewList = SearchImpl.searchByBrand(itemViewList, brand);
+			
+		}
+		
+		if ( size != DressSize.ANY){
+			
+			this.itemViewList = SearchImpl.searchBySize(itemViewList, size);
+			
+		}
+		
+		if (onSale == true){
+			
+			this.itemViewList = SearchImpl.searchByDiscount(itemViewList);
+		}
+		
+		return this.itemViewList;
 	}
 
 	@Override
@@ -39,32 +64,33 @@ public class ControllerImpl implements Controller{
 
 	@Override
 	public String getItemName(int num) {
-		// TODO Auto-generated method stub
-		return null;
+		
+		
+		return this.itemViewList.get(num).getName();
 	}
 
 	@Override
 	public String getItemPrice(int num) {
 		// TODO Auto-generated method stub
-		return null;
+		return this.itemViewList.get(num).getPrice().toString();
 	}
 
 	@Override
 	public String getItemSize(int num) {
 		// TODO Auto-generated method stub
-		return null;
+		return this.itemViewList.get(num).getSize().toString();
 	}
 
 	@Override
 	public String getBrand(int num) {
 		// TODO Auto-generated method stub
-		return null;
+		return this.itemViewList.get(num).getBrand().toString();
 	}
 
 	@Override
 	public String getItemType(int num) {
 		// TODO Auto-generated method stub
-		return null;
+		return this.itemViewList.get(num).getTypeDress().toString();
 	}
 	
 	
