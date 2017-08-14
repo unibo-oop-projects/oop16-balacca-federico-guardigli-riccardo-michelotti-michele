@@ -333,8 +333,10 @@ public class Model {
 		System.out.println("JEANS, SKIRT, LONGSKIRT, UNDERWEAR_WOMAN");
 		System.out.println("JACKET,UNDERWEAR_MAN, HAT, SCARF");
 		System.out.println("SHOES, BOOTS, SANDALS, FLIP_FLOP, DRESS");
-		System.out.println("Say 'Back' if you want to exit");
 		System.out.println("-------------------------------");
+		System.out.println("EXAMPLE: Say 'trousers'");
+		System.out.println("Say 'Back' if you want to exit");
+		
 		//Per ognuno di questi implementare dei comandi interni
 		//Questi comandi interni sono uguali
 		//yes
