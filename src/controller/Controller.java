@@ -16,5 +16,16 @@ public interface Controller {
 	
 	void loginMethod(final String username, final String password);
 	
+	String getItemName(int num);
+	
+	String getItemPrice(int num);
+	
+	String getItemSize(int num);
+	
+	String getBrand(int num);
+	
+	String getItemType(int num);
+	
+	
 
 }
