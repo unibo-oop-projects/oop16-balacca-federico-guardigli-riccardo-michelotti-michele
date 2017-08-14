@@ -16,8 +16,10 @@ public class ControllerImpl implements Controller{
 	private static final  int [][]INIT_SHOP = new int[15][45]; 
 	
 	
-	List<Garment> itemViewList;
-	ShopImpl Shop = new ShopImpl(this.INIT_SHOP);
+	private List<Garment> itemViewList;
+	private ShopImpl Shop = new ShopImpl(this.INIT_SHOP);
+	
+	
 	@Override
 	public List<Garment> simpleSearh(TypeDress dress) {
 		
