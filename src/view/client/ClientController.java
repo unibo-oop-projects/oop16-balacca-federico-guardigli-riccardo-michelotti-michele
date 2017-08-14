@@ -26,6 +26,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
+import view.utils.Utils;
 
 
 public class ClientController {
@@ -75,6 +76,11 @@ public class ClientController {
     
     @FXML
     void initialize() {
+    	btn_voice.setText("");
+    	ImageView iconmic = new ImageView(new Image("mic.png",true));
+        iconmic.setFitHeight(32);
+        iconmic.setFitWidth(32);
+    	btn_voice.setGraphic(iconmic);
     	setup_fxmls();
     	icon_test();
     	if(Admin){
@@ -90,6 +96,8 @@ public class ClientController {
     
     @FXML
     void StartVoice(MouseEvent event) {
+    	Utils.PlaySound("SpeechOn.wav");
+    	//TODO voice init goes here
     	
     }
     
