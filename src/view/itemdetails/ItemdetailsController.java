@@ -15,6 +15,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import view.utils.Utils;
 
 public class ItemdetailsController {
 
@@ -81,6 +82,7 @@ public class ItemdetailsController {
     		alert.setHeaderText("ERROR");
     		alert.setContentText("The URL that you submitted is wrong or the resource was not found");
     		alert.show();
+    		Utils.PlaySound("error.wav");
 		}
     }
 

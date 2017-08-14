@@ -11,6 +11,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
+import view.utils.Utils;
 
 public class MenuController {
 
@@ -43,8 +44,10 @@ public class MenuController {
             transition.setRate(transition.getRate()*-1);
             transition.play();
             if(jfx_drawer.isShown()){
+            	Utils.PlaySound("SlideClose.wav");
                 jfx_drawer.close();
             }
-            else{        
+            else{
+            	Utils.PlaySound("SlideOpen.wav");
                 jfx_drawer.open();
             }});}}

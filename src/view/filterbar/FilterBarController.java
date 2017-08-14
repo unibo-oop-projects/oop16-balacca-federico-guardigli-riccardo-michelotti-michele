@@ -1,7 +1,10 @@
 package view.filterbar;
 
 import java.net.URL;
+import java.util.LinkedList;
+import java.util.Random;
 import java.util.ResourceBundle;
+import java.util.concurrent.ThreadLocalRandom;
 
 import org.controlsfx.control.RangeSlider;
 
@@ -13,6 +16,7 @@ import javafx.fxml.FXML;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
+import view.utils.Utils;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.FlowPane;
 
@@ -46,8 +50,11 @@ public class FilterBarController {
     @FXML
     private JFXToggleButton tgl_filters;
     
+    Random rand;
+    
     @FXML
     void ToggleFilters(MouseEvent event) {
+    	Utils.PlaySound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
     	if(!flp_advancedfilters.isDisabled()){
     		flp_advancedfilters.setDisable(true);
     	}
