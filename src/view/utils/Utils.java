@@ -2,14 +2,17 @@ package view.utils;
 
 import java.io.IOException;
 
+import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
+import javafx.stage.WindowEvent;
 
 public final class Utils {
 	
@@ -25,16 +28,24 @@ public final class Utils {
 		}
     }
 	
-	public final static void NewWindow(){
+	public final static void NewWindow(String FxmlFile){
 		try {
-        	FXMLLoader fxmlLoader = new FXMLLoader(view.utils.Utils.class.getResource("/view/itemdetails/itemdetails.fxml"));
+        	FXMLLoader fxmlLoader = new FXMLLoader(Utils.class.getResource(FxmlFile));
             Parent root1 = (Parent) fxmlLoader.load();
             Stage stage = new Stage();
             stage.setScene(new Scene(root1));  
             stage.resizableProperty().setValue(Boolean.FALSE);
             stage.show();
+            
+            stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
+                public void handle(WindowEvent we) {
+                    if(FxmlFile.contains("Speech")){
+                    	Utils.PlaySound("SpeechOff.wav");
+                    	
+                    }
+                }
+            });        
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
@@ -42,11 +53,16 @@ public final class Utils {
 	public final static void LoadSidebar(Node menu){
         VBox box;
         try {
-            box = FXMLLoader.load(view.utils.Utils.class.getResource("/view/Menu/Menu.fxml"));
+            box = FXMLLoader.load(Utils.class.getResource("/view/menu/Menu.fxml"));
             ((Pane) menu).getChildren().setAll(box);
         } catch (IOException e1) {
             e1.printStackTrace();
         }
+	}
+	
+	public final static void PlaySound(String file){
+		MediaPlayer player = new MediaPlayer(new Media(Utils.class.getResource("/"+file).toString()));
+		player.play();
 	}
 
 }
