@@ -98,12 +98,13 @@ public class ClientController {
     void StartVoice(MouseEvent event) {
     	Utils.PlaySound("SpeechOn.wav");
     	//TODO voice init goes here
+    	Utils.NewWindow("/view/speech/Speech.fxml");
     	
     }
     
     void setup_fxmls(){
     	
-    	view.utils.Utils.LoadSidebar(vbox_menu);
+    	Utils.LoadSidebar(vbox_menu);
         
         BorderPane borderpane;
         try {
@@ -149,7 +150,7 @@ public class ClientController {
                 public void handle(MouseEvent event) {
                 	
                 	if(!Admin){
-                	view.utils.Utils.NewWindow();
+                	Utils.NewWindow("/view/itemdetails/Itemdetails.fxml");
                 	}
                 	
                 	if(Admin && mode==0){

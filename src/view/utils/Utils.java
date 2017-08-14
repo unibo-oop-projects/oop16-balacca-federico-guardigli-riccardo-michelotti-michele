@@ -2,6 +2,7 @@ package view.utils;
 
 import java.io.IOException;
 
+import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -11,6 +12,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
 
 public final class Utils {
 	
@@ -26,16 +28,24 @@ public final class Utils {
 		}
     }
 	
-	public final static void NewWindow(){
+	public final static void NewWindow(String FxmlFile){
 		try {
-        	FXMLLoader fxmlLoader = new FXMLLoader(Utils.class.getResource("/view/itemdetails/Itemdetails.fxml"));
+        	FXMLLoader fxmlLoader = new FXMLLoader(Utils.class.getResource(FxmlFile));
             Parent root1 = (Parent) fxmlLoader.load();
             Stage stage = new Stage();
             stage.setScene(new Scene(root1));  
             stage.resizableProperty().setValue(Boolean.FALSE);
             stage.show();
+            
+            stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
+                public void handle(WindowEvent we) {
+                    if(FxmlFile.contains("Speech")){
+                    	Utils.PlaySound("SpeechOff.wav");
+                    	
+                    }
+                }
+            });        
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
