@@ -8,6 +8,8 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 
 public final class Utils {
@@ -46,6 +48,11 @@ public final class Utils {
         } catch (IOException e1) {
             e1.printStackTrace();
         }
+	}
+	
+	public final static void PlaySound(String file){
+		MediaPlayer player = new MediaPlayer(new Media(Utils.class.getResource("/"+file).toString()));
+		player.play();
 	}
 
 }
