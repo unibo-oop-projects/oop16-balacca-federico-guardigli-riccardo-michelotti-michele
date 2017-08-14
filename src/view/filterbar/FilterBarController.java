@@ -1,8 +1,6 @@
 package view.filterbar;
 
 import java.net.URL;
-import java.util.LinkedList;
-import java.util.Random;
 import java.util.ResourceBundle;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -49,8 +47,6 @@ public class FilterBarController {
 
     @FXML
     private JFXToggleButton tgl_filters;
-    
-    Random rand;
     
     @FXML
     void ToggleFilters(MouseEvent event) {
