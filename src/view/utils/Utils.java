@@ -2,11 +2,14 @@ package view.utils;
 
 import java.io.IOException;
 
+import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.effect.ColorAdjust;
+import javafx.scene.effect.GaussianBlur;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
@@ -63,6 +66,17 @@ public final class Utils {
 	public final static void PlaySound(String file){
 		MediaPlayer player = new MediaPlayer(new Media(Utils.class.getResource("/"+file).toString()));
 		player.play();
+	}
+	
+	public final static void BlurNodes(Node node, GaussianBlur blur) {
+		node.setEffect(blur);
+		if(node instanceof Parent) {
+			Parent parent = (Parent) node;
+			ObservableList<Node> children = parent.getChildrenUnmodifiable();
+			for(Node child : children){
+				BlurNodes(child, blur);
+			}
+		}
 	}
 
 }

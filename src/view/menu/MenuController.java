@@ -9,6 +9,9 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.scene.effect.GaussianBlur;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import view.utils.Utils;
@@ -43,11 +46,15 @@ public class MenuController {
         jfx_hamburger.addEventHandler(MouseEvent.MOUSE_PRESSED,(e)->{
             transition.setRate(transition.getRate()*-1);
             transition.play();
+            Scene scene = jfx_drawer.getScene();
+        	Node root = scene.lookup("#borderpane");
             if(jfx_drawer.isShown()){
             	Utils.PlaySound("SlideClose.wav");
+            	Utils.BlurNodes(root, new GaussianBlur(0));
                 jfx_drawer.close();
             }
             else{
             	Utils.PlaySound("SlideOpen.wav");
+            	Utils.BlurNodes(root, new GaussianBlur(5));
                 jfx_drawer.open();
             }});}}
