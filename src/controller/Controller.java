@@ -30,5 +30,11 @@ public interface Controller {
 	
 	void deleteGarment( final int num);
 	
+	void loadShop();
+	
+	void SaveShop();
+	
+	
+	
 
 }

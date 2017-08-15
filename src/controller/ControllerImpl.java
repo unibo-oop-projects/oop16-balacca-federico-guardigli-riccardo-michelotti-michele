@@ -1,5 +1,7 @@
 package controller;
 
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.util.List;
 
 import model.Garment;
@@ -10,15 +12,19 @@ import utilities.TypeDress;
 import utilities.SearchImpl;
 import model.ShopImpl;
 import view.filterbar.FilterBarController;
+import model.SerializationUtil;
 
 public class ControllerImpl implements Controller{
 
 	
 	private static final  int [][]INIT_SHOP = new int[15][45]; 
+	private static final  String SHOP_FILE_NAME = "fileshop.dat";
+	
 	
 	
 	private List<Garment> itemViewList;
 	private ShopImpl Shop = new ShopImpl(this.INIT_SHOP);
+	FileOutputStream fileShop;
 	
 	
 	@Override
@@ -95,12 +101,6 @@ public class ControllerImpl implements Controller{
 		
 		return this.itemViewList.get(num).getTypeDress().toString();
 	}
-	
-	
-	private List<Garment> refresh(){
-		
-		return this.itemViewList.stream().collect(Shop.getSellList());
-	}
 
 	@Override
 	public void createGarment(String name, Double price, String brand, boolean discount, Integer shelfN, TypeDress type, String URI) {
@@ -116,5 +116,44 @@ public class ControllerImpl implements Controller{
 		this.Shop.DelToSellList(num);
 		
 	}
+	
+	
+	
+	
+	private List<Garment> refresh(){
+		
+		return this.itemViewList.stream().collect(Shop.getSellList());
+	} 
+	
+	
+	
+
+	@Override
+	public void loadShop() {
+		
+		SerializationUtil.deserialize(SHOP_FILE_NAME);
+		
+	}
+
+	@Override
+	public void SaveShop() {
+		
+        this.createFile();
+        
+        SerializationUtil.serialize(Shop, fileShop.toString());
+		
+	}
+	
+    
+	
+	private void createFile() {
+		    try {
+		      fileShop = new FileOutputStream(SHOP_FILE_NAME);
+		    } catch (IOException e) {
+		      System.out.println("Errore: " + e);
+		      System.exit(1);
+		    }
+		  } 
+		}
 
 }
