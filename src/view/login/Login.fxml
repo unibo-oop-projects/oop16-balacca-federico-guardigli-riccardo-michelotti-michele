@@ -23,7 +23,7 @@
                   </ImageView>
                   <JFXTextField alignment="CENTER" labelFloat="true" prefColumnCount="14" promptText="Username" />
                   <JFXPasswordField alignment="CENTER" labelFloat="true" prefColumnCount="14" promptText="Password" />
-                  <JFXButton fx:id="btn_login" buttonType="RAISED" onMouseClicked="#Login" ripplerFill="LIME" style="-fx-background-color: #f1f1f1;" text="Login">
+                  <JFXButton fx:id="btn_login" onMouseClicked="#Login" ripplerFill="LIME" style="-fx-background-color: #f1f1f1;" text="Login">
                      <font>
                         <Font size="14.0" />
                      </font>

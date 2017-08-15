@@ -106,7 +106,7 @@
             </FlowPane>
          </center>
          <bottom>
-            <JFXButton fx:id="btn_form" buttonType="RAISED" disable="true" onMouseClicked="#SendForm" opacity="0.0" ripplerFill="LIME" style="-fx-background-color: #f1f1f1;" text="OK" BorderPane.alignment="CENTER">
+            <JFXButton fx:id="btn_form" buttonType="FLAT" disable="true" onMouseClicked="#SendForm" opacity="0.0" ripplerFill="LIME" style="-fx-background-color: #f1f1f1;" text="OK" BorderPane.alignment="CENTER">
                <font>
                   <Font size="18.0" />
                </font>
