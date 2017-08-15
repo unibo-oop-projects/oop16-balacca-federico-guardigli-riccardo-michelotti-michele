@@ -3,6 +3,7 @@ package controller;
 import java.util.List;
 
 import model.Garment;
+import model.GarmentImpl;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
@@ -60,7 +61,7 @@ public class ControllerImpl implements Controller{
 
 	@Override
 	public void loginMethod(String username, String password) {
-		// TODO Auto-generated method stub
+		
 		
 	}
 
@@ -73,25 +74,25 @@ public class ControllerImpl implements Controller{
 
 	@Override
 	public String getItemPrice(int num) {
-		// TODO Auto-generated method stub
+		
 		return this.itemViewList.get(num).getPrice().toString();
 	}
 
 	@Override
 	public String getItemSize(int num) {
-		// TODO Auto-generated method stub
+		
 		return this.itemViewList.get(num).getSize().toString();
 	}
 
 	@Override
 	public String getBrand(int num) {
-		// TODO Auto-generated method stub
+		
 		return this.itemViewList.get(num).getBrand().toString();
 	}
 
 	@Override
 	public String getItemType(int num) {
-		// TODO Auto-generated method stub
+		
 		return this.itemViewList.get(num).getTypeDress().toString();
 	}
 	
@@ -99,6 +100,21 @@ public class ControllerImpl implements Controller{
 	private List<Garment> refresh(){
 		
 		return this.itemViewList.stream().collect(Shop.getSellList());
+	}
+
+	@Override
+	public void createGarment(String name, Double price, String brand, boolean discount, Integer shelfN, TypeDress type, String URI) {
+		
+		shop.addToSellList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI));
+		
+		
+	}
+
+	@Override
+	public void deleteGarment(final int num) {
+		
+		this.Shop.DelToSellList(num);
+		
 	}
 
 }

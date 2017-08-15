@@ -16,16 +16,19 @@ public interface Controller {
 	
 	void loginMethod(final String username, final String password);
 	
-	String getItemName(int num);
+	String getItemName(final int num);
 	
-	String getItemPrice(int num);
+	String getItemPrice(final int num);
 	
-	String getItemSize(int num);
+	String getItemSize(final int num);
 	
-	String getBrand(int num);
+	String getBrand(final int num);
 	
-	String getItemType(int num);
+	String getItemType(final int num);
 	
+	void createGarment(final String name, final final Double price, final String brand, final boolean discount, final Integer shelfN, final TypeDress type, final String URI);
+	
+	void deleteGarment( final int num);
 	
 
 }
