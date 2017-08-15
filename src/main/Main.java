@@ -1,7 +1,11 @@
 package main;
 	
 import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.event.EventHandler;
 import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
+import view.utils.Utils;
 import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.fxml.FXMLLoader;
@@ -18,8 +22,13 @@ public class Main extends Application {
 			primaryStage.setMinWidth(810);
 			primaryStage.setMinHeight(610);
 			primaryStage.setTitle("ShopAssistant");
-			
 			primaryStage.show();
+			
+			primaryStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
+                public void handle(WindowEvent we) {
+                	Platform.exit();
+                }
+            });        
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
