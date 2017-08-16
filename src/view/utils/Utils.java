@@ -11,6 +11,7 @@ import javafx.scene.effect.ColorAdjust;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
@@ -74,8 +75,8 @@ public final class Utils {
 	}
 	
 	public final static void PlaySound(String file){
-		MediaPlayer player = new MediaPlayer(new Media(Utils.class.getResource("/"+file).toString()));
-		player.play();
+		AudioClip audio = new AudioClip(Utils.class.getResource("/"+file).toString());
+		audio.play();
 	}
 	
 	public final static void BlurNodes(Node node, GaussianBlur blur) {
