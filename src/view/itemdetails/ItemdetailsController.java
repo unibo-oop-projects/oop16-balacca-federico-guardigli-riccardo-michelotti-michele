@@ -3,6 +3,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXTextField;
 
 import javafx.event.ActionEvent;
@@ -15,6 +16,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
+import utilities.Brand;
+import utilities.DressSize;
+import utilities.TypeDress;
 import view.utils.Utils;
 
 public class ItemdetailsController {
@@ -47,10 +51,13 @@ public class ItemdetailsController {
     private JFXTextField txt_price;
 
     @FXML
-    private JFXTextField txt_size;
+    private JFXComboBox<DressSize> chb_size;
 
     @FXML
-    private JFXTextField txt_color;
+    private JFXComboBox<Brand> chb_brand;
+
+    @FXML
+    private JFXComboBox<TypeDress> chb_type;
     
     @FXML
     private JFXButton btn_form;
@@ -65,6 +72,9 @@ public class ItemdetailsController {
     	if(Admin) {
     		IsAdmin();
     	}
+    	chb_type.getItems().setAll(TypeDress.values());
+    	chb_size.getItems().setAll(DressSize.values());
+    	chb_brand.getItems().setAll(Brand.values());
     }
     
     @FXML
@@ -94,8 +104,8 @@ public class ItemdetailsController {
     	txt_url.setDisable(false);
     	txt_name.setEditable(true);
     	txt_price.setEditable(true);
-    	txt_size.setEditable(true);
-    	txt_color.setEditable(true);
+    	chb_size.setEditable(true);
+    	chb_type.setEditable(true);
     	btn_form.setOpacity(1);
     	btn_form.setDisable(false);
     	
