@@ -15,7 +15,7 @@
       </Label>
    </top>
    <center>
-      <TextArea fx:id="txt_speesh" editable="false" BorderPane.alignment="CENTER">
+      <TextArea fx:id="txt_speech" editable="false" BorderPane.alignment="CENTER">
          <font>
             <Font size="18.0" />
          </font>

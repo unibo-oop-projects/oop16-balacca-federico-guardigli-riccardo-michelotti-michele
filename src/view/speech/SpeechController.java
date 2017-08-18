@@ -12,7 +12,11 @@ public class SpeechController {
     private TextArea txt_speech;
     
     void SetOutput(String output){
-    	txt_speech.setText(output);
+    	txt_speech.insertText(txt_speech.getText().length(), output);
+    }
+    
+    void ClearOutput(){
+    	txt_speech.clear();
     }
 
 }
