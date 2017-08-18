@@ -6,7 +6,7 @@
 grammar dialog;
 
 
-//a object posso dare un range di valori come nell'esempio di digit, nel mio caso metterò i vestiti
+//ad object gli do un range di valori come nell'esempio di digit, ma nel mio caso i vestiti
 //<statement> = this <object> is <OK>;
 
 
@@ -59,6 +59,7 @@ grammar dialog;
 
 
 //NON CANCELLARE NIENTE INERENTE AL WEATHER COMMAND ALTRIMENTI NON VANNO PIù LE PREVISIONI, notare che Monday... Sunday sono i comandi che l'utente dice a parola
+
 <weather_command> = monday	|
 		    tuesday     |
 		    wednesday   |
@@ -71,11 +72,10 @@ grammar dialog;
 		    
 
 
-<menu_command> =  trendy [[or] discounts]    |
+<menu_command> =  discount  |
 
  
                  shopping  [with [the] salesperson]   |
-
 
                   weather [forecast]         |
 		  [go to [the]] calculator   |              
@@ -83,7 +83,7 @@ grammar dialog;
 
 
 
-//calculator
+
 <calculator_command> = [show | check] balance |
 
                        deposit <number>       |
@@ -98,43 +98,45 @@ grammar dialog;
 
 
 //diversi <shopping command> ognuno per la frase del cliente, a ogni frase su console la risposta del shop assistant
-<shopping_command> =  jersey | 
+<shopping_command> =  jersey     | 
 		      undershirt |
-		      trousers  |
-		      shoes    |
-		      jeans   |
-		      skirt |
-		      dress |
-		      underwear|
-		      jacket|
+		      trousers   |
+		      shoes      |
+		      jeans      |
+		      skirt      |
+		      dress      |
+		      underwear  |
+		      jacket     |
 
-		      hat  |
+		      hat        |
 		      flip flop  |
-		      scarf    |
-		      boots |
-		      shirt |
-		      sandals;
+		      scarf      |
+		      boots      |
+		      shirt      |
+		      sandals    ;
 
-//dopo la scelta del tipo di vestito, sezione taglia
-<trousers_command> =  smaller |
-		      bigger  |
-		      ok      ;
+<trousers_command> =  small              |
+		      medium             |
+		      large              |
+		      extra large        |
+		      double extra large |
+		      ok                 ;
 
-//sezione prezzo
-<ok_command> =  cheaper |
+
+
+<ok_command> =  cheaper        |
 		more expensive |
-		discount |
-		yes ;	
+		discount       |
+		yes            ;	
 
-//sezione fine dialogo
 <yes_command> = ok |
 		no;
  
 		
                             
                                                                  
-//trendy
-<trendy_command>= shop [window]             |
+
+<discount_command>= shop [window]             |
 		  discounts	          |
 		  back			  ;
 
@@ -146,5 +148,6 @@ grammar dialog;
 
 
 
-public <command> = <menu_command> | <weather_command> | <calculator_command> | <trendy_command> | <shopping_command> | <trousers_command> |  <ok_command> | <yes_command>;
+
+public <command> = <menu_command> | <weather_command> | <calculator_command> | <discount_command> | <shopping_command> | <trousers_command> |  <ok_command> | <yes_command>;
 

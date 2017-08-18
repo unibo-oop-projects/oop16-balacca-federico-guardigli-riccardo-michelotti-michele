@@ -1,9 +1,10 @@
 package speech.model;
 
-import edu.cmu.sphinx.alignment.tokenizer.Utterance;
+
 import edu.cmu.sphinx.api.Configuration;
 import edu.cmu.sphinx.api.LiveSpeechRecognizer;
 import speech.utils.Constants;
+import view.speech.SpeechController;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -12,13 +13,33 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+//TODO nello shopping commenti in verde da cancellare quando è tutto a posto
+
 // Use of the pattern Model/Controller for SpeechRecognition. 
 //It will be connected to the principal view of the project
-
 /**
  * The model implements the business logic.
  * Use of the singleton: it provides a single controller
  */
+
+//TODO ogni volta che PULLI vai a recuperare il codice in ClientController()->startVoice() che è il seguente
+/*void StartVoice(MouseEvent event) {
+// quando viene premuto start voice come deve cambiare l'interfaccia grafica?
+//il pulsante start voice o viene disabilitato oppure il pulsante cambia nome e diventa stopVoice 
+//dopo che ha finito qui, deve uscire il menu sull'interfaccia grafica con i miei comandi e ogni volta
+//che nomino un parola nel menu bisogna creare un metodo che modifichi l'interfaccia grafica
+try {
+	Model model=Model.getInstance();
+	Controller controller= Controller.getInstance();
+	controller.setModel(model);
+	controller.enableVoiceRecognition();
+} catch (IOException e) {
+	// TODO Auto-generated catch block
+	e.printStackTrace();
+}
+
+
+}*/
 public class Model {
 	private Configuration configuration;
 	private LiveSpeechRecognizer jsgfRecognizer ;
@@ -65,7 +86,7 @@ public class Model {
 		while (true) {
 			System.out.println("Choose menu item:");
 			System.out.println("Shopping [with the salesperson]");
-			System.out.println("Trendy:[new entries]");
+			System.out.println("Discount:[new entries]");
 			System.out.println("Weather forecast");
 			System.out.println("Calculator");
 			System.out.println("Exit the program");
@@ -77,9 +98,9 @@ public class Model {
 				break;
 			}
 
-			else if (utterance.equals("trendy")) {
+			else if (utterance.equals("discount")) {
 				jsgfRecognizer.stopRecognition();
-				recognizeTrendy();
+				recognizeDiscount();
 				jsgfRecognizer.startRecognition(true);
 			}
 
@@ -108,22 +129,18 @@ public class Model {
 	public void stopRecognition(){
 		jsgfRecognizer.stopRecognition();
 	}
-	/** a support enum for the method recognizeShopping(), 
-	 * where they discuss about the size
-	 */
-	public enum Size{
-		S, M, L, XL, XXL,
-	}
+	
 	/**
 	 * a support enum for the methos recognizeShopping(), with all the items in the shop
+	 * I use it for programming with lambdas
 	 * @param word
 	 *
 	 */
-	public enum Clothes{//TODO aggiungi in base a quello che mettono loro
+	public enum Clothes{
 		JERSEY("jersey"), TSHIRT("tshirt"), UNDERSHIRT("undershirt"), TROUSERS("trousers"),
 		JEANS("jeans"), SKIRT("skirt"), LONGSKIRT("skirt"), UNDERWEAR_WOMAN("underwear"),
 		JACKET("jacket"),UNDERWEAR_MAN("underwear"), HAT("hat"), SCARF("scarf"),
-		SHOES("shoes"), BOOTS("boots"), SANDALS("sandals"), FLIP_FLOP("flip flop");
+		SHOES("shoes"), BOOTS("boots"), SANDALS("sandals"), FLIP_FLOP("flip flop"), NONE(" ");
 
 		private String word;
 
@@ -147,12 +164,41 @@ public class Model {
 			return map.get(word);
 		}
 
+
+	}
+
+	/**
+	 * a support enum for the methos recognizeSize(), with all the sizes.
+	 * I use it for programming with lambdas
+	 * @param word
+	 *
+	 */
+	public enum Size{
+		S("S","small"),M("M","medium"),L("L","large"),
+		XL("XL","extra large"),XXL("XXL","double extra large");
+
+		private String number;
+		private String word;
+
+		Size(String number, String word) {
+			this.number= number;
+			this.word = word;
+		}
+
+		public String word() {
+			return word;
+		}
+
+		public String number(){
+			return number;
+		}
 	}
 
 
 	/**
 	 * MACRO for the weather forecast
 	 * a support for the method recognizeWeather()
+	 * I use it for programming with lambdas
 	 * @param actualWeather
 	 * @param word
 	 */
@@ -182,18 +228,15 @@ public class Model {
 		}
 
 	}
-
-
-
 	/**
 	 * method for viewing a shop window with the trendiest clothes and their discounts
 	 * @param recognizer
 	 * @return void
 	 */
-	private void recognizeTrendy() {
+	private void recognizeDiscount() {
 		System.out.println("Choose menu item:");
 		System.out.println("shop window (say 'shop')");   
-		System.out.println("[discounts] in new entries (say 'discount')");
+		System.out.println("[discounts] in new entries (say 'discounts')");
 		System.out.println("back");
 
 
@@ -209,55 +252,92 @@ public class Model {
 				//oppure ti fa vedere gli ultimi capi aggiunti nel negozio
 			}
 
-			else
+			else if(utterance.equals("discounts")){
 				System.out.println("New entries in discount: ... End with 'back'");
-			//da fare collegamento: fa vedere i capi in discount
+				//da fare collegamento: fa vedere i capi in discount
+			}
 		}
 		jsgfRecognizer.stopRecognition();
 	}
 	/**
 	 * a method utility for recognizeShopping, where they discuss about the size
+	 * Sometimes is hard to recognize 'large' , maybe for the pronunciation
 	 * @param string that is a specific item I've choosen
 	 * @return void
 	 */
 	private void recognizeSize(String string) {
-		System.out.println("Do you want another size/number?");
-		System.out.println("You can choose a specified item you're interested in");
+		System.out.println("What size/number would you want?");
 		System.out.println("Choose menu item:");
-		System.out.println("'smaller' (if you want to view smaller sizes of the same type)");
-		System.out.println("'bigger' (if you want to view bigger sizes of the same type)");
+		System.out.println("say 'small' (if you want a S size)");
+		System.out.println("say 'medium' (if you want a M size)");
+		System.out.println("say 'large' (if you want a L size");
+		System.out.println("say 'extra large' (if you want a XL size");
+		System.out.println("say 'double extra large' (if you want a XXL size");
 		System.out.println("'Ok' (if the item is ok-> (with ok you continue to talk with me about it) or if you want to return to the principal menu");
 
 
 		while (true) {
 			final String utterance = jsgfRecognizer.getResult().getHypothesis();
-			if(utterance.startsWith("smaller")){
-				System.out.println("smaller");
+			Map<String,String> sizes=new HashMap<>();
+			Arrays.asList(Size.values()).stream().forEach(x->sizes.put(x.word(),x.number));
+			if(utterance.endsWith("ok")){
+				System.out.println("ok");
+				System.out.println("Continue to talk with me about this");
+				break;
+			}else{
+				sizes.keySet().stream().forEach(x->{
+					if(utterance.equals(x)){
+						System.out.println(sizes.get(x));
+						//TODO COME FARE COLLEGAMENTO
+						//x per esempio è small, sizes.get(x) è il numero di taglia, cioè S.
+						//quando richiamo il filtro richiamo il metodo della view 
+						//e ci passo come taglia sizes.get(x)
+						//altrimenti se non va, cambia COME in clothes e metti getEnum()
+					}
+
+
+				});
+
+			}
+		}
+	}
+	/*if(utterance.startsWith("small")){
+				System.out.println("S size");
+				//C'è UN METODO NELLA VIEW DI GUARDO, SENTIRE SUL VOCALE
 				//fai il collegamento con loro, specificando string, string per esempio puï¿½ essere trousers, cosï¿½ mi fa vedere i pantaloni
+				//Quando mi dice di vedere dei pantaloni avevo selezionato UN pantalone, ora mi chiede se la taglia di quel pantalone andava bene, se smaller mi fa vedere la taglia più piccola e così via
 				//collegamento per taglie piï¿½ piccole, string ï¿½ il capo specifico
-				//filtro. se la taglia Ã¨ m metti degli if che la piÃ¹ piccola della m Ã¨ la s e la piÃ¹ grande Ã¨ la l
-			}else if(utterance.startsWith("bigger")){
-				System.out.println("bigger");
+			}if(utterance.startsWith("medium")){
+				System.out.println("M size");
 				//colegamento con quello degli altri per taglie piï¿½ grandi
 				//prevelo con il set il numero di taglia di un capo che ho evidenziato,ad esempio, la taglia ï¿½ un l. Se voglio una taglia minore filtro su taglia m
 				//faccio un if, se la taglia del capo che ho lï¿½ davanti ï¿½ tot, con l'if stabilisco la piï¿½ piccola e la piï¿½ grande
 				//lo faccio per ogni taglia
-				//if xl bigger=xxl smaller=l
+				//if xl bigger=xxl smaller=l, stanno mettendo un filtro apposita
+			}if(utterance.startsWith("large")){
+				System.out.println("L size");
+				//collegamento
+			}if(utterance.startsWith("extra large")){
+				System.out.println("XL size");
+				//collegamento
+			}if(utterance.startsWith("double extra large")){
+				System.out.println("XXL size");
+				//collegamento
 			}else if(utterance.endsWith("ok")){
 				//la taglia va bene
 				System.out.println("ok");
 				System.out.println("Continue to talk with me about this");
 				break;
 			}
+		}*/
 
-			//collegamento 2 con gli altri sulla taglia
+	//collegamento 2 con gli altri sulla taglia
 
-			//recognizer.stopRecognition();
-		}
-	}
+	//recognizer.stopRecognition();
+
 	/**
 	 * a method utility for recognizeShopping, when they discuss about the price
-	 * @param string taht is a specific item I've chosen
+	 * @param string that is a specific item I've chosen
 	 * @return void
 	 */
 	private void recognizePrice(String string){
@@ -275,13 +355,16 @@ public class Model {
 				System.out.println("Cheaper");
 				//fai il collegamento con loro, specificando string, string per esempio puï¿½ essere trousers, cosï¿½ mi fa vedere i pantaloni piï¿½ cheaper
 				//collegamento per costi minori, string ï¿½ il capo specifico
+				//TODO FARE COLLEGAMENTO CON VIEW
 			}else if(utterance.startsWith("more expensive")){
 				System.out.println("more expensive");
 				//colegamento con quello degli altri per i capi del genere string che costano di piï¿½
 				//la funzione prezzo la devono fare
+				//TODO FARE COLLEGAMENTO CON VIEW
 			}else if(utterance.startsWith("discount")){
 				//collegamento con quello degli altri per i capi del genere string che sono in sconto, esempio filtro sconto+ filtro tipoVestiario
 				System.out.println("in discount");
+				//TODO FARE COLLEGAMENTO CON VIEW
 			}else if(utterance.endsWith("yes")){
 				//la taglia va bene
 				System.out.println("yes");
@@ -320,7 +403,7 @@ public class Model {
 
 	/**
 	 * dialog with the salesperson, with other methods for discussing about the size, the price..
-	 * ps: avoid uttering shirt, scarf, jersey,skirt,dress. They are contained in the SpeechRecognition vocabulary but the speechRecognition difficultly recognizes them
+	 * ps: avoid uttering shirt, scarf, jersey,skirt. They are contained in the SpeechRecognition vocabulary but the speechRecognition difficultly recognizes them
 	 * Sometimes it can happen that it recognizes them, but it's more rarely. Maybe it could depends also from the pronunciation
 	 *
 	 */
@@ -335,14 +418,12 @@ public class Model {
 		System.out.println("SHOES, BOOTS, SANDALS, FLIP_FLOP, DRESS");
 		System.out.println("-------------------------------");
 		System.out.println("EXAMPLE: Say 'trousers'");
-		System.out.println("Say 'Back' if you want to exit");
-		
 		//Per ognuno di questi implementare dei comandi interni
 		//Questi comandi interni sono uguali
 		//yes
 		//do you have cheaper| another size...? con gli or (guarda jsfg)
 		// poi chiede dove sono le fitting rooms
-		//TODO qui implementare il dialogo
+
 		List<String> clothes=new ArrayList<>();
 		/*for(Clothes c: Clothes.values()){
 			clothes.add(c.word());
@@ -477,9 +558,21 @@ public class Model {
 					if(utterance.startsWith(x)){
 						System.out.println(utterance);
 						//collegarlo con il loro. ad esempio la utterance ï¿½ trousers e mi fa vedere i pantaloni
-						//Richiamo il metodo sotto per collegarlo, non c'ï¿½ la ista dei garment
-						//SearchImpl.searchByType(list, Clothes.getEnum(utterance));
+						//poi io dovrò sceglierne cliccandoci uno che mi ispira
+						//searchByType deve prendere in ingresso la lista di tutti i garment, come ottenerla?
+						// filtra e mi restituisce la lista di tutti i garment del tipo che io ho nominato
+						//questa lista deve essere visualizzata sul'interfaccia grafica, mi serve un metodo che me li visualizza
+						//la stessa cosa per la taglia e il prezzo
 
+						//l'ho commentata, mi manca la lista dei garment
+						//SearchImpl.searchByType(list, Clothes.getEnum(utterance));
+						//System.out.println(Clothes.getEnum(utterance));
+
+						//TODO COME FARE collegamento!!!
+						//x per esempio è utterance, cioè trousers, Clothes.getEnum(utterance) è TROUSERS in maiuscolo
+						//quando richiamo il filtro richiamo il metodo della view 
+						//e ci passo come parametro Clothes.getEnum(utterance), cioè in questo caso TROUSERS, perchè mi sa 
+						//che il metodo della view passa così penso
 						dialog(x);
 					}
 				});
@@ -494,6 +587,7 @@ public class Model {
 		//System.out.println(utterance);
 		//collegamento->mi fa vedere le string
 		System.out.println("Here there are!");
+		//System.out.println("Click on a specific item to continue the dialog");
 		//metodo per fare il collegamento per decidere la taglia
 		recognizeSize(string);
 		//metodo per fare il collegamento per decidere il prezzo
@@ -503,7 +597,7 @@ public class Model {
 
 	/**
 	 * A method that implements a calculator that executes, with voices commands, simple operations
-	 It could be useful for example if a customer wants to check if he/she has got enough money to buy what he/she have chosen
+	 * It could be useful for example if a customer wants to check if he/she has got enough money to buy what he/she have chosen
 	 */
 	private void recognizerCalculator() {
 		System.out.println("This is a ' very simple calculator' voice menu");
