@@ -11,12 +11,12 @@ import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXToggleButton;
 
 import javafx.fxml.FXML;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.FlowPane;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
 import view.utils.Utils;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.FlowPane;
 
 
 public class FilterBarController {
@@ -48,6 +48,27 @@ public class FilterBarController {
     @FXML
     private JFXToggleButton tgl_filters;
     
+    
+    private static FilterBarController istance=null; //riferimento all' istanza
+
+    private FilterBarController() {}//costruttore
+
+    public static FilterBarController getIstance() {
+            if(istance==null){
+                    istance = new FilterBarController();
+            }
+            return istance;
+    }
+        
+    @FXML
+    void initialize() {
+    	sld_pricerange.setLowValue(10);
+    	sld_pricerange.setHighValue(50);
+    	chb_filtertype.getItems().setAll(TypeDress.values());
+    	chb_filtersize.getItems().setAll(DressSize.values());
+    	chb_filterbrand.getItems().setAll(Brand.values());
+    }
+      
     @FXML
     void ToggleFilters(MouseEvent event) {
     	Utils.PlaySound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
@@ -58,14 +79,5 @@ public class FilterBarController {
     		flp_advancedfilters.setDisable(false);
     		
     	}
-    }
-
-    @FXML
-    void initialize() {
-    	sld_pricerange.setLowValue(10);
-    	sld_pricerange.setHighValue(50);
-    	chb_filtertype.getItems().setAll(TypeDress.values());
-    	chb_filtersize.getItems().setAll(DressSize.values());
-    	chb_filterbrand.getItems().setAll(Brand.values());
     }
 }

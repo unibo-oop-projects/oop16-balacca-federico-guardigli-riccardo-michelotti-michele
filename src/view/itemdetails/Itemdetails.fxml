@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1" fx:controller="view.itemdetails.ItemdetailsController">
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <BorderPane fx:id="borderpane_itemdetail" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
@@ -97,13 +97,13 @@
                               <Font size="18.0" />
                            </font>
                         </JFXTextField>
-                        <JFXComboBox fx:id="chb_size" labelFloat="true" prefWidth="188.0" />
-                        <JFXComboBox fx:id="chb_brand" labelFloat="true" prefWidth="188.0">
+                        <JFXComboBox fx:id="chb_size" disable="true" labelFloat="true" prefWidth="188.0" />
+                        <JFXComboBox fx:id="chb_brand" disable="true" labelFloat="true" prefWidth="188.0">
                            <VBox.margin>
                               <Insets top="10.0" />
                            </VBox.margin>
                         </JFXComboBox>
-                        <JFXComboBox fx:id="chb_type" labelFloat="true" prefWidth="188.0">
+                        <JFXComboBox fx:id="chb_type" disable="true" labelFloat="true" prefWidth="188.0">
                            <VBox.margin>
                               <Insets top="5.0" />
                            </VBox.margin>

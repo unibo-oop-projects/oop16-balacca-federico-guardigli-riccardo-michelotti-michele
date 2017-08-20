@@ -1,10 +1,14 @@
 package view.admin;
-import com.jfoenix.controls.JFXButton;
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import com.jfoenix.controls.JFXButton;
+
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
+import view.client.ClientController;
+import view.itemdetails.ItemdetailsController;
 
 public class AdminController {
 
@@ -28,30 +32,51 @@ public class AdminController {
     
     @FXML
     private VBox vbox_menu;
+    
+    
+    private static AdminController istance=null;
+    
+    private AdminController() {}
 
-    @FXML
-    void AddGarment(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/itemdetails/Itemdetails.fxml");
+    public static AdminController getIstance() {
+            if(istance==null){
+                    istance = new AdminController();
+            }
+            return istance;
     }
-
-    @FXML
-    void ChangeGarment(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml");
-    }
-
-    @FXML
-    void CreateShop(MouseEvent event) {
-
-    }
-
-    @FXML
-    void RemoveGarment(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml");
-    }
-
+    
+    ClientController cc = ClientController.getIstance();
+    ItemdetailsController ic = ItemdetailsController.getIstance();
+    
     @FXML
     void initialize() {
     	view.utils.Utils.LoadSidebar(vbox_menu);
 
+    }
+
+    @FXML
+    void AddGarment(MouseEvent event) {
+    	ic.setAdmin(true);
+    	ic.setMode(0);
+    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/itemdetails/Itemdetails.fxml",ic);
+    }
+
+    @FXML
+    void ChangeGarment(MouseEvent event) {
+    	cc.setAdmin(true);
+    	cc.setMode(1);
+    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml",cc);
+    }
+
+    @FXML
+    void CreateShop(MouseEvent event) {
+    	System.err.println("not yet implemented");
+    }
+
+    @FXML
+    void RemoveGarment(MouseEvent event) {
+    	cc.setAdmin(true);
+    	cc.setMode(0);
+    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml",cc);
     }
 }

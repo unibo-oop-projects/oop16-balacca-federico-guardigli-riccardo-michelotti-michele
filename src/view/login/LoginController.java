@@ -8,6 +8,7 @@ import com.jfoenix.controls.JFXButton;
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
+import view.admin.AdminController;
 
 public class LoginController {
 
@@ -23,16 +24,28 @@ public class LoginController {
     
     @FXML
     private VBox vbox_menu;
+    
+    private static LoginController istance=null;
 
-    @FXML
-    void Login(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_login, "/view/admin/Admin.fxml");
+    private LoginController() {}
 
+    public static LoginController getIstance() {
+            if(istance==null){
+                    istance = new LoginController();
+            }
+            return istance;
     }
-
-
+    
+    AdminController ac = AdminController.getIstance();
+    
     @FXML
     void initialize() {
     	view.utils.Utils.LoadSidebar(vbox_menu);
+    }
+    
+    @FXML
+    void Login(MouseEvent event) {
+    	view.utils.Utils.ChangeFxml(btn_login, "/view/admin/Admin.fxml",ac);
+
     }
 }
