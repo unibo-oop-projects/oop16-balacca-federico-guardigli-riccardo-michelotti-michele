@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import view.admin.AdminController;
+import view.shopcreator.ShopCreatorController;
 
 public class LoginController {
 
@@ -36,7 +37,8 @@ public class LoginController {
             return istance;
     }
     
-    AdminController ac = AdminController.getIstance();
+
+    ShopCreatorController scc = ShopCreatorController.getIstance();
     
     @FXML
     void initialize() {
@@ -45,7 +47,7 @@ public class LoginController {
     
     @FXML
     void Login(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_login, "/view/admin/Admin.fxml",ac);
+    	view.utils.Utils.ChangeFxml(btn_login, "/view/shopcreator/ShopCreator.fxml",scc);
 
     }
 }
