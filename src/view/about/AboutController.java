@@ -16,7 +16,20 @@ public class AboutController {
 
     @FXML
     private VBox vbox_menu;
+    
+    private static AboutController istance=null; //riferimento all' istanza
 
+    private AboutController() {}//costruttore
+
+    public static AboutController getIstance() {
+            if(istance==null){
+                    istance = new AboutController();
+            }
+            System.out.println("Istanza");
+            return istance;
+    }
+    
+    
     @FXML
     void initialize() {
     	view.utils.Utils.LoadSidebar(vbox_menu);

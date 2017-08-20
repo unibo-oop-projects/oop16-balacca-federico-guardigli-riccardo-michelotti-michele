@@ -9,8 +9,8 @@ import com.jfoenix.controls.JFXTextField;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -65,7 +65,29 @@ public class ItemdetailsController {
     @FXML
     private VBox vbox_menu;
     
-    private Boolean Admin=true;
+    private Boolean Admin=false;
+    
+    private int mode = 0; //0 : add   1 : change
+    
+    
+    
+    public void setMode(int mode) {
+		this.mode = mode;
+	}
+
+	private static ItemdetailsController istance=null; //riferimento all' istanza
+
+    private ItemdetailsController() {}//costruttore
+
+    public static ItemdetailsController getIstance() {
+            if(istance==null){
+                    istance = new ItemdetailsController();
+            }
+            System.out.println("Istanza");
+            return istance;
+    }
+    
+    
 
     @FXML
     void initialize() {

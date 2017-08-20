@@ -14,6 +14,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
@@ -26,6 +27,9 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
+import view.filterbar.FilterBarController;
+import view.itemdetails.ItemdetailsController;
+import view.speech.SpeechController;
 import view.utils.Utils;
 
 
@@ -74,6 +78,26 @@ public class ClientController {
     
     private int mode=0; // 0=delete 1=modify 
     
+    
+    public void setMode(int mode) {
+		this.mode = mode;
+	}
+
+	private static ClientController istance=null; //riferimento all' istanza
+
+    private ClientController() {}//costruttore
+
+    public static ClientController getIstance() {
+            if(istance==null){
+                    istance = new ClientController();
+            }
+            System.out.println("Istanza");
+            return istance;
+    }
+    
+    
+    
+    
     @FXML
     void initialize() {
     	btn_voice.setText("");
@@ -97,18 +121,29 @@ public class ClientController {
     @FXML
     void StartVoice(MouseEvent event) {
     	Utils.PlaySound("SpeechOn.wav");
-    	//TODO voice init goes here
-    	Utils.NewWindow("/view/speech/Speech.fxml");
+    	SpeechController sc = SpeechController.getIstance();
+    	Utils.NewWindow("/view/speech/Speech.fxml",sc);
+    	sc.SetOutput("hello");
+    	sc.SetOutput("fuck you");
+    	sc.ClearOutput();
     	
     }
     
-    void setup_fxmls(){
+    public void setAdmin(Boolean admin) {
+		Admin = admin;
+	}
+
+	void setup_fxmls(){
     	
     	Utils.LoadSidebar(vbox_menu);
         
         BorderPane borderpane;
         try {
-            borderpane = FXMLLoader.load(getClass().getResource("/view/filterbar/FilterBar.fxml"));
+        	FilterBarController fb = FilterBarController.getIstance();
+        	FXMLLoader loader = new FXMLLoader();
+		    loader.setController(fb);
+		    loader.setLocation(view.utils.Utils.class.getResource("/view/filterbar/FilterBar.fxml"));
+		    borderpane = loader.load();
             client_filterbar.getChildren().add(borderpane);
         } catch (IOException e1) {
             e1.printStackTrace();
@@ -148,9 +183,9 @@ public class ClientController {
 	        label.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
                 @Override
                 public void handle(MouseEvent event) {
-                	
+                	ItemdetailsController ic = ItemdetailsController.getIstance();
                 	if(!Admin){
-                	Utils.NewWindow("/view/itemdetails/Itemdetails.fxml");
+                		Utils.NewWindow("/view/itemdetails/Itemdetails.fxml",ic);
                 	}
                 	
                 	if(Admin && mode==0){
@@ -166,7 +201,8 @@ public class ClientController {
                 	}
                 	
                 	if(Admin && mode==1){
-                		
+                		ic.setMode(1);
+                		Utils.NewWindow("/view/itemdetails/Itemdetails.fxml",ic);
                 	}
                 }
             });

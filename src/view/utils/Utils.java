@@ -21,10 +21,13 @@ public final class Utils {
 	
 	private static boolean IsSpeechOpen = false;
 	
-	public final static void ChangeFxml(Node node,String FxmlFile){
+	public final static void ChangeFxml(Node node,String FxmlFile,Object controller){
 		try {
 		    Stage stage=(Stage) node.getScene().getWindow();
-		    Parent root = FXMLLoader.load(view.utils.Utils.class.getResource(FxmlFile));
+		    FXMLLoader loader = new FXMLLoader();
+		    loader.setController(controller);
+		    loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
+		    Parent root = (Parent) loader.load();
 		    Scene scene = new Scene(root);
 		    stage.setScene(scene);
 		    stage.show();
@@ -33,15 +36,17 @@ public final class Utils {
 		}
     }
 	
-	public final static void NewWindow(String FxmlFile){
+	public final static void NewWindow(String FxmlFile,Object controller){
 		try {
 			if(FxmlFile.contains("Speech")){
 				if(IsSpeechOpen){
 					return;
 				}
 			}
-			FXMLLoader fxmlLoader = new FXMLLoader(Utils.class.getResource(FxmlFile));
-            Parent root1 = (Parent) fxmlLoader.load();
+			FXMLLoader loader = new FXMLLoader();
+		    loader.setController(controller);
+		    loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
+            Parent root1 = (Parent) loader.load();
             Stage stage = new Stage();
             stage.setScene(new Scene(root1));  
             stage.resizableProperty().setValue(Boolean.FALSE);

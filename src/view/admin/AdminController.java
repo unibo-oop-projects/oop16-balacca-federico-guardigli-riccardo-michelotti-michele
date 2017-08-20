@@ -1,10 +1,14 @@
 package view.admin;
-import com.jfoenix.controls.JFXButton;
 import java.net.URL;
 import java.util.ResourceBundle;
+
+import com.jfoenix.controls.JFXButton;
+
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
+import view.client.ClientController;
+import view.itemdetails.ItemdetailsController;
 
 public class AdminController {
 
@@ -28,15 +32,35 @@ public class AdminController {
     
     @FXML
     private VBox vbox_menu;
+    
+    
+    private static AdminController istance=null; //riferimento all' istanza
+
+    private AdminController() {}//costruttore
+
+    public static AdminController getIstance() {
+            if(istance==null){
+                    istance = new AdminController();
+            }
+            System.out.println("Istanza");
+            return istance;
+    }
+    
+    ClientController cc = ClientController.getIstance();
+    ItemdetailsController ic = ItemdetailsController.getIstance();
 
     @FXML
     void AddGarment(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/itemdetails/Itemdetails.fxml");
+    	ic.setAdmin(true);
+    	ic.setMode(0);
+    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/itemdetails/Itemdetails.fxml",ic);
     }
 
     @FXML
     void ChangeGarment(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml");
+    	cc.setAdmin(true);
+    	cc.setMode(1);
+    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml",cc);
     }
 
     @FXML
@@ -46,7 +70,9 @@ public class AdminController {
 
     @FXML
     void RemoveGarment(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml");
+    	cc.setAdmin(true);
+    	cc.setMode(0);
+    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml",cc);
     }
 
     @FXML

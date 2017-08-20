@@ -11,12 +11,12 @@ import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXToggleButton;
 
 import javafx.fxml.FXML;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.FlowPane;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
 import view.utils.Utils;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.FlowPane;
 
 
 public class FilterBarController {
@@ -47,6 +47,20 @@ public class FilterBarController {
 
     @FXML
     private JFXToggleButton tgl_filters;
+    
+    
+    private static FilterBarController istance=null; //riferimento all' istanza
+
+    private FilterBarController() {}//costruttore
+
+    public static FilterBarController getIstance() {
+            if(istance==null){
+                    istance = new FilterBarController();
+            }
+            System.out.println("Istanza");
+            return istance;
+    }
+    
     
     @FXML
     void ToggleFilters(MouseEvent event) {
