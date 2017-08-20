@@ -2,13 +2,20 @@ package view.shopcreator;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXToggleButton;
+import com.sun.prism.paint.Color;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
+import view.utils.Utils;
 
 
 public class ShopCreatorController {
@@ -28,6 +35,22 @@ public class ShopCreatorController {
     @FXML
     private FlowPane flp_list;
     
+    @FXML
+    private VBox vbox_menu;
+    
+    @FXML
+    private TextField txt_xcoord;
+
+    @FXML
+    private TextField txt_ycoord;
+
+    @FXML
+    private JFXButton btn_Insert;
+
+    @FXML
+    private JFXButton btn_delete;
+
+    
     
     private static ShopCreatorController istance=null; //riferimento all' istanza
 
@@ -44,8 +67,11 @@ public class ShopCreatorController {
     @FXML
     void initialize() {
     	
+    	Utils.LoadSidebar(vbox_menu);
     	
-    		
+
+    	
+   
     			
     	
 
@@ -60,6 +86,27 @@ public class ShopCreatorController {
     void insertGarment(MouseEvent event) {
 
     }
+    
+
+    @FXML
+    void insertShelf(MouseEvent event) {
+    	
+    	Pane pane = new Pane();
+
+    	pane.setStyle("-fx-background-color: #09c");
+    	pane.setVisible(true);
+    	
+    	
+    	this.grd_shop.add(pane, (Integer.parseInt(this.txt_xcoord.getText())-1), (Integer.parseInt(this.txt_ycoord.getText()))-1);
+
+    }
+
+    @FXML
+    void deleteShelf(MouseEvent event) {
+
+    }
+    
+    
     
     
 	
