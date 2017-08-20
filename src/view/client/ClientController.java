@@ -92,6 +92,7 @@ public class ClientController {
                     istance = new ClientController();
             }
             System.out.println("Istanza");
+            
             return istance;
     }
     
@@ -185,6 +186,7 @@ public class ClientController {
                 public void handle(MouseEvent event) {
                 	ItemdetailsController ic = ItemdetailsController.getIstance();
                 	if(!Admin){
+                		ic.setAdmin(false);
                 		Utils.NewWindow("/view/itemdetails/Itemdetails.fxml",ic);
                 	}
                 	
@@ -201,6 +203,7 @@ public class ClientController {
                 	}
                 	
                 	if(Admin && mode==1){
+                		ic.setAdmin(true);
                 		ic.setMode(1);
                 		Utils.NewWindow("/view/itemdetails/Itemdetails.fxml",ic);
                 	}

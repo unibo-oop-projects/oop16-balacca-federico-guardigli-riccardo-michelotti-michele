@@ -11,6 +11,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Label;
+import javafx.scene.control.SingleSelectionModel;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -119,7 +120,7 @@ public class ItemdetailsController {
     }
 
     
-    void IsAdmin(){
+     void IsAdmin(){
     	lbl_url.setOpacity(1);
     	txt_url.setOpacity(1);
     	txt_url.setEditable(true);
@@ -127,7 +128,11 @@ public class ItemdetailsController {
     	txt_name.setEditable(true);
     	txt_price.setEditable(true);
     	chb_size.setEditable(true);
+    	chb_size.setDisable(false);
     	chb_type.setEditable(true);
+    	chb_type.setDisable(false);
+    	chb_brand.setEditable(true);
+    	chb_brand.setDisable(false);
     	btn_form.setOpacity(1);
     	btn_form.setDisable(false);
     	
@@ -147,12 +152,16 @@ public class ItemdetailsController {
 		this.txt_price.setText(price);
 	}
 
-	public void setTxt_size(String size) {
-		this.txt_size.setText(size);
+	public void setChb_size(DressSize size) {
+		this.chb_size.setValue(size);
 	}
 
-	public void setTxt_color(String color) {
-		this.txt_color.setText(color);
+	public void setChb_brand(Brand brand) {
+		this.chb_brand.setValue(brand);
+	}
+	
+	public void setChb_type(TypeDress color) {
+		this.chb_type.setValue(color);
 	}
 
 	public void setAdmin(Boolean admin) {

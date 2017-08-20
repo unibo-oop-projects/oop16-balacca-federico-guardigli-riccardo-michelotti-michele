@@ -97,13 +97,13 @@
                               <Font size="18.0" />
                            </font>
                         </JFXTextField>
-                        <JFXComboBox fx:id="chb_size" labelFloat="true" prefWidth="188.0" />
-                        <JFXComboBox fx:id="chb_brand" labelFloat="true" prefWidth="188.0">
+                        <JFXComboBox fx:id="chb_size" disable="true" labelFloat="true" prefWidth="188.0" />
+                        <JFXComboBox fx:id="chb_brand" disable="true" labelFloat="true" prefWidth="188.0">
                            <VBox.margin>
                               <Insets top="10.0" />
                            </VBox.margin>
                         </JFXComboBox>
-                        <JFXComboBox fx:id="chb_type" labelFloat="true" prefWidth="188.0">
+                        <JFXComboBox fx:id="chb_type" disable="true" labelFloat="true" prefWidth="188.0">
                            <VBox.margin>
                               <Insets top="5.0" />
                            </VBox.margin>

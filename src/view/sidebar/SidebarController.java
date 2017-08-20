@@ -61,7 +61,7 @@ public class SidebarController {
 
     @FXML
     void OpenSettings(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_about,"/view/itemdetails/Itemdetails.fxml",null);
+    	System.err.println("not yet implemented");
 
     }
     
