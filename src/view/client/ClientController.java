@@ -77,11 +77,6 @@ public class ClientController {
     private Boolean Admin=false;
     
     private int mode=0; // 0=delete 1=modify 
-    
-    
-    public void setMode(int mode) {
-		this.mode = mode;
-	}
 
 	private static ClientController istance=null; //riferimento all' istanza
 
@@ -91,14 +86,9 @@ public class ClientController {
             if(istance==null){
                     istance = new ClientController();
             }
-            System.out.println("Istanza");
-            
             return istance;
     }
-    
-    
-    
-    
+
     @FXML
     void initialize() {
     	btn_voice.setText("");
@@ -124,16 +114,9 @@ public class ClientController {
     	Utils.PlaySound("SpeechOn.wav");
     	SpeechController sc = SpeechController.getIstance();
     	Utils.NewWindow("/view/speech/Speech.fxml",sc);
-    	sc.SetOutput("hello");
-    	sc.SetOutput("fuck you");
-    	sc.ClearOutput();
     	
     }
     
-    public void setAdmin(Boolean admin) {
-		Admin = admin;
-	}
-
 	void setup_fxmls(){
     	
     	Utils.LoadSidebar(vbox_menu);
@@ -211,5 +194,14 @@ public class ClientController {
             });
         }
     }
+    
+    public void setMode(int mode) {
+		this.mode = mode;
+	}
+    
+    
+    public void setAdmin(Boolean admin) {
+		Admin = admin;
+	}
 	
 }

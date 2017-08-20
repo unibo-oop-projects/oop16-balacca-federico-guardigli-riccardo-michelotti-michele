@@ -17,18 +17,16 @@ public class AboutController {
     @FXML
     private VBox vbox_menu;
     
-    private static AboutController istance=null; //riferimento all' istanza
-
-    private AboutController() {}//costruttore
+    private static AboutController istance=null;
+    
+    private AboutController() {}
 
     public static AboutController getIstance() {
             if(istance==null){
                     istance = new AboutController();
             }
-            System.out.println("Istanza");
             return istance;
     }
-    
     
     @FXML
     void initialize() {

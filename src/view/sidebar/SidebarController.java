@@ -29,7 +29,6 @@ public class SidebarController {
     
     @FXML
     void initialize() {
-    	
     }
     
     @FXML

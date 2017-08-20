@@ -25,31 +25,27 @@ public class LoginController {
     @FXML
     private VBox vbox_menu;
     
-    private static LoginController istance=null; //riferimento all' istanza
+    private static LoginController istance=null;
 
-    private LoginController() {}//costruttore
+    private LoginController() {}
 
     public static LoginController getIstance() {
             if(istance==null){
                     istance = new LoginController();
             }
-            System.out.println("Istanza");
             return istance;
     }
     
     AdminController ac = AdminController.getIstance();
     
+    @FXML
+    void initialize() {
+    	view.utils.Utils.LoadSidebar(vbox_menu);
+    }
     
-
     @FXML
     void Login(MouseEvent event) {
     	view.utils.Utils.ChangeFxml(btn_login, "/view/admin/Admin.fxml",ac);
 
-    }
-
-
-    @FXML
-    void initialize() {
-    	view.utils.Utils.LoadSidebar(vbox_menu);
     }
 }

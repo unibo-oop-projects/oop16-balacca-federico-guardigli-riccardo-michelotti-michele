@@ -70,12 +70,6 @@ public class ItemdetailsController {
     
     private int mode = 0; //0 : add   1 : change
     
-    
-    
-    public void setMode(int mode) {
-		this.mode = mode;
-	}
-
 	private static ItemdetailsController istance=null; //riferimento all' istanza
 
     private ItemdetailsController() {}//costruttore
@@ -84,11 +78,8 @@ public class ItemdetailsController {
             if(istance==null){
                     istance = new ItemdetailsController();
             }
-            System.out.println("Istanza");
             return istance;
     }
-    
-    
 
     @FXML
     void initialize() {
@@ -167,4 +158,9 @@ public class ItemdetailsController {
 	public void setAdmin(Boolean admin) {
 		Admin = admin;
 	}
+	
+    public void setMode(int mode) {
+		this.mode = mode;
+	}
+
 }

@@ -34,20 +34,25 @@ public class AdminController {
     private VBox vbox_menu;
     
     
-    private static AdminController istance=null; //riferimento all' istanza
-
-    private AdminController() {}//costruttore
+    private static AdminController istance=null;
+    
+    private AdminController() {}
 
     public static AdminController getIstance() {
             if(istance==null){
                     istance = new AdminController();
             }
-            System.out.println("Istanza");
             return istance;
     }
     
     ClientController cc = ClientController.getIstance();
     ItemdetailsController ic = ItemdetailsController.getIstance();
+    
+    @FXML
+    void initialize() {
+    	view.utils.Utils.LoadSidebar(vbox_menu);
+
+    }
 
     @FXML
     void AddGarment(MouseEvent event) {
@@ -73,11 +78,5 @@ public class AdminController {
     	cc.setAdmin(true);
     	cc.setMode(0);
     	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml",cc);
-    }
-
-    @FXML
-    void initialize() {
-    	view.utils.Utils.LoadSidebar(vbox_menu);
-
     }
 }

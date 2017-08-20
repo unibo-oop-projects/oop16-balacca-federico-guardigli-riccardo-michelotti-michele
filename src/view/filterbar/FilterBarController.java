@@ -57,11 +57,18 @@ public class FilterBarController {
             if(istance==null){
                     istance = new FilterBarController();
             }
-            System.out.println("Istanza");
             return istance;
     }
-    
-    
+        
+    @FXML
+    void initialize() {
+    	sld_pricerange.setLowValue(10);
+    	sld_pricerange.setHighValue(50);
+    	chb_filtertype.getItems().setAll(TypeDress.values());
+    	chb_filtersize.getItems().setAll(DressSize.values());
+    	chb_filterbrand.getItems().setAll(Brand.values());
+    }
+      
     @FXML
     void ToggleFilters(MouseEvent event) {
     	Utils.PlaySound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
@@ -72,14 +79,5 @@ public class FilterBarController {
     		flp_advancedfilters.setDisable(false);
     		
     	}
-    }
-
-    @FXML
-    void initialize() {
-    	sld_pricerange.setLowValue(10);
-    	sld_pricerange.setHighValue(50);
-    	chb_filtertype.getItems().setAll(TypeDress.values());
-    	chb_filtersize.getItems().setAll(DressSize.values());
-    	chb_filterbrand.getItems().setAll(Brand.values());
     }
 }

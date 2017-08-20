@@ -8,15 +8,14 @@ public class SpeechController {
     @FXML
     private TextArea txt_speech;
     
-    private static SpeechController istance=null; //riferimento all' istanza
-
-    private SpeechController() {}//costruttore
+    private static SpeechController istance=null;
+    
+    private SpeechController() {}
 
     public static SpeechController getIstance() {
             if(istance==null){
                     istance = new SpeechController();
             }
-            System.out.println("Istanza");
             return istance;
     }
     

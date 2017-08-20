@@ -20,6 +20,7 @@ import javafx.stage.WindowEvent;
 public final class Utils {
 	
 	private static boolean IsSpeechOpen = false;
+	private static boolean IsItemOpen = false;
 	
 	public final static void ChangeFxml(Node node,String FxmlFile,Object controller){
 		try {
@@ -43,6 +44,13 @@ public final class Utils {
 					return;
 				}
 			}
+			
+			if(FxmlFile.contains("Item")){
+				if(IsItemOpen ){
+					return;
+				}
+			}
+			
 			FXMLLoader loader = new FXMLLoader();
 		    loader.setController(controller);
 		    loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
@@ -55,12 +63,20 @@ public final class Utils {
             	IsSpeechOpen=true;
             }
             
+            if(FxmlFile.contains("Item")){
+            	IsItemOpen=true;
+            }
+            
             stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
                 public void handle(WindowEvent we) {
                     if(FxmlFile.contains("Speech")){
                     	IsSpeechOpen=false; 
                     	Utils.PlaySound("SpeechOff.wav");
                     	
+                    }
+                    
+                    if(FxmlFile.contains("Item")){
+                    	IsItemOpen=false;
                     }
                 }
             });        
