@@ -6,7 +6,7 @@ import java.util.Map;
 public enum TypeDress { 
 	
 	JERSEY ("jersey"), TSHIRT ("tshirt"), UNDERSHIRT("undershirt"), TROUSERS("trousers"),
-	JEANS("jeans"), SKIRT("skirt"), DREES("dress"), 
+	JEANS("jeans"), SKIRT("skirt"), DRESS("dress"), 
 	JACKET("jacket"), UNDERWEAR("underwear"), HAT("hat"), SHOES("shoes"), 
 	BOOTS("boots"), SANDALS("sandals"), FLIP_FLOP("flip flop"),
 	SCARF("scarf"), ANY(" ");
