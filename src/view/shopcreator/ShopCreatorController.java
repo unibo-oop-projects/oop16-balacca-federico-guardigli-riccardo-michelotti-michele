@@ -5,6 +5,7 @@ import com.jfoenix.controls.JFXToggleButton;
 import com.sun.prism.paint.Color;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -17,6 +18,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import view.itemdetails.ItemdetailsController;
 import view.utils.Utils;
+import utilities.ShopElement;
 
 
 public class ShopCreatorController {
@@ -51,6 +53,9 @@ public class ShopCreatorController {
     @FXML
     private JFXButton btn_delete;
     
+    @FXML
+    private ChoiceBox<ShopElement> csb_element;
+    
     private Pane[][] gridPane = new Pane[10][8];
 
     
@@ -71,6 +76,7 @@ public class ShopCreatorController {
     void initialize() {
     	
     	Utils.LoadSidebar(vbox_menu);
+    	this.csb_element.getItems().addAll(ShopElement.values());
     	
 
     	
