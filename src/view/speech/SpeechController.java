@@ -21,7 +21,7 @@ public class SpeechController {
     
     
     public void SetOutput(String output){
-    	txt_speech.insertText(txt_speech.getText().length(), output);
+    	txt_speech.appendText(output);
     }
     
     public void ClearOutput(){

@@ -14,7 +14,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javafx.stage.WindowEvent;
 
 public final class Utils {
@@ -39,15 +41,23 @@ public final class Utils {
 	
 	public final static void NewWindow(String FxmlFile,Object controller){
 		try {
+			
 			if(FxmlFile.contains("Speech")){
 				if(IsSpeechOpen){
 					return;
+				}
+				else{
+					IsSpeechOpen=true;
+					
 				}
 			}
 			
 			if(FxmlFile.contains("Item")){
 				if(IsItemOpen ){
 					return;
+				}
+				else{
+					IsItemOpen=true;
 				}
 			}
 			
@@ -59,13 +69,6 @@ public final class Utils {
             stage.setScene(new Scene(root1));  
             stage.resizableProperty().setValue(Boolean.FALSE);
             stage.show();
-            if(FxmlFile.contains("Speech")){
-            	IsSpeechOpen=true;
-            }
-            
-            if(FxmlFile.contains("Item")){
-            	IsItemOpen=true;
-            }
             
             stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
                 public void handle(WindowEvent we) {
