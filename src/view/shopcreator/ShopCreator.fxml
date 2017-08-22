@@ -28,77 +28,97 @@
             </Label>
          </top>
          <left>
-            <VBox prefHeight="293.0" prefWidth="311.0" spacing="20.0" BorderPane.alignment="CENTER">
+            <VBox BorderPane.alignment="CENTER">
+               <BorderPane.margin>
+                  <Insets top="10.0" />
+               </BorderPane.margin>
                <children>
                   <JFXToggleButton fx:id="tgl_editor" onMouseClicked="#activeEditor" text="Layout Editor">
                      <font>
                         <Font name="System Bold" size="14.0" />
                      </font>
                   </JFXToggleButton>
-                  <Label text="Choose element">
-                     <VBox.margin>
-                        <Insets bottom="-15.0" left="10.0" />
-                     </VBox.margin>
-                     <font>
-                        <Font size="14.0" />
-                     </font>
-                  </Label>
-                  <ChoiceBox fx:id="csb_element" prefWidth="150.0">
+                  <VBox fx:id="vbx_modifier" disable="true" prefHeight="293.0" prefWidth="311.0" spacing="20.0">
+                     <children>
+                        <Label text="Choose element" wrapText="true">
+                           <VBox.margin>
+                              <Insets bottom="-15.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                        </Label>
+                        <ChoiceBox fx:id="csb_element" prefWidth="150.0">
+                           <VBox.margin>
+                              <Insets />
+                           </VBox.margin>
+                        </ChoiceBox>
+                        <Label text="Insert coordinates">
+                           <font>
+                              <Font size="14.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets bottom="-15.0" />
+                           </VBox.margin>
+                        </Label>
+                        <HBox prefHeight="56.0" prefWidth="311.0">
+                           <children>
+                              <TextField fx:id="txt_xcoord" prefWidth="40.0" promptText="X..">
+                                 <HBox.margin>
+                                    <Insets />
+                                 </HBox.margin>
+                              </TextField>
+                              <TextField fx:id="txt_ycoord" prefWidth="40.0" promptText="Y..">
+                                 <HBox.margin>
+                                    <Insets left="30.0" right="30.0" />
+                                 </HBox.margin>
+                              </TextField>
+                              <JFXButton fx:id="btn_Insert" onMouseClicked="#insertShelf" prefWidth="65.0" text="Insert">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </JFXButton>
+                              <JFXButton fx:id="btn_delete" onMouseClicked="#deleteShelf" prefWidth="65.0" text="Delete">
+                                 <HBox.margin>
+                                    <Insets left="30.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </JFXButton>
+                           </children>
+                        </HBox>
+                        <JFXButton fx:id="btn_saveshop" prefWidth="90.0" text="Save Shop">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets bottom="40.0" />
+                           </VBox.margin>
+                        </JFXButton>
+                     </children>
                      <VBox.margin>
                         <Insets left="10.0" />
                      </VBox.margin>
-                  </ChoiceBox>
-                  <Label text="Insert coordinates">
+                  </VBox>
+                  <Label text="Shelf select">
                      <font>
                         <Font size="14.0" />
                      </font>
                      <VBox.margin>
-                        <Insets bottom="-15.0" left="10.0" />
-                     </VBox.margin></Label>
-                  <HBox prefHeight="56.0" prefWidth="311.0">
+                        <Insets bottom="5.0" />
+                     </VBox.margin>
+                     <padding>
+                        <Insets left="10.0" />
+                     </padding>
+                  </Label>
+                  <HBox prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <TextField fx:id="txt_xcoord" prefWidth="40.0" promptText="X..">
+                        <ChoiceBox prefWidth="150.0">
                            <HBox.margin>
                               <Insets left="10.0" />
                            </HBox.margin>
-                        </TextField>
-                        <TextField fx:id="txt_ycoord" prefWidth="40.0" promptText="Y..">
-                           <HBox.margin>
-                              <Insets left="30.0" right="30.0" />
-                           </HBox.margin>
-                        </TextField>
-                        <JFXButton fx:id="btn_Insert" onMouseClicked="#insertShelf" prefWidth="65.0" text="Insert">
-                           <font>
-                              <Font name="System Bold" size="12.0" />
-                           </font></JFXButton>
-                        <JFXButton fx:id="btn_delete" onMouseClicked="#deleteShelf" prefWidth="65.0" text="Delete">
-                           <HBox.margin>
-                              <Insets left="30.0" />
-                           </HBox.margin>
-                           <font>
-                              <Font name="System Bold" size="12.0" />
-                           </font>
-                        </JFXButton>
-                     </children>
-                  </HBox>
-                  <JFXButton fx:id="btn_saveshop" text="Save Shop">
-                     <font>
-                        <Font name="System Bold" size="14.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets />
-                     </VBox.margin>
-                     <padding>
-                        <Insets left="230.0" top="10.0" />
-                     </padding>
-                  </JFXButton>
-                  <Label text="Select Shelf">
-                     <VBox.margin>
-                        <Insets bottom="-15.0" left="10.0" />
-                     </VBox.margin></Label>
-                  <HBox prefHeight="100.0" prefWidth="200.0">
-                     <children>
-                        <ChoiceBox prefWidth="150.0" />
+                        </ChoiceBox>
                         <JFXButton fx:id="btn_insertgarment" onMouseClicked="#insertGarment" text="Insert Garment">
                            <font>
                               <Font name="System Bold" size="12.0" />
@@ -110,9 +130,6 @@
                      </children>
                   </HBox>
                </children>
-               <BorderPane.margin>
-                  <Insets top="10.0" />
-               </BorderPane.margin>
             </VBox>
          </left>
          <bottom>

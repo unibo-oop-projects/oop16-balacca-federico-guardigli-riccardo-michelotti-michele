@@ -1,5 +1,7 @@
 package view.shopcreator;
 
+import java.util.concurrent.ThreadLocalRandom;
+
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXToggleButton;
 import com.sun.prism.paint.Color;
@@ -54,6 +56,9 @@ public class ShopCreatorController {
     private JFXButton btn_delete;
     
     @FXML
+    private VBox vbx_modifier;
+    
+    @FXML
     private ChoiceBox<ShopElement> csb_element;
     
     private Pane[][] gridPane = new Pane[10][8];
@@ -84,7 +89,7 @@ public class ShopCreatorController {
         	for(int j = 0; j < 8; j++){
             	
         		Pane pane = new Pane();
-        		pane.setStyle("-fx-background-color: #09c");
+        		
             	pane.setVisible(false);
         		this.grd_shop.add(pane, i, j);
         		this.gridPane[i][j] = pane;
@@ -99,6 +104,15 @@ public class ShopCreatorController {
 
     @FXML
     void activeEditor(MouseEvent event) {
+    	
+    	Utils.PlaySound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
+    	if(this.vbx_modifier.isDisabled()){
+    		this.vbx_modifier.setDisable(false);
+    	}
+    	else{
+    		this.vbx_modifier.setDisable(true);
+    		
+    	}
 
     }
 
@@ -121,10 +135,19 @@ public class ShopCreatorController {
     	pane.setVisible(true);
     	
     	*/
+    	if(this.csb_element.getValue() == ShopElement.SHELF){
+    	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setStyle("-fx-background-color: #09c");
+    	}else if(this.csb_element.getValue() == ShopElement.YOU_ARE_HERE){
+    		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setStyle("-fx-background-color: #A9C");
+    	}else if(this.csb_element.getValue() == ShopElement.DOOR){
+    		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setStyle("-fx-background-color: #5FB");
+    	}else {
+        	
+        }
+
     	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setVisible(true);
 
-    }
-
+    } 
     @FXML
     void deleteShelf(MouseEvent event) {
 

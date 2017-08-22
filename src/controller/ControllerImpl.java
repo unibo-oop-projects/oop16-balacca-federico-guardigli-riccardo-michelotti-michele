@@ -4,6 +4,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.List;
 
+import javafx.scene.layout.Pane;
 import model.Garment;
 import model.GarmentImpl;
 import utilities.Brand;
@@ -17,7 +18,7 @@ import model.SerializationUtil;
 public class ControllerImpl implements Controller{
 
 	
-	private static final  int [][]INIT_SHOP = new int[15][45]; 
+	private static final  Pane [][]INIT_SHOP = new Pane[10][8]; 
 	private static final  String SHOP_FILE_NAME = "fileshop.dat";
 	
 	
@@ -124,6 +125,12 @@ public class ControllerImpl implements Controller{
 		
 		return this.itemViewList.stream().collect(Shop.getSellList());
 	} 
+	
+	
+		
+	
+	
+	
 	
 	
 	
