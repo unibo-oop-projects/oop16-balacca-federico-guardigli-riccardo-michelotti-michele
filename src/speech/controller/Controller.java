@@ -14,6 +14,9 @@ public class Controller {
 	public void enableVoiceRecognition(){
 		model.startRecognition();
 	}
+	public void disableVoiceRecognition(){
+		model.stopRecognition();
+	}
 	private static Controller instance;
 	private Model model;
 	private Controller() throws IOException{
