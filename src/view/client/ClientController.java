@@ -133,6 +133,7 @@ public class ClientController {
 					controller.setModel(model);
 
 					controller.enableVoiceRecognition();
+				
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
