@@ -15,6 +15,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import view.itemdetails.ItemdetailsController;
 import view.utils.Utils;
 
 
@@ -49,6 +50,8 @@ public class ShopCreatorController {
 
     @FXML
     private JFXButton btn_delete;
+    
+    private Pane[][] gridPane = new Pane[10][8];
 
     
     
@@ -71,6 +74,17 @@ public class ShopCreatorController {
     	
 
     	
+        for(int i = 0; i < 10; i++ ){
+        	for(int j = 0; j < 8; j++){
+            	
+        		Pane pane = new Pane();
+        		pane.setStyle("-fx-background-color: #09c");
+            	pane.setVisible(false);
+        		this.grd_shop.add(pane, i, j);
+        		this.gridPane[i][j] = pane;
+        	}
+        }
+    	
    
     			
     	
@@ -85,25 +99,31 @@ public class ShopCreatorController {
     @FXML
     void insertGarment(MouseEvent event) {
 
+    	ItemdetailsController itc = ItemdetailsController.getIstance();
+    	
+    	view.utils.Utils.ChangeFxml(btn_insertgarment, "/view/itemdetails/Itemdetails.fxml",itc);
+    	
     }
     
 
     @FXML
     void insertShelf(MouseEvent event) {
     	
-    	Pane pane = new Pane();
+    	/*Pane pane = new Pane();
 
     	pane.setStyle("-fx-background-color: #09c");
     	pane.setVisible(true);
     	
-    	
-    	this.grd_shop.add(pane, (Integer.parseInt(this.txt_xcoord.getText())-1), (Integer.parseInt(this.txt_ycoord.getText()))-1);
+    	*/
+    	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setVisible(true);
 
     }
 
     @FXML
     void deleteShelf(MouseEvent event) {
 
+   
+    	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setVisible(false);
     }
     
     
