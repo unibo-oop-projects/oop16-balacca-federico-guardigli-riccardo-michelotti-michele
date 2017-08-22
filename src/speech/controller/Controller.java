@@ -11,9 +11,11 @@ import speech.model.Model;
  */
 //controller con pattern SINGLETON
 public class Controller {
+	//enable the voice recognition
 	public void enableVoiceRecognition(){
 		model.startRecognition();
 	}
+	//disable the voice Recognition
 	public void disableVoiceRecognition(){
 		model.stopRecognition();
 	}
