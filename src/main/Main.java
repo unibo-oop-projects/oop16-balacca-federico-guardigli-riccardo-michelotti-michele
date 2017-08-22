@@ -1,10 +1,14 @@
 package main;
 	
+import java.io.IOException;
+
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import speech.controller.Controller;
+import speech.model.Model;
 import view.client.ClientController;
 import view.utils.Utils;
 import javafx.scene.Parent;
@@ -17,6 +21,19 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
+			
+			new Thread(new Runnable() {
+			     public void run() {
+						try {
+							Model model = Model.getInstance();
+							Controller controller= Controller.getInstance();
+							controller.setModel(model);
+						} catch (IOException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
+			     }
+			}).start();
 			ClientController cc = ClientController.getIstance();
 			FXMLLoader loader = new FXMLLoader();
 		    loader.setController(cc);
@@ -38,7 +55,6 @@ public class Main extends Application {
 			e.printStackTrace();
 		}
 	}
-	
 	public static void main(String[] args) {
 		launch(args);
 	}

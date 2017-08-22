@@ -117,21 +117,8 @@ public class ClientController {
 
 				SpeechController sc = SpeechController.getIstance();
 				Utils.NewWindow("/view/speech/Speech.fxml",sc);
-				//TODO mettere una finestra per dire che si sta caricando, che deve scomparire dopo la riga 119
-				//Prima che venga il menu principale la finestra sta per tempo vuota(durante le configurazioni)
-				/*
-    	Runnable task2 = () -> { sc.ClearOutput(); sc.SetOutput("Attendere"); };
-
-    	// start the thread
-    	new Thread(task2).start();*/
-				//TODO aggiungere frase iniziale
-
-				//voices commands init there
 				try {
-					Model model=Model.getInstance();
-					Controller controller= Controller.getInstance();
-					controller.setModel(model);
-
+					Controller controller = Controller.getInstance();
 					controller.enableVoiceRecognition();
 				} catch (IOException e) {
 					// TODO Auto-generated catch block
