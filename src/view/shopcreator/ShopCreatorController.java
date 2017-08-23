@@ -136,9 +136,12 @@ public class ShopCreatorController {
     	
     	*/
     	if(this.csb_element.getValue() == ShopElement.SHELF){
-    	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setStyle("-fx-background-color: #09c");
+    	//this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setStyle("-fx-background-color: #09c");
+    	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().add(new ImageView(new Image("shelf.png")));
+    	
     	}else if(this.csb_element.getValue() == ShopElement.YOU_ARE_HERE){
     		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setStyle("-fx-background-color: #A9C");
+    	
     	}else if(this.csb_element.getValue() == ShopElement.DOOR){
     		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setStyle("-fx-background-color: #5FB");
     	}else {
@@ -151,8 +154,9 @@ public class ShopCreatorController {
     @FXML
     void deleteShelf(MouseEvent event) {
 
-   
+    	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().clear();
     	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setVisible(false);
+    	
     }
     
     
