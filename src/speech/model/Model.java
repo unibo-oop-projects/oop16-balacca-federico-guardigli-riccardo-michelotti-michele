@@ -4,7 +4,7 @@ package speech.model;
 import edu.cmu.sphinx.api.Configuration;
 import edu.cmu.sphinx.api.LiveSpeechRecognizer;
 import speech.controller.Controller;
-import speech.utils.Constants;
+import utils.Constants;
 import utilities.SearchImpl;
 import utilities.TypeDress;
 import view.speech.SpeechController;
@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-//TODO I COMMENTI LI CANCELLO QUANDO IL COLLEGAMENTO é A POSTO!!
+//TODO I COMMENTI LI CANCELLO QUANDO IL COLLEGAMENTO ï¿½ A POSTO!!
 
 // Use of the pattern Model/Controller for SpeechRecognition. 
 //It will be connected to the principal view of the project
@@ -263,12 +263,8 @@ public class Model {
 						System.out.println(DressSize.getEnum(utterance));
 						sc.SetOutput(utterance+"\n");
 						//TODO COME FARE COLLEGAMENTO
-						//x per esempio è small, DressSize.getEnum(utterance) è il numero di taglia, cioè S, per esempio
-						//quando richiamo il filtro richiamo il metodo della view 
-						//RICHIAMO DA SEARCHIMPL
-						//e ci passo come taglia DressSize.getEnum(utterance)
-						//così mi filtra per quella taglia
-						//DressSize è la enum di utilities
+						//gli devo passare DressSize.getEnum(utterance) che Ã¨ di tipo DressSize!!
+
 						//
 					}
 
@@ -327,6 +323,7 @@ public class Model {
 		System.out.println("'discount' (if you want to view clothes in discount of the same type)");
 		System.out.println("'yes' (if the item is ok-> (with 'yes' you continue to talk with me about it) or if you want to return to the principal menu");
 		//  recognizer.startRecognition(true);
+		//TODO da fare COLLEGAMENTo!! fai collegamento con incrementi
 		String utterance= "";
 		while (flag) {
 			utterance = jsgfRecognizer.getResult().getHypothesis();
@@ -335,7 +332,7 @@ public class Model {
 				System.out.println("Cheaper");
 				//fai il collegamento con loro
 				//collegamento per costi minori, string ï¿½ il capo specifico
-				//TODO FARE COLLEGAMENT
+				//TODO FARE COLLEGAMENTo
 			}else if(utterance.startsWith("more expensive")){
 				sc.SetOutput("more expensive\n");
 				System.out.println("more expensive");
@@ -436,7 +433,7 @@ public class Model {
 				sc.ClearOutput();
 				//back to the principal menu
 				break;
-				//TODO questi commenti li CANCELLo dopo che è collegato tutto bene!!
+				//TODO questi commenti li CANCELLo dopo che ï¿½ collegato tutto bene!!
 
 				/*			}else if(utterance.startsWith("trousers")){
 				System.out.println(utterance);
@@ -532,22 +529,15 @@ public class Model {
 						sc.SetOutput(utterance+"\n");
 						System.out.println(utterance);
 						System.out.println(TypeDress.getEnum(utterance));
+						// nel collegamento con la view gli passo TypeDress.getEnum(utterance)
 						//searchByType deve prendere in ingresso la lista di tutti i garment, come ottenerla?
 						// filtra e mi restituisce la lista di tutti i garment del tipo che io ho nominato
 						//questa lista deve essere visualizzata sul'interfaccia grafica, mi serve un metodo che me li visualizza
 						//la stessa cosa per la taglia e il prezzo
 
-						//TODO ESEMPIO DI COLLEGAMENTO
-						//TODO metodo per filtrare per tipo (ho richiamato SearchImpl del Controller)
-						//SearchImpl.searchByType(list, TypeDress.getEnum(utterance));
 
 						//TODO COME FARE collegamento!!!
-						//x per esempio è utterance, cioè trousers, TypeDress.getEnum(utterance) è TROUSERS in maiuscolo ed è di tipo 
-						//TypeDress
-						//quando richiamo il filtro richiamo il metodo della view 
-						//e ci passo come parametro TypeDress.getEnum(utterance), cioè in questo caso TROUSERS, perchè mi sa 
-						//che il metodo della view passa così penso
-
+						//alla view passo la enum TypeDress.getEnum(utterance)
 						dialog(x);
 					}
 				});
