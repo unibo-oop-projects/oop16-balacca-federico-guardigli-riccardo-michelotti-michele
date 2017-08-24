@@ -9,11 +9,11 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import speech.controller.Controller;
 import speech.model.Model;
+import utilities.DressSize;
 import view.client.ClientController;
-import view.utils.Utils;
+import view.filterbar.FilterBarController;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.layout.AnchorPane;
 import javafx.fxml.FXMLLoader;
 
 
