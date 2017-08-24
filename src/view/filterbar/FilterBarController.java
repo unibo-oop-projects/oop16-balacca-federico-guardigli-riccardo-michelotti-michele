@@ -84,7 +84,7 @@ public class FilterBarController {
     	}
     }
     
-    void ResetFilters() {
+    public void ResetFilters() {
     	ckb_sale.setSelected(false);
 		chb_filtersize.setValue(DressSize.ANY);
 		chb_filtertype.setValue(TypeDress.ANY);

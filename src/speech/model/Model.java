@@ -5,11 +5,12 @@ import edu.cmu.sphinx.api.Configuration;
 import edu.cmu.sphinx.api.LiveSpeechRecognizer;
 import speech.controller.Controller;
 import utils.Constants;
-import utilities.SearchImpl;
 import utilities.TypeDress;
+import view.filterbar.FilterBarController;
 import view.speech.SpeechController;
 import view.utils.Utils;
 import utilities.TypeDress;
+import utilities.Brand;
 import utilities.DressSize;
 
 import java.io.IOException;
@@ -20,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 
 //TODO I COMMENTI LI CANCELLO QUANDO IL COLLEGAMENTO � A POSTO!!
+//TODO quando è tutto a posto cancellare Sysout initili!!!!
 
 // Use of the pattern Model/Controller for SpeechRecognition. 
 //It will be connected to the principal view of the project
@@ -34,8 +36,21 @@ public class Model {
 	private LiveSpeechRecognizer lmRecognizer;
 	private static Model instance;
 	private boolean flag;
+	
+	//variables and constants for the RecognizePrice() method
+	private static final int MINIMUM_PRICE=0;
+	private static final int MAXIMUM_PRICE=100;
+	private static final int MIN_RANGE=20;
+	private static final int MAX_RANGE=80;
+	private static final int RANGE=5;
+	//inizial values
+	double min=0;
+	double high=100;
+	
 	//istance to the SpeechController, for doing the SpeechOutput 
 	SpeechController sc=SpeechController.getIstance();
+	FilterBarController types=FilterBarController.getIstance();
+	
 	/**
 	 * method for creating the singleton at the first call
 	 * @return instance
@@ -77,6 +92,8 @@ public class Model {
 
 		Runnable task = () -> { 	while (flag) {
 
+			//it resets all the previous filters
+			types.ResetFilters();
 			//when it goes back to the principal menu the previous output is cancelled
 			sc.ClearOutput();
 
@@ -204,17 +221,24 @@ public class Model {
 				break;
 			}
 			else if( utterance.equals("shop")){
+				types.ResetFilters();
 				//the previous menu of discount is cleared
 				sc.SetOutput("The new entries:... End with 'back'\n");
 				System.out.println("The new entries:... End with 'back'");
-				//da collegare, fa vedere lo shop window in generale, con tutti i capi (collegamento alla porta principale)
-				//oppure ti fa vedere gli ultimi capi aggiunti nel negozio
+				//TODO si può mettere un collegamento che fa vedere i capi NON di marca
+				//questo shop è da vedere con cosa si può collegare
+				//TODO prova per Guardigli. é una enum ma nella finestra non si vede!
+				//questo filtro è provvisorio
+				types.setChb_filterbrand(Brand.ADIDAS);
 			}
 
 			else if(utterance.equals("discounts")){
+				//reset previous filters
+				types.ResetFilters();
 				sc.SetOutput("New entries in discount: ... End with 'back'\n");
 				System.out.println("New entries in discount: ... End with 'back'");
-				//da fare collegamento: fa vedere i capi in discount
+				//all items in discounts
+				types.setCkb_sale(true);
 			}
 		}
 		jsgfRecognizer.stopRecognition();
@@ -262,45 +286,36 @@ public class Model {
 					if(utterance.startsWith(x)){
 						System.out.println(DressSize.getEnum(utterance));
 						sc.SetOutput(utterance+"\n");
-						//TODO COME FARE COLLEGAMENTO
-						//gli devo passare DressSize.getEnum(utterance) che è di tipo DressSize!!
-
-						//
+						//collegamento view
+						types.setChb_filtersize(DressSize.getEnum(utterance));
 					}
-
-
 				});
-
 			}
 		}
 	}
-	/*if(utterance.startsWith("small")){
-				System.out.println("S size");
-			}if(utterance.startsWith("medium")){
-				System.out.println("M size");
-				//colegamento con quello degli altri per taglie pi� grandi
-				//prevelo con il set il numero di taglia di un capo che ho evidenziato,ad esempio, la taglia � un l. Se voglio una taglia minore filtro su taglia m
-				//faccio un if, se la taglia del capo che ho l� davanti � tot, con l'if stabilisco la pi� piccola e la pi� grande
-				//lo faccio per ogni taglia
-				//if xl bigger=xxl smaller=l, stanno mettendo un filtro apposita
-			}if(utterance.startsWith("large")){
-				System.out.println("L size");
-				//collegamento
-			}if(utterance.startsWith("extra large")){
-				System.out.println("XL size");
-				//collegamento
-			}if(utterance.startsWith("double extra large")){
-				System.out.println("XXL size");
-				//collegamento
-			}else if(utterance.endsWith("ok")){
-				//la taglia va bene
-				System.out.println("ok");
-				System.out.println("Continue to talk with me about this");
-				break;
-			}
-		}*/
-
-	//recognizer.stopRecognition();
+    // a private method for the method RecognizePrice()
+	private void checkConditions(){
+		if (min<MINIMUM_PRICE){
+			min=MINIMUM_PRICE;
+		}if(high>MAXIMUM_PRICE){
+			high=MAXIMUM_PRICE;
+		}if(high<MIN_RANGE){
+			high=MIN_RANGE;
+		}if(min>MAX_RANGE){
+			min=MAX_RANGE;
+		}
+	}
+	 // a private method for the method RecognizePrice()
+	private boolean finish(){
+		if(min==MINIMUM_PRICE && high==MIN_RANGE){
+			sc.SetOutput("the least limit reached. Stop\n");
+			return true;
+		}
+		if(min==MAX_RANGE && high==MAXIMUM_PRICE){
+			sc.SetOutput("The bigger limit reached.Stop\n");
+		}
+		return false;
+	}
 
 	/**
 	 * a method utility for recognizeShopping, when they discuss about the price
@@ -322,28 +337,40 @@ public class Model {
 		System.out.println("'more expensive' (if you want to view more expensive clothes of the same type)");
 		System.out.println("'discount' (if you want to view clothes in discount of the same type)");
 		System.out.println("'yes' (if the item is ok-> (with 'yes' you continue to talk with me about it) or if you want to return to the principal menu");
-		//  recognizer.startRecognition(true);
-		//TODO da fare COLLEGAMENTo!! fai collegamento con incrementi
+
 		String utterance= "";
 		while (flag) {
 			utterance = jsgfRecognizer.getResult().getHypothesis();
 			if(utterance.startsWith("cheaper")){
 				sc.SetOutput("Cheaper\n");
+				finish();
+				min=min-RANGE;
+				high=high-RANGE;
+				this.checkConditions();
 				System.out.println("Cheaper");
-				//fai il collegamento con loro
-				//collegamento per costi minori, string � il capo specifico
-				//TODO FARE COLLEGAMENTo
+				System.out.println("min is:" + min);
+				System.out.println("max is:" + high);
+
+				types.setSld_pricerange(min, high);
+				
 			}else if(utterance.startsWith("more expensive")){
 				sc.SetOutput("more expensive\n");
+				finish();
 				System.out.println("more expensive");
-				//colegamento con quello degli altri per i capi del genere string che costano di pi�
-				//la funzione prezzo la devono fare
-				//TODO FARE COLLEGAMENTO
+				System.out.println("min is:" + min);
+				System.out.println("max is:" + high);
+				min=min+RANGE;
+				high=high+RANGE;
+				//it shows a range for more expensive
+				this.checkConditions();
+				
+				types.setSld_pricerange(min, high);
+
 			}else if(utterance.startsWith("discount")){
-				//collegamento con quello degli altri per i capi del genere string che sono in sconto, esempio filtro sconto+ filtro tipoVestiario
 				sc.SetOutput("in discount\n");
 				System.out.println("in discount");
-				//TODO FARE COLLEGAMENTO
+				//it shows discounts in the item you're interested in
+				types.setCkb_sale(true);
 			}else if(utterance.endsWith("yes")){
 				//la taglia va bene
 				sc.ClearOutput();
@@ -385,6 +412,8 @@ public class Model {
 				sc.SetOutput("Say 'back' if you want to view other items or exit\n");
 				System.out.println("Say back if you want to view other items or exit");
 				//back to the principal menu
+				//reset of the previous filters
+				types.ResetFilters();
 				break;
 			}
 
@@ -432,96 +461,7 @@ public class Model {
 				sc.SetOutput("back\n");
 				sc.ClearOutput();
 				//back to the principal menu
-				break;
-				//TODO questi commenti li CANCELLo dopo che � collegato tutto bene!!
-
-				/*			}else if(utterance.startsWith("trousers")){
-				System.out.println(utterance);
-				//fare il collegamento-> mi fa vedere i pantaloni
-
-				dialog("trousers");
-
-				/*System.out.println("Do you want another size?");
-
-            	System.out.println("Say smaller or bigger or Ok");
-            	System.out.println("Say back to exit");
-
-            	 // recognizer.startRecognition(true);
-                  while (true) {
-                      String utterance2 = recognizer.getResult().getHypothesis();
-            	if(utterance2.startsWith("smaller")){
-            		System.out.println("Smaller size");
-            		//fai il collegamento con loro, specificando string, string per esempio pu� essere pantaloni
-            		//collegamento per taglie pi� piccole
-            	}else if(utterance2.startsWith("bigger")){
-            		System.out.println("bigger size");
-            		//colegamento con quello degli altri per taglie pi� grandi
-            	}else if(utterance2.startsWith("ok")){
-            		//la taglia va bene
-            		System.out.println("ok");
-            		break;
-            		//recognizer.stopRecognition();
-            	}
-                  }
-                  //recognizer.stopRecognition();
-            	//collegamento 2 con gli altri sulla taglia
-
-
-
-             	//problemi nello stop recognition
-
-             	/*vorrei mettere questo metodo per non riusare codice, ma non mi funziona il vocale
-				 * ControlSize(utterance2);
-				 */
-				/*			}else if(utterance.startsWith("flip flop")){
-				System.out.println(utterance);
-				dialog("flip flop");
-
-			}else if(utterance.startsWith("shoes")){
-				//collegamento che mi fa vedere le scarpe
-				System.out.println(utterance);
-				dialog("shoes");
-			}else if(utterance.startsWith("shirt")){
-				System.out.println("T"+utterance);
-				dialog("shirt");
-
-			}else if(utterance.startsWith("undershirt")){
-				System.out.println(utterance);
-				dialog("undershirt");
-			}else if(utterance.startsWith("jeans")){
-				System.out.println(utterance);
-				dialog("jeans");
-			}else if(utterance.startsWith("skirt")){
-				System.out.println(utterance);
-				dialog("skirt");
-			}else if(utterance.startsWith("underwear")){
-				System.out.println(utterance);
-				dialog("underwear");
-			}else if(utterance.startsWith("jacket")){
-				System.out.println(utterance);
-				dialog("jacket");
-			}else if(utterance.startsWith("hat")){
-				System.out.println(utterance);
-				dialog("hat");
-			}else if(utterance.startsWith("scarf")){
-				System.out.println(utterance);
-				dialog("scarf");
-			}else if(utterance.startsWith("boots")){
-				System.out.println(utterance);
-				dialog("boots");
-			}else if(utterance.startsWith("sandals")){
-				System.out.println(utterance);
-				dialog("sandals");
-			}else if(utterance.startsWith("jersey")){
-				System.out.println(utterance);
-				dialog("jersey");
-
-			}else if(utterance.startsWith("dress")){
-				System.out.println(utterance);
-				dialog("dress");
-			}															*/	
-
-
+				break;										
 			}else{
 				clothes.stream().forEach(x->{
 					if(utterance.startsWith(x)){
@@ -529,15 +469,9 @@ public class Model {
 						sc.SetOutput(utterance+"\n");
 						System.out.println(utterance);
 						System.out.println(TypeDress.getEnum(utterance));
-						// nel collegamento con la view gli passo TypeDress.getEnum(utterance)
-						//searchByType deve prendere in ingresso la lista di tutti i garment, come ottenerla?
-						// filtra e mi restituisce la lista di tutti i garment del tipo che io ho nominato
-						//questa lista deve essere visualizzata sul'interfaccia grafica, mi serve un metodo che me li visualizza
-						//la stessa cosa per la taglia e il prezzo
-
-
-						//TODO COME FARE collegamento!!!
-						//alla view passo la enum TypeDress.getEnum(utterance)
+						//I pass to the view the item I've said
+						types.setChb_filtertype(TypeDress.getEnum(utterance));
+						//the dialog continues
 						dialog(x);
 					}
 				});
@@ -553,11 +487,11 @@ public class Model {
 	 */
 
 	private void dialog(String string){
-		//metodo per fare il collegamento per decidere la taglia
+		//dialogue about the size
 		recognizeSize(string);
-		//metodo per fare il collegamento per decidere il prezzo
+		//dialogue about the price
 		recognizePrice(string);
-		//chiusura dialogo
+		//closing of the dialog
 		recognizeLike(string);
 	}
 
@@ -640,12 +574,9 @@ public class Model {
 					if(utterance.equals(x)){
 						sc.SetOutput(weather.get(x)+ "\n");
 						System.out.println(weather.get(x));
-
 					}
 				});
-
 			}
-
 		}
 
 		jsgfRecognizer.stopRecognition();
