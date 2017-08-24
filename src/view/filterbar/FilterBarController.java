@@ -86,8 +86,9 @@ public class FilterBarController {
     
     public void ResetFilters() {
     	ckb_sale.setSelected(false);
-		chb_filtersize.setValue(DressSize.ANY);
-		chb_filtertype.setValue(TypeDress.ANY);
+    	chb_filterbrand.getSelectionModel().selectLast();
+		chb_filtersize.getSelectionModel().selectLast();
+		chb_filtertype.getSelectionModel().selectLast();
 		sld_pricerange.setLowValue(0);
 		sld_pricerange.setHighValue(100);
 		
