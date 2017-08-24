@@ -9,6 +9,7 @@ import org.controlsfx.control.RangeSlider;
 import com.jfoenix.controls.JFXCheckBox;
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXToggleButton;
+import com.sun.javafx.css.SizeUnits;
 
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
@@ -62,11 +63,11 @@ public class FilterBarController {
         
     @FXML
     void initialize() {
-    	sld_pricerange.setLowValue(10);
-    	sld_pricerange.setHighValue(50);
     	chb_filtertype.getItems().setAll(TypeDress.values());
     	chb_filtersize.getItems().setAll(DressSize.values());
     	chb_filterbrand.getItems().setAll(Brand.values());
+    	chb_filterbrand.setValue(Brand.ANY);
+    	ResetFilters();
     }
       
     @FXML
@@ -74,10 +75,68 @@ public class FilterBarController {
     	Utils.PlaySound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
     	if(!flp_advancedfilters.isDisabled()){
     		flp_advancedfilters.setDisable(true);
+    		ResetFilters();
+
     	}
     	else{
     		flp_advancedfilters.setDisable(false);
     		
     	}
     }
+    
+    void ResetFilters() {
+    	ckb_sale.setSelected(false);
+		chb_filtersize.setValue(DressSize.ANY);
+		chb_filtertype.setValue(TypeDress.ANY);
+		sld_pricerange.setLowValue(0);
+		sld_pricerange.setHighValue(100);
+		
+    	
+    }
+
+	public double getSld_pricerange_Min() {
+		return Math.round(sld_pricerange.getLowValue());
+	}
+	
+	public double getSld_pricerange_Max() {
+		return Math.round(sld_pricerange.getHighValue());
+	}
+
+	public void setSld_pricerange(double min, double high) {
+		sld_pricerange.setLowValue(min);
+		sld_pricerange.setHighValue(high);
+		
+	}
+
+	public boolean getCkb_sale() {
+		return ckb_sale.isSelected();
+	}
+
+	public void setCkb_sale(Boolean value) {
+		ckb_sale.setSelected(value);
+	}
+
+	public Brand getChb_filterbrand() {
+		return chb_filterbrand.getValue();
+	}
+
+	public void setChb_filterbrand(Brand value) {
+		chb_filterbrand.setValue(value);
+	}
+
+	public DressSize getChb_filtersize() {
+		return chb_filtersize.getValue();
+	}
+
+	public void setChb_filtersize(DressSize value) {
+		chb_filtersize.setValue(value);
+	}
+
+	public TypeDress getChb_filtertype() {
+		return chb_filtertype.getValue();
+	}
+
+	public void setChb_filtertype(TypeDress value) {
+		chb_filtertype.setValue(value);
+	}
 }
