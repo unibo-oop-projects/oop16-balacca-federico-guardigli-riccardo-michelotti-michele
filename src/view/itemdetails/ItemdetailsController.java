@@ -3,6 +3,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXCheckBox;
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXTextField;
 
@@ -59,6 +60,12 @@ public class ItemdetailsController {
 
     @FXML
     private JFXComboBox<TypeDress> chb_type;
+
+    @FXML
+    private JFXTextField txt_shelf;
+
+    @FXML
+    private JFXCheckBox chk_discount;
     
     @FXML
     private JFXButton btn_form;
@@ -120,10 +127,13 @@ public class ItemdetailsController {
     	txt_price.setEditable(true);
     	chb_size.setEditable(true);
     	chb_size.setDisable(false);
-    	chb_type.setEditable(true);
-    	chb_type.setDisable(false);
     	chb_brand.setEditable(true);
     	chb_brand.setDisable(false);
+    	chb_type.setEditable(true);
+    	chb_type.setDisable(false);
+    	txt_shelf.setEditable(true);
+    	txt_shelf.setDisable(false);
+    	chk_discount.setDisable(false);
     	btn_form.setOpacity(1);
     	btn_form.setDisable(false);
     	
@@ -132,19 +142,19 @@ public class ItemdetailsController {
     //TODO Set image
 
 	public void setLbl_title(String title) {
-		this.lbl_title.setText(title);
+		lbl_title.setText(title);
 	}
 
 	public void setTxt_name(String name) {
-		this.txt_name.setText(name);
+		txt_name.setText(name);
 	}
 
 	public void setTxt_price(String price) {
-		this.txt_price.setText(price);
+		txt_price.setText(price);
 	}
 
 	public void setChb_size(DressSize size) {
-		this.chb_size.setValue(size);
+		chb_size.setValue(size);
 	}
 
 	public void setChb_brand(Brand brand) {
@@ -152,7 +162,15 @@ public class ItemdetailsController {
 	}
 	
 	public void setChb_type(TypeDress color) {
-		this.chb_type.setValue(color);
+		chb_type.setValue(color);
+	}
+
+	public void setTxt_shelf(String value) {
+		txt_shelf.setText(value);
+	}
+
+	public void setChk_discount(Boolean value) {
+		chk_discount.setSelected(value);
 	}
 
 	public void setAdmin(Boolean admin) {
@@ -160,7 +178,7 @@ public class ItemdetailsController {
 	}
 	
     public void setMode(int mode) {
-		this.mode = mode;
+		mode = mode;
 	}
 
 }

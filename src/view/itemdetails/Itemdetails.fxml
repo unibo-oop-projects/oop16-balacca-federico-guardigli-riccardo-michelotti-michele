@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXCheckBox?>
 <?import com.jfoenix.controls.JFXComboBox?>
 <?import com.jfoenix.controls.JFXTextField?>
 <?import javafx.geometry.Insets?>
@@ -76,8 +77,18 @@
                               <Font size="18.0" />
                            </font>
                         </Label>
+                        <Label text="Shelf :">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
+                        <Label text="Discount :">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Label>
                      </children></VBox>
-                  <VBox spacing="10.0">
+                  <VBox disable="true" prefWidth="208.0" spacing="10.0">
                      <padding>
                         <Insets left="20.0" />
                      </padding>
@@ -87,12 +98,12 @@
                               <Font size="18.0" />
                            </font>
                         </JFXTextField>
-                        <JFXTextField fx:id="txt_name" editable="false">
+                        <JFXTextField fx:id="txt_name" disable="true" editable="false">
                            <font>
                               <Font size="18.0" />
                            </font>
                         </JFXTextField>
-                        <JFXTextField fx:id="txt_price" editable="false">
+                        <JFXTextField fx:id="txt_price" disable="true" editable="false">
                            <font>
                               <Font size="18.0" />
                            </font>
@@ -108,6 +119,16 @@
                               <Insets top="5.0" />
                            </VBox.margin>
                         </JFXComboBox>
+                        <JFXTextField fx:id="txt_shelf" disable="true" editable="false">
+                           <VBox.margin>
+                              <Insets top="10.0" />
+                           </VBox.margin>
+                        </JFXTextField>
+                        <JFXCheckBox fx:id="chk_discount" text=" ">
+                           <VBox.margin>
+                              <Insets left="-10.0" top="15.0" />
+                           </VBox.margin>
+                        </JFXCheckBox>
                      </children></VBox>
                </children>
             </FlowPane>
