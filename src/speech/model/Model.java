@@ -64,6 +64,10 @@ public class Model {
 		return instance;
 
 	}
+	
+	public void setFlag(boolean flag){
+		this.flag=flag;
+	}
 	/**
 	 * private constructor Model(), where all configurations are launched before the start of speechRecognition
 	 * @throws IOException

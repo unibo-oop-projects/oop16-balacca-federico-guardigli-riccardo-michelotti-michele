@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
+import speech.model.Model;
 
 public final class Utils {
     
@@ -70,6 +71,13 @@ public final class Utils {
             stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
                 public void handle(WindowEvent we) {
                     if(FxmlFile.contains("Speech")){
+                    	//per gestire l'uscita
+                    	try {
+							Model.getInstance().setFlag(false);
+						} catch (IOException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
                     	IsSpeechOpen=false; 
                     	Utils.PlaySound("SpeechOff.wav");
                     	
