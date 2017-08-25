@@ -155,6 +155,10 @@ public class Model {
 				stopRecognition();
 				//it is important to change state for closing the speechWindow
 				Recognizer.State status=State.DEALLOCATED;
+				if(status==State.RECOGNIZING){
+					status=State.DEALLOCATED;
+				}
+				
 				System.out.println(status);
 				break;
 			}
