@@ -44,6 +44,7 @@ public class Main extends Application {
 			primaryStage.setMinWidth(810);
 			primaryStage.setMinHeight(610);
 			primaryStage.setTitle("ShopAssistant");
+			Thread.sleep(3000);
 			primaryStage.show();
 			
 			primaryStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
