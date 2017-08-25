@@ -130,14 +130,15 @@ public class Model {
 			//when it goes back to the principal menu the previous output is cancelled
 			ClearOutput();
 
-			SetOutput("--------------------------------\n");
+			SetOutput("-----------------------------------------------------------\n");
 			SetOutput("Choose menu item:\n");
-			SetOutput("Shopping [with the salesperson]\n");
-			SetOutput("Discount:[new entries]\n");
-			SetOutput("Weather forecast\n");
-			SetOutput("Calculator\n");
-			SetOutput("Exit the program\n");
-			SetOutput("------------------------------\n");
+			SetOutput("-> Shopping\n");
+			SetOutput("-> Discount\n");
+			SetOutput("-> Weather forecast\n");
+			SetOutput("-> Calculator\n");
+			SetOutput("-> Exit the program\n");
+			SetOutput("Don't close the window until you've said 'Exit the program'\n");
+			SetOutput("-----------------------------------------------------------\n");
 
 			System.out.println("Choose menu item");
 			System.out.println("Shopping [with the salesperson]");
