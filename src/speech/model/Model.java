@@ -521,7 +521,7 @@ public class Model {
 
 	/**
 	 * A method that implements a calculator that executes, with voices commands, simple operations
-	 * It could be useful for example if a customer wants to check if he/she has got enough money to buy what he/she have chosen
+	 * It could be useful for example if a customer wants to check if he/she has got enough money to buy what he/she has chosen
 	 */
 	private void recognizerCalculator() {
 		ClearOutput();

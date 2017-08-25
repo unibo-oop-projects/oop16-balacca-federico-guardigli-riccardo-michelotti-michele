@@ -9,7 +9,7 @@ import speech.model.Model;
  *Controller, that implements the control logic. Use of the pattern singleton
  *
  */
-//controller con pattern SINGLETON
+//controller with pattern SINGLETON
 public class Controller {
 	//enable the voice recognition
 	public void enableVoiceRecognition(){
