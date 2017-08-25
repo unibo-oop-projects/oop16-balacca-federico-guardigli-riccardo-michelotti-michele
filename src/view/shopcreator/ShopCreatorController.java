@@ -18,12 +18,13 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import view.about.AboutController;
 import view.itemdetails.ItemdetailsController;
 import view.utils.Utils;
 import utilities.ShopElement;
 
 
-public class ShopCreatorController {
+public final class ShopCreatorController {
 
     @FXML
     private GridPane grd_shop;
@@ -70,10 +71,12 @@ public class ShopCreatorController {
     private ShopCreatorController() {}//costruttore
 
     public static ShopCreatorController getIstance() {
+        synchronized (ShopCreatorController.class) {
             if(istance==null){
                     istance = new ShopCreatorController();
             }
-            return istance;
+        }
+        return istance;
     }
 
     

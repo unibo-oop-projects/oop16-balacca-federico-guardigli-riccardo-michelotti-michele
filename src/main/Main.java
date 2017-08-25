@@ -9,9 +9,7 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import speech.controller.Controller;
 import speech.model.Model;
-import utilities.DressSize;
 import view.client.ClientController;
-import view.filterbar.FilterBarController;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.fxml.FXMLLoader;
@@ -19,14 +17,14 @@ import javafx.fxml.FXMLLoader;
 
 public class Main extends Application {
 	@Override
-	public void start(Stage primaryStage) {
+	public void start(final Stage primaryStage) {
 		try {
 			
 			new Thread(new Runnable() {
 			     public void run() {
 						try {
-							Model model = Model.getInstance();
-							Controller controller= Controller.getInstance();
+							final Model model = Model.getInstance();
+							final Controller controller= Controller.getInstance();
 							controller.setModel(model);
 						} catch (IOException e) {
 							// TODO Auto-generated catch block
@@ -35,11 +33,11 @@ public class Main extends Application {
 			     }
 			}).start();
 			ClientController cc = ClientController.getIstance();
-			FXMLLoader loader = new FXMLLoader();
+			final FXMLLoader loader = new FXMLLoader();
 		    loader.setController(cc);
 		    loader.setLocation(view.utils.Utils.class.getResource("/view/client/Client.fxml"));
-		    Parent root = (Parent) loader.load();
-			Scene scene = new Scene(root,800,600);
+		    final Parent root = (Parent) loader.load();
+			final Scene scene = new Scene(root,800,600);
 			primaryStage.setScene(scene);
 			primaryStage.setMinWidth(810);
 			primaryStage.setMinHeight(610);

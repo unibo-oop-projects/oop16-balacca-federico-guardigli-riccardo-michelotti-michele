@@ -10,7 +10,7 @@ import javafx.scene.layout.VBox;
 import view.client.ClientController;
 import view.itemdetails.ItemdetailsController;
 
-public class AdminController {
+public final class AdminController {
 
     @FXML
     private ResourceBundle resources;
@@ -39,10 +39,12 @@ public class AdminController {
     private AdminController() {}
 
     public static AdminController getIstance() {
+        synchronized (AdminController.class) {
             if(istance==null){
                     istance = new AdminController();
             }
-            return istance;
+        }
+        return istance;
     }
     
     ClientController cc = ClientController.getIstance();

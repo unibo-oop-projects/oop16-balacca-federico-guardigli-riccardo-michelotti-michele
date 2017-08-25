@@ -3,7 +3,7 @@ package view.speech;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;
 
-public class SpeechController {
+public final class SpeechController {
 
     @FXML
     private TextArea txt_speech;
@@ -13,10 +13,12 @@ public class SpeechController {
     private SpeechController() {}
 
     public static SpeechController getIstance() {
+        synchronized (SpeechController.class) {
             if(istance==null){
                     istance = new SpeechController();
             }
-            return istance;
+        }
+        return istance;
     }
     
     

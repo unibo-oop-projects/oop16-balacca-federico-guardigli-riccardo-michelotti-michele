@@ -8,10 +8,9 @@ import com.jfoenix.controls.JFXButton;
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
-import view.admin.AdminController;
 import view.shopcreator.ShopCreatorController;
 
-public class LoginController {
+public final class LoginController {
 
     @FXML
     private ResourceBundle resources;
@@ -19,7 +18,6 @@ public class LoginController {
     @FXML
     private URL location;
     
-
     @FXML
     private JFXButton btn_login;
     
@@ -31,10 +29,12 @@ public class LoginController {
     private LoginController() {}
 
     public static LoginController getIstance() {
+        synchronized (LoginController.class) {
             if(istance==null){
                     istance = new LoginController();
             }
-            return istance;
+        }
+        return istance;
     }
     
 

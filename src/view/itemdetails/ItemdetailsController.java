@@ -12,7 +12,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Label;
-import javafx.scene.control.SingleSelectionModel;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
@@ -23,7 +22,7 @@ import utilities.DressSize;
 import utilities.TypeDress;
 import view.utils.Utils;
 
-public class ItemdetailsController {
+public final class ItemdetailsController {
 
     @FXML
     private ResourceBundle resources;
@@ -82,10 +81,12 @@ public class ItemdetailsController {
     private ItemdetailsController() {}//costruttore
 
     public static ItemdetailsController getIstance() {
+        synchronized (ItemdetailsController.class) {
             if(istance==null){
                     istance = new ItemdetailsController();
             }
-            return istance;
+        }
+        return istance;
     }
 
     @FXML
@@ -177,8 +178,8 @@ public class ItemdetailsController {
 		Admin = admin;
 	}
 	
-    public void setMode(int mode) {
-		mode = mode;
+    public void setMode(int val) {
+		mode = val;
 	}
 
 }

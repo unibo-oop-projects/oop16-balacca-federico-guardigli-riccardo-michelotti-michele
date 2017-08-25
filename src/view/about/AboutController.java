@@ -6,7 +6,7 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.scene.layout.VBox;
 
-public class AboutController {
+public final class AboutController {
 	
     @FXML
     private ResourceBundle resources;
@@ -22,10 +22,12 @@ public class AboutController {
     private AboutController() {}
 
     public static AboutController getIstance() {
+        synchronized (AboutController.class) {
             if(istance==null){
                     istance = new AboutController();
             }
-            return istance;
+        }
+        return istance;
     }
     
     @FXML

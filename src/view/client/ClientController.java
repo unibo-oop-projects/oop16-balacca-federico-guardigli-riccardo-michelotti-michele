@@ -5,16 +5,12 @@ import com.jfoenix.controls.JFXDrawer;
 import com.jfoenix.controls.JFXHamburger;
 import com.jfoenix.controls.JFXTextField;
 import java.io.IOException;
-import java.util.LinkedList;
-import java.util.List;
 import java.util.Optional;
-import java.util.Random;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
@@ -28,14 +24,13 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 import speech.controller.Controller;
-import speech.model.Model;
 import view.filterbar.FilterBarController;
 import view.itemdetails.ItemdetailsController;
 import view.speech.SpeechController;
 import view.utils.Utils;
 
 
-public class ClientController {
+public final class ClientController {
 
 	@FXML
 	private ResourceBundle resources;
@@ -85,9 +80,11 @@ public class ClientController {
 			private ClientController() {}//costruttore
 
 			public static ClientController getIstance() {
-				if(istance==null){
-					istance = new ClientController();
-				}
+			    synchronized (ClientController.class) {    
+    			    if(istance==null){
+    					istance = new ClientController();
+    				}
+			    }
 				return istance;
 			}
 

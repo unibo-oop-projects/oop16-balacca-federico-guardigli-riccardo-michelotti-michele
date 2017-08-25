@@ -9,8 +9,6 @@ import org.controlsfx.control.RangeSlider;
 import com.jfoenix.controls.JFXCheckBox;
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXToggleButton;
-import com.sun.javafx.css.SizeUnits;
-
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.FlowPane;
@@ -20,7 +18,7 @@ import utilities.TypeDress;
 import view.utils.Utils;
 
 
-public class FilterBarController {
+public final class FilterBarController {
 
     @FXML
     private ResourceBundle resources;
@@ -55,10 +53,12 @@ public class FilterBarController {
     private FilterBarController() {}//costruttore
 
     public static FilterBarController getIstance() {
+        synchronized (FilterBarController.class) {
             if(istance==null){
                     istance = new FilterBarController();
             }
-            return istance;
+        }
+        return istance;
     }
         
     @FXML

@@ -7,31 +7,28 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.effect.ColorAdjust;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.media.AudioClip;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import javafx.stage.WindowEvent;
 
 public final class Utils {
+    
+    private Utils() {}
 	
 	private static boolean IsSpeechOpen = false;
 	private static boolean IsItemOpen = false;
 	
 	public final static void ChangeFxml(Node node,String FxmlFile,Object controller){
 		try {
-		    Stage stage=(Stage) node.getScene().getWindow();
-		    FXMLLoader loader = new FXMLLoader();
+		    final Stage stage=(Stage) node.getScene().getWindow();
+		    final FXMLLoader loader = new FXMLLoader();
 		    loader.setController(controller);
 		    loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
-		    Parent root = (Parent) loader.load();
-		    Scene scene = new Scene(root);
+		    final Parent root = (Parent) loader.load();
+		    final Scene scene = new Scene(root);
 		    stage.setScene(scene);
 		    stage.show();
 		} catch (IOException e) {
@@ -61,11 +58,11 @@ public final class Utils {
 				}
 			}
 			
-			FXMLLoader loader = new FXMLLoader();
+			final FXMLLoader loader = new FXMLLoader();
 		    loader.setController(controller);
 		    loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
-            Parent root1 = (Parent) loader.load();
-            Stage stage = new Stage();
+            final Parent root1 = (Parent) loader.load();
+            final Stage stage = new Stage();
             stage.setScene(new Scene(root1));  
             stage.resizableProperty().setValue(Boolean.FALSE);
             stage.show();
@@ -99,7 +96,7 @@ public final class Utils {
 	}
 	
 	public final static void PlaySound(String file){
-		AudioClip audio = new AudioClip(Utils.class.getResource("/"+file).toString());
+		final AudioClip audio = new AudioClip(Utils.class.getResource("/"+file).toString());
 		audio.play();
 	}
 	
