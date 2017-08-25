@@ -153,6 +153,7 @@ public class Model {
 				Recognizer.State status=State.READY;
 				SetOutput("Speech Recognition exited");
 				stopRecognition();
+				//it is important to change state for closing the speechWindow
 				status=State.DEALLOCATED;
 				System.out.println(status);
 				break;

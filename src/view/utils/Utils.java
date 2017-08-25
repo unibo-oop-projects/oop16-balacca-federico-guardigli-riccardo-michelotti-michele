@@ -1,6 +1,9 @@
 package view.utils;
 
 import java.io.IOException;
+
+import edu.cmu.sphinx.recognizer.Recognizer;
+import edu.cmu.sphinx.recognizer.Recognizer.State;
 import javafx.collections.ObservableList;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
@@ -72,13 +75,9 @@ public final class Utils {
                 public void handle(WindowEvent we) {
                     if(FxmlFile.contains("Speech")){
                     	//per gestire l'uscita
-                    	try {
-							Model.getInstance().setFlag(false);
-						} catch (IOException e) {
-							// TODO Auto-generated catch block
-							e.printStackTrace();
-						}
+                    	Recognizer.State stato=State.DEALLOCATED;
                     	IsSpeechOpen=false; 
+                    	
                     	Utils.PlaySound("SpeechOff.wav");
                     	
                     }
