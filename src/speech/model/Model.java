@@ -150,11 +150,11 @@ public class Model {
 
 			if (utterance.startsWith("exit")){
 				ClearOutput();
-				Recognizer.State status=State.READY;
+				//Recognizer.State status=State.READY;
 				SetOutput("Speech Recognition exited");
 				stopRecognition();
 				//it is important to change state for closing the speechWindow
-				status=State.DEALLOCATED;
+				Recognizer.State status=State.DEALLOCATED;
 				System.out.println(status);
 				break;
 			}
