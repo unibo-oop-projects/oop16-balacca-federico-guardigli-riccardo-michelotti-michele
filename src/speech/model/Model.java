@@ -3,6 +3,8 @@ package speech.model;
 
 import edu.cmu.sphinx.api.Configuration;
 import edu.cmu.sphinx.api.LiveSpeechRecognizer;
+import edu.cmu.sphinx.recognizer.Recognizer;
+import edu.cmu.sphinx.recognizer.Recognizer.State;
 import javafx.application.Platform;
 import speech.controller.Controller;
 import utils.Constants;
@@ -68,6 +70,7 @@ public class Model {
 	public void setFlag(boolean flag){
 		this.flag=flag;
 	}
+	
 	/**
 	 * private constructor Model(), where all configurations are launched before the start of speechRecognition
 	 * @throws IOException
@@ -147,8 +150,11 @@ public class Model {
 
 			if (utterance.startsWith("exit")){
 				ClearOutput();
+				Recognizer.State status=State.READY;
 				SetOutput("Speech Recognition exited");
 				stopRecognition();
+				status=State.DEALLOCATED;
+				System.out.println(status);
 				break;
 			}
 
