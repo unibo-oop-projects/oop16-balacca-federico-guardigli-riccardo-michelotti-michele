@@ -13,16 +13,8 @@ import speech.model.Model;
 public class Controller {
 	//enable the voice recognition
 	public void enableVoiceRecognition(){
-		//da cambiare
-		/*while(model==null){
-			
-		}*/
 		model.startRecognition();
 	}
-	//disable the voice Recognition
-	/*public void disableVoiceRecognition(){
-		model.stopRecognition();
-	}*/
 	private static Controller instance;
 	private Model model;
 	private Controller() throws IOException{

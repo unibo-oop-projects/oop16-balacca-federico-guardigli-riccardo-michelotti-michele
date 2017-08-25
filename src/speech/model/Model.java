@@ -253,9 +253,7 @@ public class Model {
 				System.out.println("The new entries:... End with 'back'");
 				//TODO si può mettere un collegamento che fa vedere i capi NON di marca
 				//questo shop è da vedere con cosa si può collegare
-				//TODO prova per Guardigli. é una enum ma nella finestra non si vede!
-				//questo filtro è provvisorio
-				Platform.runLater(new Runnable() {public void run() { types.setChb_filterbrand(Brand.ADIDAS); }});
+				Platform.runLater(new Runnable() {public void run() { types.setChb_filterbrand(Brand.ANY);}});
 			}
 
 			else if(utterance.equals("discounts")){
@@ -264,7 +262,7 @@ public class Model {
 				SetOutput("New entries in discount: ... End with 'back'\n");
 				System.out.println("New entries in discount: ... End with 'back'");
 				//all items in discounts
-				Platform.runLater(new Runnable() {public void run() { types.setCkb_sale(true); }});
+				Platform.runLater(new Runnable() {public void run() { types.setCkb_sale(true);  }});
 			}
 		}
 		jsgfRecognizer.stopRecognition();
@@ -284,7 +282,8 @@ public class Model {
 		SetOutput("say 'large' (if you want a L size\n");
 		SetOutput("say 'extra large' (if you want a XL size)\n");
 		SetOutput("say 'double extra large' (if you want a XXL size\n");
-		SetOutput("say 'Ok' (if the item is ok-> (with ok you continue to talk with me about it) or if you want to return to the principal menu\n");
+		SetOutput("say 'Ok' (if the item is ok-> (with ok you continue to talk with me about it)"
+				+ " or if you want to return to the principal menu\n");
 		SetOutput("------------------------------------------------------\n");
 		System.out.println("What size/number would you want?");
 		System.out.println("Choose menu item:");
@@ -293,7 +292,8 @@ public class Model {
 		System.out.println("say 'large' (if you want a L size");
 		System.out.println("say 'extra large' (if you want a XL size");
 		System.out.println("say 'double extra large' (if you want a XXL size");
-		System.out.println("'Ok' (if the item is ok-> (with ok you continue to talk with me about it) or if you want to return to the principal menu");
+		System.out.println("'Ok' (if the item is ok-> (with ok you continue to talk with me about it)"
+				+ " or if you want to return to the principal menu");
 
 
 		while (flag) {
@@ -305,14 +305,14 @@ public class Model {
 				SetOutput("OK! You continue to talk with me about this\n");
 				System.out.println("ok");
 				System.out.println("Continue to talk with me about this");
-				//con break vado in recognizePrice()
+				//with break I go in recognizePrice()
 				break;
 			}else{
 				sizes.stream().forEach(x->{
 					if(utterance.startsWith(x)){
 						System.out.println(DressSize.getEnum(utterance));
 						SetOutput(utterance+"\n");
-						//collegamento view
+
 						Platform.runLater(new Runnable() {public void run() { types.setChb_filtersize(DressSize.getEnum(utterance)); }});
 					}
 				});
@@ -398,15 +398,14 @@ public class Model {
 				//it shows discounts in the item you're interested in
 				Platform.runLater(new Runnable() {public void run() { types.setCkb_sale(true); }});
 			}else if(utterance.endsWith("yes")){
-				//la taglia va bene
+				//the price is ok
 				ClearOutput();
 				SetOutput("YES!Say 'back' if you want to exit or change clothes,instead continue to talk with me about this\n");
 				System.out.println("yes");
 				System.out.println("Say 'back' if you want to exit or change clothes,instead continue to talk with me about this");
-				//con break va in recognizeLike()
+				//with break I go in recognizeLike()
 				break;
 			}
-			//collegamento 2 con gli altri sulla taglia
 		}
 	}
 	/**
@@ -416,9 +415,9 @@ public class Model {
 
 	private void recognizeLike(String string){
 		ClearOutput();
-		SetOutput("Would you want to try it?\n");
+		SetOutput("Would you want to try one of them?\n");
 		SetOutput(" Say 'ok' or 'no'\n");
-		System.out.println("Would you want to try it?");
+		System.out.println("Would you want to try one of them?");
 		System.out.println(" Say 'ok' or 'no'");
 		String utterance= "";
 		while (flag) {
@@ -432,7 +431,6 @@ public class Model {
 				System.out.println("You have to pay at the cash desk, they are at the end of the corridor, on the left");
 				System.out.println("Say 'back' if you want to view other items or exploring the menu item or exit");
 				break;
-				//TODO dicendo no a volte mi ritorna size, bho
 			}else if(utterance.endsWith("no")){
 				ClearOutput();
 				SetOutput("Say 'back' if you want to view other items or exit\n");
