@@ -17,11 +17,20 @@ import utilities.Brand;
 import utilities.DressSize;
 
 import java.io.IOException;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import javax.xml.bind.JAXBException;
+
+import com.github.fedy2.weather.YahooWeatherService;
+import com.github.fedy2.weather.data.Channel;
+import com.github.fedy2.weather.data.Forecast;
+import com.github.fedy2.weather.data.unit.DegreeUnit;
 
 //TODO I COMMENTI LI CANCELLO QUANDO IL COLLEGAMENTO � A POSTO!!
 //TODO quando è tutto a posto cancellare Sysout initili!!!!
@@ -39,7 +48,7 @@ public class Model {
 	private LiveSpeechRecognizer lmRecognizer;
 	private static Model instance;
 	private boolean flag;
-	
+
 	//variables and constants for the RecognizePrice() method
 	private static final int MINIMUM_PRICE=0;
 	private static final int MAXIMUM_PRICE=100;
@@ -49,11 +58,11 @@ public class Model {
 	//inizial values
 	double min=0;
 	double high=100;
-	
+
 	//istance to the SpeechController, for doing the SpeechOutput 
 	SpeechController sc=SpeechController.getIstance();
 	FilterBarController types=FilterBarController.getIstance();
-	
+
 	/**
 	 * method for creating the singleton at the first call
 	 * @return instance
@@ -66,11 +75,11 @@ public class Model {
 		return instance;
 
 	}
-	
+
 	public void setFlag(boolean flag){
 		this.flag=flag;
 	}
-	
+
 	/**
 	 * private constructor Model(), where all configurations are launched before the start of speechRecognition
 	 * @throws IOException
@@ -91,30 +100,28 @@ public class Model {
 		lmRecognizer =
 				new LiveSpeechRecognizer(configuration);
 	}
-	
-	
+
+
 	void ResetFilters(){
 		Platform.runLater(new Runnable() {
 			public void run() {
 				types.ResetFilters();
-		}});
+			}});
 	}
-	
+
 	void SetOutput(String output){
 		Platform.runLater(new Runnable() {
 			public void run() {
 				sc.SetOutput(output);
-		}});
+			}});
 	}
-	
+
 	void ClearOutput(){
 		Platform.runLater(new Runnable() {
 			public void run() {
 				sc.ClearOutput();
-		}});
+			}});
 	}
-	
-	
 	
 	/**
 	 * Start of the recognition, with the view of the principal menu
@@ -159,7 +166,7 @@ public class Model {
 				if(status==State.RECOGNIZING){
 					status=State.DEALLOCATED;
 				}
-				
+
 				System.out.println(status);
 				break;
 			}
@@ -205,33 +212,42 @@ public class Model {
 	 * MACRO for the weather forecast
 	 * a support for the method recognizeWeather()
 	 * I use it for programming with lambdas
-	 * @param actualWeather
+	 * @param daycode
 	 * @param word
 	 */
 	public enum Weather {
 
-		MONDAY ("Any rain or drizzle will die out in the morning and sunny spells will develop in the afternoon", "monday"),
+		MONDAY ("MON", "monday"),
+		TUESDAY ("TUE", "tuesday"),
+		WEDNESDAY ("WED", "wednesday"),
+		THURSDAY ("THU", "thursday"),
+		FRIDAY ("FRI", "friday"),
+		SATURDAY ("SAT", "saturday"),
+		SUNDAY ("SUN", "sunday");
+
+		private final String daycode ;
+		private String word;
+
+		private Weather ( final String daycode, String word ){
+			this.daycode = daycode ;
+			this.word=word;
+		}
+		public String dayCode (){
+			return this.daycode ;
+		}
+		public String word(){
+			return this.word;
+		}
+		//TODO se le previsioni del tempo in tempo reale non vanno, rimettere quello di prima
+
+		/*MONDAY ("Any rain or drizzle will die out in the morning and sunny spells will develop in the afternoon", "monday"),
 		TUESDAY ("Rain will spread to the city overnight, heavy and persistent in places. Clouds will "
 				+ "increase as the day goes on", "tuesday"),
 		WEDNESDAY ("Torrential rain will spread to the city in the morning, a shower will spread in the afternoon ", "wednesday"),
 		THURSDAY ("Will remain dry apart from perhaps a little drizzle in the morning ", "thursday"),
 		FRIDAY (" Almost sunny with a mild temperature all day ", "friday"),
 		SATURDAY ("Sunny and hot every day ", "saturday"),
-		SUNDAY ("Sunny and hot every day ", "sunday");
-
-		private final String actualWeather ;
-		private String word;
-
-		private Weather ( final String actualWeather, String word ){
-			this.actualWeather = actualWeather ;
-			this.word=word;
-		}
-		public String actualWeather (){
-			return this.actualWeather ;
-		}
-		public String word(){
-			return this.word;
-		}
+		SUNDAY ("Sunny and hot every day ", "sunday");*/
 
 	}
 	/**
@@ -335,7 +351,7 @@ public class Model {
 			}
 		}
 	}
-    // a private method for the method RecognizePrice()
+	// a private method for the method RecognizePrice()
 	private void checkConditions(){
 		if (min<MINIMUM_PRICE){
 			min=MINIMUM_PRICE;
@@ -347,7 +363,7 @@ public class Model {
 			min=MAX_RANGE;
 		}
 	}
-	 // a private method for the method RecognizePrice()
+	// a private method for the method RecognizePrice()
 	private boolean finish(){
 		if(min==MINIMUM_PRICE && high==MIN_RANGE){
 			SetOutput("the least limit reached. Stop\n");
@@ -371,14 +387,16 @@ public class Model {
 		SetOutput("say 'cheaper' (if you want to view cheaper clothes of the same type)\n");
 		SetOutput("say 'more expensive' (if you want to view more expensive clothes of the same type)\n");
 		SetOutput("say 'discount' (if you want to view clothes in discount of the same type)\n");
-		SetOutput("say 'yes' (if the item is ok-> (with 'yes' you continue to talk with me about it) or if you want to return to the principal menu\n");
+		SetOutput("say 'yes' (if the item is ok-> (with 'yes' you continue to talk with me about it) "
+				+ "or if you want to return to the principal menu\n");
 		SetOutput("--------------------------------------------------------------------------\n");
 		System.out.println("The price is ok?");
 		System.out.println("Choose menu item");
 		System.out.println("'cheaper' (if you want to view cheaper clothes of the same type)");
 		System.out.println("'more expensive' (if you want to view more expensive clothes of the same type)");
 		System.out.println("'discount' (if you want to view clothes in discount of the same type)");
-		System.out.println("'yes' (if the item is ok-> (with 'yes' you continue to talk with me about it) or if you want to return to the principal menu");
+		System.out.println("'yes' (if the item is ok-> (with 'yes' you continue to talk with me about it) "
+				+ "or if you want to return to the principal menu");
 
 		String utterance= "";
 		while (flag) {
@@ -394,7 +412,7 @@ public class Model {
 				System.out.println("max is:" + high);
 
 				Platform.runLater(new Runnable() {public void run() { types.setSld_pricerange(min, high); }});
-				
+
 			}else if(utterance.startsWith("more expensive")){
 				SetOutput("more expensive\n");
 				finish();
@@ -405,7 +423,7 @@ public class Model {
 				high=high+RANGE;
 				//it shows a range for more expensive
 				this.checkConditions();
-				
+
 				Platform.runLater(new Runnable() {public void run() { types.setSld_pricerange(min, high); }});
 
 			}else if(utterance.startsWith("discount")){
@@ -591,17 +609,17 @@ public class Model {
 		jsgfRecognizer.stopRecognition();
 	}
 	/**
-	 * a method that implements a weather forecast. You can say a day you are interested in for knowing the weather
+	 * a method that implements a real weather forecast. You can say a day you are interested in for knowing the weather
+	 * Sometimes thursay is hard to be recognized, maybe for my pronunciation
 	 */
 
 	private void recognizeWeather() {
 		ClearOutput();
-		SetOutput("Say a day you are interested in! End with 'back'\n");
-		SetOutput("EXAMPLE: say 'friday'\n");
-		SetOutput("--------------------------------------------------\n");
+		SetOutput("Weather of Cesena! Say a day you are interested in! End with 'back'\n");
+		SetOutput("EXAMPLE: say 'tuesday'\n");
 		System.out.println("Say a day you are interested in! End with 'back'");
 		Map<String,String> weather=new HashMap<>();
-		Arrays.asList(Weather.values()).stream().forEach(x->weather.put(x.word(),x.actualWeather));
+		Arrays.asList(Weather.values()).stream().forEach(x->weather.put(x.word(),x.daycode));
 		jsgfRecognizer.startRecognition(true);
 
 		while (flag) {
@@ -612,9 +630,58 @@ public class Model {
 			else{
 				weather.keySet().stream().forEach(x->{
 					if(utterance.equals(x)){
-						SetOutput(weather.get(x)+ "\n");
-						System.out.println(weather.get(x));
+
+						//SetOutput(weather.get(x)+ "\n");
+						//System.out.println(weather.get(x));
+						String daycode=weather.get(x);
+						YahooWeatherService service=null;;
+						try {
+							service = new YahooWeatherService();
+						} catch (JAXBException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
+						Channel channel=null;
+						try {
+							//the first parameter is the code of the city of Cesena
+							channel = service.getForecast("713883", DegreeUnit.CELSIUS);
+						} catch (JAXBException | IOException e) {
+							// TODO Auto-generated catch block
+							e.printStackTrace();
+						}
+						SetOutput("**************************************************************\n");
+						SetOutput(channel.getTitle() + " --- " + channel.getItem().getCondition().getText()+ " today\n" );
+						SetOutput("Sunrise: "+ channel.getAstronomy().getSunrise().getHours()+":"+
+								channel.getAstronomy().getSunrise().getMinutes()+" AM");
+						SetOutput(" --- Sunset: "+channel.getAstronomy().getSunset().getHours()+":"+
+								channel.getAstronomy().getSunset().getMinutes()+" PM"+ "\n");
+						SetOutput("Humidity: " + channel.getAtmosphere().getHumidity()+"% , " + 
+								"Pressure: " + channel.getAtmosphere().getPressure()+"% , "+ 
+								"Visibility: " + channel.getAtmosphere().getVisibility()+"%\n");
+						SetOutput("Wind: (Chill: " +channel.getWind().getChill()+", Direction: "+channel.getWind().getDirection()
+								+", Speed: "+channel.getWind().getSpeed()+")\n");
+						SetOutput("--------------------------------------------------------------\n");
+						for(Forecast f: channel.getItem().getForecasts()) {
+							String format=f.getDay().toString();
+							if(format==daycode){
+								//if(f.getDay().equals(daycode)){
+								DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
+								SetOutput("Weather Forecast for the day: " + f.getDay() + " " + df.format(f.getDate()) + "\n");
+								SetOutput("-> "+f.getText() + " -- " + "Min : " + f.getLow() + ", Max : " + f.getHigh() + "\n");
+
+								System.out.println(channel.getAstronomy());
+								System.out.println(channel.getAtmosphere());
+								System.out.println(channel.getLastBuildDate());
+								System.out.println("Weather Forecast for the day: " + f.getDay() + " " + df.format(f.getDate()) + "\n");
+								System.out.println("-> "+f.getText() + " -- " + "Min : " + f.getLow() + ", Max : " + f.getHigh() + "\n");
+
+							}
+						}
+						//TODO se NON si riesce a fare le previsioni del tempo vere rimetti com'era prima
+						//SetOutput(weather.get(x)+ "\n");
+						//System.out.println(weather.get(x));
 					}
+
 				});
 			}
 		}
