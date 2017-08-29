@@ -138,7 +138,15 @@ public class ControllerImpl implements Controller{
 	@Override
 	public void loadShop() {
 		
-		SerializationUtil.deserialize(SHOP_FILE_NAME);
+		try {
+			SerializationUtil.deserialize(SHOP_FILE_NAME);
+		} catch (ClassNotFoundException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		
 	}
 
@@ -147,7 +155,12 @@ public class ControllerImpl implements Controller{
 		
         this.createFile();
         
-        SerializationUtil.serialize(Shop, fileShop.toString());
+        try {
+			SerializationUtil.serialize(Shop, fileShop.toString());
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		
 	}
 	
@@ -163,4 +176,4 @@ public class ControllerImpl implements Controller{
 		  } 
 		}
 
-}
+
