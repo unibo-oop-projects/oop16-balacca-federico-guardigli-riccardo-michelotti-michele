@@ -26,7 +26,7 @@ public interface Controller {
 	
 	String getItemType(final int num);
 	
-	void createGarment(final String name, final Double price, final String brand, final boolean discount, final Integer shelfN, final TypeDress type, final String URI);
+	void createGarment(final String name, final Double price, final Brand brand, final boolean discount, final Integer shelfN, final TypeDress type, final String URI, final DressSize size);
 	
 	void deleteGarment( final int num);
 	

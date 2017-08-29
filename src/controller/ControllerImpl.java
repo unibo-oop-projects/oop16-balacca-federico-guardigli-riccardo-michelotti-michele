@@ -24,7 +24,7 @@ public class ControllerImpl implements Controller{
 	
 	
 	private List<Garment> itemViewList;
-	private ShopImpl Shop = new ShopImpl(this.INIT_SHOP);
+	private ShopImpl shop = new ShopImpl(this.INIT_SHOP);
 	FileOutputStream fileShop;
 	
 	
@@ -104,9 +104,9 @@ public class ControllerImpl implements Controller{
 	}
 
 	@Override
-	public void createGarment(String name, Double price, String brand, boolean discount, Integer shelfN, TypeDress type, String URI) {
+	public void createGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
 		
-		shop.addToSellList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI));
+		shop.addToSellList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size));
 		
 		
 	}
@@ -114,7 +114,7 @@ public class ControllerImpl implements Controller{
 	@Override
 	public void deleteGarment(final int num) {
 		
-		this.Shop.DelToSellList(num);
+		this.shop.DelToSellList(num);
 		
 	}
 	
@@ -123,7 +123,7 @@ public class ControllerImpl implements Controller{
 	
 	private List<Garment> refresh(){
 		
-		return this.itemViewList.stream().collect(Shop.getSellList());
+		return this.itemViewList.stream().collect(shop.getSellList());
 	} 
 	
 	
