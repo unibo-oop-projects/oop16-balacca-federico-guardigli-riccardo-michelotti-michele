@@ -283,8 +283,7 @@ public class Model {
 				//the previous menu of discount is cleared
 				SetOutput("The new entries:... End with 'back'\n");
 				System.out.println("The new entries:... End with 'back'");
-				//TODO si può mettere un collegamento che fa vedere i capi NON di marca
-				//questo shop è da vedere con cosa si può collegare
+				//a vision of the entire shop-> any brand
 				Platform.runLater(new Runnable() {public void run() { types.setChb_filterbrand(Brand.ANY);}});
 			}
 
@@ -309,13 +308,13 @@ public class Model {
 
 		SetOutput("What size/number would you want?\n");
 		SetOutput("Choose menu item:\n");
-		SetOutput("say 'small' (if you want a S size)\n");
-		SetOutput("say 'medium' (if you want a M size)\n");
-		SetOutput("say 'large' (if you want a L size\n");
-		SetOutput("say 'extra large' (if you want a XL size)\n");
-		SetOutput("say 'double extra large' (if you want a XXL size\n");
-		SetOutput("say 'Ok' (if the item is ok-> (with ok you continue to talk with me about it)"
-				+ " or if you want to return to the principal menu\n");
+		SetOutput("say 'small' ->(if you want a S size)\n");
+		SetOutput("say 'medium' ->(if you want a M size)\n");
+		SetOutput("say 'large' ->(if you want a L size)\n");
+		SetOutput("say 'extra large' ->(if you want a XL size)\n");
+		SetOutput("say 'double extra large' ->(if you want a XXL size)\n");
+		SetOutput("say 'Ok' ->(if the item is ok and you want to continue talking with me about it\n"
+				+ "\t\t or if you want to return to the principal menu)\n");
 		SetOutput("------------------------------------------------------\n");
 		System.out.println("What size/number would you want?");
 		System.out.println("Choose menu item:");
@@ -324,8 +323,8 @@ public class Model {
 		System.out.println("say 'large' (if you want a L size");
 		System.out.println("say 'extra large' (if you want a XL size");
 		System.out.println("say 'double extra large' (if you want a XXL size");
-		System.out.println("'Ok' (if the item is ok-> (with ok you continue to talk with me about it)"
-				+ " or if you want to return to the principal menu");
+		System.out.println("'Ok' (if the item is ok-> (with ok you continue talking with me about it)\n"
+				+ "\t\t\t or if you want to return to the principal menu");
 
 
 		while (flag) {
@@ -387,8 +386,8 @@ public class Model {
 		SetOutput("say 'cheaper' (if you want to view cheaper clothes of the same type)\n");
 		SetOutput("say 'more expensive' (if you want to view more expensive clothes of the same type)\n");
 		SetOutput("say 'discount' (if you want to view clothes in discount of the same type)\n");
-		SetOutput("say 'yes' (if the item is ok-> (with 'yes' you continue to talk with me about it) "
-				+ "or if you want to return to the principal menu\n");
+		SetOutput("say 'yes' (if the item is ok and you want to continue talking with me about it\n "
+				+ "\t\tor if you want to return to the principal menu)\n");
 		SetOutput("--------------------------------------------------------------------------\n");
 		System.out.println("The price is ok?");
 		System.out.println("Choose menu item");
@@ -459,7 +458,7 @@ public class Model {
 			if(utterance.startsWith("ok")){
 				ClearOutput();
 				SetOutput("The fitting rooms are at the end of the corridor, on the right\n");
-				SetOutput("You have to pay at the cash desk, they are at the end of the corridor, on the left\n");
+				SetOutput("You have to pay at the cash desk, it's at the end of the corridor, on the left\n");
 				SetOutput("Say 'back' if you want to view other items or exploring the menu item or exit\n");
 				System.out.println("The fitting rooms are at the end of the corridor, on the right");
 				System.out.println("You have to pay at the cash desk, they are at the end of the corridor, on the left");
