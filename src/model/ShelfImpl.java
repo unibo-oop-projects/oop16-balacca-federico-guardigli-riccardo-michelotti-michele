@@ -4,20 +4,23 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ShelfImpl implements Shelf, Serializable{
 	
 	private int progressiveNum;
-	private int[][] pos;
-	private List<GarmentImpl> contents;
+	private int posX;
+	private int posY;
 	private String shelfPath;
-	private List<ShelfImpl> shelfList = new ArrayList<>();
+	private List<ShelfImpl> serializeShelfList = new ArrayList<>();
 	private List<ShelfImpl> deserializedShelfList = new ArrayList<>();
 	
-	public ShelfImpl(int n, int[][] p){
+	public ShelfImpl(int n, int pX, int pY){
 		this.progressiveNum=n;
-		this.pos= p;
+		this.posX= pX;
+		this.posY= pY;
 	}
 
 	@Override
@@ -33,42 +36,37 @@ public class ShelfImpl implements Shelf, Serializable{
 	}
 
 	@Override
-	public List<GarmentImpl> getContents() {
+	public int getPosXShelf() {
 		// TODO Auto-generated method stub
-		return this.contents;
+		return this.posX;
 	}
 
 	@Override
-	public void setContents(List<GarmentImpl> list) {
+	public int getPosYShelf() {
 		// TODO Auto-generated method stub
-		this.contents=list;
-	}
-
-	@Override
-	public int[][] getPosShelf() {
-		// TODO Auto-generated method stub
-		return this.pos;
-	}
-
-	@Override
-	public void setPosShelf(int[][] n) {
-		// TODO Auto-generated method stub
-		this.pos=n;
+		return this.posY;
 	}
 	
-	public void addShelf(int[][] pos) {
-		ShelfImpl s = new ShelfImpl(progressiveNum++, pos);
-		shelfList.add(s);
+	@Override
+	public void setPosShelf(int nX, int nY) {
+		// TODO Auto-generated method stub
+		this.posX=nX;
+		this.posY=nY;
+	}
+	
+	public void addShelf(int posX, int posY) {
+		ShelfImpl s = new ShelfImpl(progressiveNum++, posX, posY);
+		serializeShelfList.add(s);
 	}
 	
 	public void removeShelf(int n) {
-		shelfList.remove(n);
+		serializeShelfList.remove(n);
 	}
 	
 	public void serializeListShelf() {
 		// TODO Auto-generated method stub
 		try {
-			SerializationUtil.serialize(shelfList,shelfPath) ;
+			SerializationUtil.serialize(serializeShelfList,shelfPath) ;
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -87,6 +85,12 @@ public class ShelfImpl implements Shelf, Serializable{
 			e.printStackTrace();
 		}
 		return this.deserializedShelfList;
+	}
+	
+	@Override
+	public void setPath() {
+		// TODO Auto-generated method stub
+		this.shelfPath=System.getProperty("user.home")+"/ShopAssistant";
 	}
 
 }

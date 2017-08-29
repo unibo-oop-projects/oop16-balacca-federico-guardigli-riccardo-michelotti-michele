@@ -1,5 +1,7 @@
 package model;
 
+import java.io.File;
+import java.nio.file.*;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -7,16 +9,18 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 
+import javafx.scene.layout.Pane;
 import utilities.TypeDress;
 
 public class ShopImpl implements Shop, Serializable{
 	
 	private Map<ShelfImpl,int[][]> map; //numero scaffale e posizione
-	private int[][] dim;
+	private Pane[][] dim;
 	private String shelfPath; // aggiungere path
-	List<ShelfImpl> list = new ArrayList<>();
+	private List<ShelfImpl> list = new ArrayList<>();
+	private List<Garment> itemViewList = new ArrayList<>();
 	
-	public ShopImpl(int [][] dim) {
+	public ShopImpl(Pane [][] dim) {
 		this.dim=dim;
 	}
 	
@@ -36,8 +40,26 @@ public class ShopImpl implements Shop, Serializable{
 		return this.list;
 	}
 	
-	public int[][] getPosition(ShelfImpl s){
-		return s.getPosShelf();
+	public int getPositionX(ShelfImpl s){
+		return s.getPosXShelf();
+	}
+	public int getPositionY(ShelfImpl s){
+		return s.getPosYShelf();
+	}
+	
+	public void setSellList(Garment g) {
+		this.itemViewList.add(g);
+	}
+	
+	public List<Garment> getSellList(){
+		return this.itemViewList;
+	}
+	
+	@Override
+	public void createDirectory() {
+		// TODO Auto-generated method stub
+		File dir = new File("user.home/ShopAssistant");
+		dir.mkdir();
 	}
 	
 }

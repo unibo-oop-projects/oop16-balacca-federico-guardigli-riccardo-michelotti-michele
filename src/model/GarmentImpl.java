@@ -6,22 +6,25 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import utilities.Brand;
+import utilities.DressSize;
 import utilities.TypeDress;
 
 public class GarmentImpl implements Garment, Serializable{
 	
 	private String name;
 	private Double price;
-	private String brand;
+	private Brand brand;
 	private boolean discount;
 	private Integer shelfN;
 	private TypeDress type;
+	private 	DressSize size;
 	private String URI;
-	private String garmentPath; // aggiungere path
+	private String garmentPath;
 	private List<GarmentImpl> garmentList = new ArrayList();
 	private List<GarmentImpl> deserializedList = new ArrayList<>();
 	
-	public GarmentImpl(String name, Double price, String brand, boolean discount, Integer shelfN, TypeDress type, String URI) {
+	public GarmentImpl(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
 		// TODO Auto-generated constructor stub
 		super();
 		this.name=name;
@@ -31,6 +34,12 @@ public class GarmentImpl implements Garment, Serializable{
 		this.shelfN=shelfN;
 		this.type=type;
 		this.URI=URI;
+		this.size=size;
+	}
+	
+	public DressSize getSize() {
+		// TODO Auto-generated method stub
+		return size;
 	}
 
 	@Override
@@ -46,7 +55,7 @@ public class GarmentImpl implements Garment, Serializable{
 	}
 
 	@Override
-	public String getBrand() {
+	public Brand getBrand() {
 		// TODO Auto-generated method stub
 		return brand;
 	}
@@ -99,8 +108,8 @@ public class GarmentImpl implements Garment, Serializable{
 		return this.URI;
 	}
 	
-	public void newGarment(String name, Double price, String brand, boolean discount, Integer shelfN, TypeDress type, String URI) {
-		GarmentImpl garment = new GarmentImpl(name, price, brand, discount, shelfN, type, URI);
+	public void newGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
+		GarmentImpl garment = new GarmentImpl(name, price, brand, discount, shelfN, type, URI, size);
 		garmentList.add(garment);
 	}
 
@@ -130,5 +139,10 @@ public class GarmentImpl implements Garment, Serializable{
 		return this.deserializeListGarment();
 	}
 
+	@Override
+	public void setPath() {
+		// TODO Auto-generated method stub
+		this.garmentPath=System.getProperty("user.home")+"/ShopAssistant";
+	}
 
 }

@@ -6,12 +6,12 @@ public interface Shelf {
 	
 	public Integer getNShelf();
 	public void setNShelf(int n);
-	public List<GarmentImpl> getContents();
-	public void setContents(List<GarmentImpl> list);
-	public int[][] getPosShelf();
-	public void setPosShelf(int[][] n);
-	public void addShelf(int[][] pos);
+	public int getPosXShelf();
+	public int getPosYShelf();
+	public void setPosShelf(int nX, int nY);
+	public void addShelf(int posX, int posY);
 	public void removeShelf(int n);
 	public void serializeListShelf();
 	public List<ShelfImpl> deserializeListShelf();
+	public void setPath();
 }
