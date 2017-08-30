@@ -55,7 +55,7 @@ public class Model {
 	private static final int MIN_RANGE=20;
 	private static final int MAX_RANGE=80;
 	private static final int RANGE=5;
-	//inizial values
+	//initial values
 	double min=0;
 	double high=100;
 
@@ -122,7 +122,7 @@ public class Model {
 				sc.ClearOutput();
 			}});
 	}
-	
+
 	/**
 	 * Start of the recognition, with the view of the principal menu
 	 */
