@@ -26,7 +26,7 @@ import java.util.List;
 import java.util.Map;
 
 import javax.xml.bind.JAXBException;
-
+//imports for the real weather forecasts
 import com.github.fedy2.weather.YahooWeatherService;
 import com.github.fedy2.weather.data.Channel;
 import com.github.fedy2.weather.data.Forecast;
@@ -34,6 +34,8 @@ import com.github.fedy2.weather.data.unit.DegreeUnit;
 
 //TODO I COMMENTI LI CANCELLO QUANDO IL COLLEGAMENTO � A POSTO!!
 //TODO quando è tutto a posto cancellare Sysout initili!!!!
+
+//PS: ho lasciato i Sysout per sicurezza, così almeno le stampe si vedono anche su console
 
 // Use of the pattern Model/Controller for SpeechRecognition. 
 //It will be connected to the principal view of the project
@@ -45,7 +47,6 @@ import com.github.fedy2.weather.data.unit.DegreeUnit;
 public class Model {
 	private Configuration configuration;
 	private LiveSpeechRecognizer jsgfRecognizer ;
-	private LiveSpeechRecognizer lmRecognizer;
 	private static Model instance;
 	private boolean flag;
 
@@ -59,8 +60,9 @@ public class Model {
 	double min=0;
 	double high=100;
 
-	//istance to the SpeechController, for doing the SpeechOutput 
+	//istance of the SpeechController, for doing the SpeechOutput 
 	SpeechController sc=SpeechController.getIstance();
+	//istance of the FilterBarController, for calling the setters and getters method that I need
 	FilterBarController types=FilterBarController.getIstance();
 
 	/**
@@ -74,10 +76,6 @@ public class Model {
 		}
 		return instance;
 
-	}
-
-	public void setFlag(boolean flag){
-		this.flag=flag;
 	}
 
 	/**
@@ -96,9 +94,6 @@ public class Model {
 				new LiveSpeechRecognizer(configuration);
 
 		configuration.setUseGrammar(false);
-		configuration.setLanguageModelPath(Constants.LANGUAGE_MODEL);
-		lmRecognizer =
-				new LiveSpeechRecognizer(configuration);
 	}
 
 
@@ -166,7 +161,6 @@ public class Model {
 				if(status==State.RECOGNIZING){
 					status=State.DEALLOCATED;
 				}
-
 				System.out.println(status);
 				break;
 			}
@@ -264,6 +258,7 @@ public class Model {
 		SetOutput("[discounts] in new entries (say 'discounts')\n");
 		SetOutput("back (say 'back' if you want to exit)\n");
 		SetOutput("--------------------------------------------\n");
+
 		System.out.println("Choose menu item:");
 		System.out.println("shop window (say 'shop')");   
 		System.out.println("[discounts] in new entries (say 'discounts')");
@@ -282,6 +277,7 @@ public class Model {
 				ResetFilters();
 				//the previous menu of discount is cleared
 				SetOutput("The new entries:... End with 'back'\n");
+
 				System.out.println("The new entries:... End with 'back'");
 				//a vision of the entire shop-> any brand
 				Platform.runLater(new Runnable() {public void run() { types.setChb_filterbrand(Brand.ANY);}});
@@ -291,6 +287,7 @@ public class Model {
 				//reset previous filters
 				ResetFilters();
 				SetOutput("New entries in discount: ... End with 'back'\n");
+
 				System.out.println("New entries in discount: ... End with 'back'");
 				//all items in discounts
 				Platform.runLater(new Runnable() {public void run() { types.setCkb_sale(true);  }});
@@ -315,6 +312,7 @@ public class Model {
 		SetOutput("say 'double extra large' ->(if you want a XXL size)\n");
 		SetOutput("say 'Ok' ->(if the item is ok and you want to continue talking with me about it\n"
 				+ "\t\t or if you want to return to the principal menu)\n");
+
 		SetOutput("------------------------------------------------------\n");
 		System.out.println("What size/number would you want?");
 		System.out.println("Choose menu item:");
@@ -334,6 +332,7 @@ public class Model {
 			if(utterance.endsWith("ok")){
 				ClearOutput();
 				SetOutput("OK! You continue to talk with me about this\n");
+
 				System.out.println("ok");
 				System.out.println("Continue to talk with me about this");
 				//with break I go in recognizePrice()
@@ -342,6 +341,7 @@ public class Model {
 				sizes.stream().forEach(x->{
 					if(utterance.startsWith(x)){
 						System.out.println(DressSize.getEnum(utterance));
+
 						SetOutput(utterance+"\n");
 
 						Platform.runLater(new Runnable() {public void run() { types.setChb_filtersize(DressSize.getEnum(utterance)); }});
@@ -370,6 +370,7 @@ public class Model {
 		}
 		if(min==MAX_RANGE && high==MAXIMUM_PRICE){
 			SetOutput("The bigger limit reached.Stop\n");
+			return true;
 		}
 		return false;
 	}
@@ -388,6 +389,7 @@ public class Model {
 		SetOutput("say 'discount' (if you want to view clothes in discount of the same type)\n");
 		SetOutput("say 'yes' (if the item is ok and you want to continue talking with me about it\n "
 				+ "\t\tor if you want to return to the principal menu)\n");
+
 		SetOutput("--------------------------------------------------------------------------\n");
 		System.out.println("The price is ok?");
 		System.out.println("Choose menu item");
@@ -401,10 +403,13 @@ public class Model {
 		while (flag) {
 			utterance = jsgfRecognizer.getResult().getHypothesis();
 			if(utterance.startsWith("cheaper")){
+
 				SetOutput("Cheaper\n");
+
 				finish();
 				min=min-RANGE;
 				high=high-RANGE;
+				//it shows a range for cheaper
 				this.checkConditions();
 				System.out.println("Cheaper");
 				System.out.println("min is:" + min);
@@ -413,20 +418,26 @@ public class Model {
 				Platform.runLater(new Runnable() {public void run() { types.setSld_pricerange(min, high); }});
 
 			}else if(utterance.startsWith("more expensive")){
+
 				SetOutput("more expensive\n");
+
 				finish();
-				System.out.println("more expensive");
-				System.out.println("min is:" + min);
-				System.out.println("max is:" + high);
 				min=min+RANGE;
 				high=high+RANGE;
 				//it shows a range for more expensive
 				this.checkConditions();
 
+				System.out.println("more expensive");
+				System.out.println("min is:" + min);
+				System.out.println("max is:" + high);
+				
+				
 				Platform.runLater(new Runnable() {public void run() { types.setSld_pricerange(min, high); }});
 
 			}else if(utterance.startsWith("discount")){
+
 				SetOutput("in discount\n");
+
 				System.out.println("in discount");
 				//it shows discounts in the item you're interested in
 				Platform.runLater(new Runnable() {public void run() { types.setCkb_sale(true); }});
@@ -434,6 +445,7 @@ public class Model {
 				//the price is ok
 				ClearOutput();
 				SetOutput("YES!Say 'back' if you want to exit or change clothes,instead continue to talk with me about this\n");
+
 				System.out.println("yes");
 				System.out.println("Say 'back' if you want to exit or change clothes,instead continue to talk with me about this");
 				//with break I go in recognizeLike()
@@ -457,16 +469,26 @@ public class Model {
 			utterance = jsgfRecognizer.getResult().getHypothesis();
 			if(utterance.startsWith("ok")){
 				ClearOutput();
+				//it resets also price
+				min=0;
+				high=100;
+
 				SetOutput("The fitting rooms are at the end of the corridor, on the right\n");
 				SetOutput("You have to pay at the cash desk, it's at the end of the corridor, on the left\n");
 				SetOutput("Say 'back' if you want to view other items or exploring the menu item or exit\n");
+
 				System.out.println("The fitting rooms are at the end of the corridor, on the right");
 				System.out.println("You have to pay at the cash desk, they are at the end of the corridor, on the left");
 				System.out.println("Say 'back' if you want to view other items or exploring the menu item or exit");
 				break;
 			}else if(utterance.endsWith("no")){
 				ClearOutput();
+				//it resets also price
+				min=0;
+				high=100;
+
 				SetOutput("Say 'back' if you want to view other items or exit\n");
+
 				System.out.println("Say back if you want to view other items or exit");
 				//back to the principal menu
 				//reset of the previous filters
@@ -495,6 +517,7 @@ public class Model {
 		SetOutput("-------------------------------\n");
 		SetOutput("EXAMPLE: Say 'trousers'\n");
 		SetOutput("-------------------------------------\n");
+
 		System.out.println("This is a shopping account voice menu");
 		System.out.println("Hello! What would you want?");
 		System.out.println("-------------------------------");
@@ -524,6 +547,7 @@ public class Model {
 					if(utterance.startsWith(x)){
 						ClearOutput();
 						SetOutput(utterance+"\n");
+
 						System.out.println(utterance);
 						System.out.println(TypeDress.getEnum(utterance));
 						//I pass to the view the item I've said
@@ -565,6 +589,7 @@ public class Model {
 		SetOutput("Example: say 'deposit one two three'\n");
 		SetOutput("Say 'back' to exit\n");
 		SetOutput("-------------------------------\n");
+
 		System.out.println("This is a ' very simple calculator' voice menu");
 		System.out.println("-------------------------------");
 		System.out.println("Example: balance");
@@ -587,6 +612,7 @@ public class Model {
 				savings += deposit;
 				String string = String.valueOf(deposit);
 				SetOutput("Deposited:"+ string + "\n");
+
 				System.out.println("Deposited:"+ string + "\n");
 				System.out.format("Deposited: $%.2f\n", deposit);
 			} else if (utterance.startsWith("withdraw")) {
@@ -594,6 +620,7 @@ public class Model {
 				savings -= withdraw;
 				String string=String.valueOf(withdraw);
 				SetOutput("Withdrawn:"+ string + "\n");
+
 				System.out.println("Withdrawn:"+ string + "\n");
 				System.out.format("Withdrawn: $%.2f\n", withdraw);
 			} else if (!utterance.endsWith("balance")) {
@@ -601,6 +628,7 @@ public class Model {
 			}
 			String string=String.valueOf(savings);
 			SetOutput("Your Savings: "+ string + "\n");
+
 			System.out.println("Your Savings: "+ string + "\n");
 			System.out.format("Your savings: $%.2f\n", savings);
 		}
@@ -615,7 +643,8 @@ public class Model {
 	private void recognizeWeather() {
 		ClearOutput();
 		SetOutput("Weather of Cesena! Say a day you are interested in! End with 'back'\n");
-		SetOutput("EXAMPLE: say 'tuesday'\n");
+		SetOutput("EXAMPLE: say 'tuesday' - it could happen you have to wait (only a few seconds) for the loading\n");
+
 		System.out.println("Say a day you are interested in! End with 'back'");
 		Map<String,String> weather=new HashMap<>();
 		Arrays.asList(Weather.values()).stream().forEach(x->weather.put(x.word(),x.daycode));

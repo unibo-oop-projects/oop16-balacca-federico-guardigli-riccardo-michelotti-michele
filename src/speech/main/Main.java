@@ -6,6 +6,7 @@ import speech.controller.Controller;
 import speech.model.Model;
 // to insert in ClientController(), startVoice()
 //NON usare questo main, l'ho collegato all'applicazione
+//questo main è stato solo temporaneo TODO da cancellare
 public class Main {
 	public static void main(String args[]){
 		try {
