@@ -4,6 +4,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collector;
+import java.util.stream.Collectors;
 
 import javafx.scene.layout.Pane;
 import model.Garment;
@@ -14,6 +15,7 @@ import utilities.TypeDress;
 import utilities.SearchImpl;
 import model.ShopImpl;
 import view.filterbar.FilterBarController;
+import view.itemdetails.ItemdetailsController;
 import model.SerializationUtil;
 
 public class ControllerImpl implements Controller{
@@ -24,6 +26,7 @@ public class ControllerImpl implements Controller{
 	
 	
 	private FilterBarController fbc = FilterBarController.getIstance();
+	private ItemdetailsController idc = ItemdetailsController.getIstance();
 	private List<Garment> itemViewList;
 	private ShopImpl shop = new ShopImpl(this.INIT_SHOP);
 	FileOutputStream fileShop;
@@ -98,35 +101,29 @@ public class ControllerImpl implements Controller{
 		
 	}
 
-	@Override
-	public String getItemName(int num) {
+	
+	public void openItemDetails(int num){
 		
-		
-		return this.itemViewList.get(num).getName();
-	}
-
-	@Override
-	public String getItemPrice(int num) {
-		
-		return this.itemViewList.get(num).getPrice().toString();
-	}
-
-	@Override
-	public String getItemSize(int num) {
-		
-		return this.itemViewList.get(num).getSize().toString();
-	}
-
-	@Override
-	public String getBrand(int num) {
-		
-		return this.itemViewList.get(num).getBrand().toString();
-	}
-
-	@Override
-	public String getItemType(int num) {
-		
-		return this.itemViewList.get(num).getTypeDress().toString();
+		for(Garment t : shop.getSellList()){
+			
+			if(t == this.itemViewList.get(num)){
+				
+			   this.idc.setTxt_name(t.getName());
+			   this.idc.setTxt_price(Double.toString(t.getPrice()));
+			   this.idc.setChb_brand(t.getBrand());
+			   this.idc.setChk_discount(t.getDiscount());
+			   this.idc.setTxt_shelf(Integer.toString(t.getShelfNum()));
+			   this.idc.setChb_type(t.getTypeDress());
+			   this.idc.setImg_item(t.getPhoto());
+			   this.idc.setChb_size(t.getSize());
+				
+			}
+			
+			view.utils.Utils.NewWindow( "/view/itemdetails/Itemdetails.fxml",idc);
+			
+		}
+		//this.itemViewList = shop.getSellList().stream().filter(x-> x == this.itemViewList.get(num)).collect(Collectors.toList())
+	
 	}
 
 	@Override

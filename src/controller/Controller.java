@@ -16,15 +16,8 @@ public interface Controller {
 	
 	boolean loginMethod(final String username, final String password);
 	
-	String getItemName(final int num);
-	
-	String getItemPrice(final int num);
-	
-	String getItemSize(final int num);
-	
-	String getBrand(final int num);
-	
-	String getItemType(final int num);
+    
+	void openItemDetails(int num);	
 	
 	void createGarment(final String name, final Double price, final Brand brand, final boolean discount, final Integer shelfN, final TypeDress type, final String URI, final DressSize size);
 	

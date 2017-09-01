@@ -146,10 +146,12 @@ public final class ShopCreatorController {
     	
     	}else if(this.csb_element.getValue() == ShopElement.YOU_ARE_HERE){
     		//this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setStyle("-fx-background-color: #A9C");
+    		
     		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().add(new ImageView(new Image("URHere.png")));
     	
     	}else if(this.csb_element.getValue() == ShopElement.DOOR){
-    		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setStyle("-fx-background-color: #5FB");
+    		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().add(new ImageView(new Image("door.png")));
+    		
     	}else {
         	
         }
