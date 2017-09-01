@@ -152,7 +152,9 @@ public final class ItemdetailsController {
     	
     }
 
-    //TODO Set image
+     public void setImg_item(String url) {
+         img_item.setImage(new Image(url));
+     }
 
 	public void setLbl_title(String title) {
 		lbl_title.setText(title);
