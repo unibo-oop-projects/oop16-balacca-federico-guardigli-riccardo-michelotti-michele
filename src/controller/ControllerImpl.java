@@ -26,25 +26,44 @@ public class ControllerImpl implements Controller{
 	private List<Garment> itemViewList;
 	private ShopImpl shop = new ShopImpl(this.INIT_SHOP);
 	FileOutputStream fileShop;
+    
+	FilterBarController fbc = FilterBarController.getIstance();
 	
 	
-	@Override
-	public List<Garment> simpleSearh(TypeDress dress) {
-		
-		refresh();
-	    
-	    return SearchImpl.searchByType(this.itemViewList, dress);
-	}
+	
+	
+	
+	
+	
+	 private static ControllerImpl istance=null; //riferimento all' istanza
+
+	    private ControllerImpl() {}//costruttore
+
+	    public static ControllerImpl getIstance() {
+	        synchronized (ControllerImpl.class) {
+	            if(istance==null){
+	                    istance = new ControllerImpl();
+	            }
+	        }
+	        return istance;
+	    }
+	
+	
+	
 
 	@Override
 	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale ) {
 		
 		refresh();
 		
+		
 		if(dress != TypeDress.ANY){
 			
 			this.itemViewList = SearchImpl.searchByType(itemViewList, dress);
+			
 		}
+		
+		if()
 		
 		if( brand != Brand.ANY){
 			
@@ -106,7 +125,7 @@ public class ControllerImpl implements Controller{
 	@Override
 	public void createGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
 		
-		shop.addToSellList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size));
+		shop.setSellList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size));
 		
 		
 	}

@@ -10,7 +10,7 @@ import utilities.TypeDress;
 public interface Controller {
 	
 	
-	List<Garment> simpleSearh(TypeDress dress);
+	
 	
 	List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale);
 	
