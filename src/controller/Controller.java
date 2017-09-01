@@ -28,6 +28,9 @@ public interface Controller {
 	
 	void createGarment(final String name, final Double price, final Brand brand, final boolean discount, final Integer shelfN, final TypeDress type, final String URI, final DressSize size);
 	
+	void modifyGarment(final int num, final String name, final Double price, final Brand brand, final boolean discount, 
+			           final Integer shelfN, final TypeDress type, final String URI, final DressSize size);
+	
 	void deleteGarment( final int num);
 	
 	void loadShop();
