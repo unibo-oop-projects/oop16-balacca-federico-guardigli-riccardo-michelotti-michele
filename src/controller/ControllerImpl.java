@@ -26,8 +26,8 @@ public class ControllerImpl implements Controller{
 	private static final  String SHOP_FILE_NAME = "fileshop.dat";
 	
 	
-	//private FilterBarController fbc = FilterBarController.getIstance();
-	private ItemdetailsController idc = ItemdetailsController.getIstance();
+	private FilterBarController fbc = FilterBarController.getIstance();
+	//private ItemdetailsController idc = ItemdetailsController.getIstance();
 	private SearchControllerImpl sci = SearchControllerImpl.getIstance();
 	private IdCodeCounterImpl icc = IdCodeCounterImpl.getIstance();
 	private List<Garment> itemViewList;
@@ -108,7 +108,7 @@ public class ControllerImpl implements Controller{
 	
 	public void openItemDetails(int num){
 		
-		for(Garment t : shop.getSellList()){
+	/*	for(Garment t : shop.getSellList()){
 			
 			if(t == this.itemViewList.get(num)){
 				
@@ -125,7 +125,7 @@ public class ControllerImpl implements Controller{
 			
 			view.utils.Utils.NewWindow( "/view/itemdetails/Itemdetails.fxml",idc);
 			
-		}
+		}*/
 		//this.itemViewList = shop.getSellList().stream().filter(x-> x == this.itemViewList.get(num)).collect(Collectors.toList())
 	
 	}

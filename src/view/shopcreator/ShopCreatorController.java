@@ -152,6 +152,12 @@ public final class ShopCreatorController {
     	}else if(this.csb_element.getValue() == ShopElement.DOOR){
     		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().add(new ImageView(new Image("door.png")));
     		
+    	}else if(this.csb_element.getValue() == ShopElement.PC){
+    		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().add(new ImageView(new Image("pc.png")));
+    		
+    	}else if(this.csb_element.getValue() == ShopElement.CASH){
+    		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().add(new ImageView(new Image("casse_pagamenti_2.jpg")));
+    		
     	}else {
         	
         }

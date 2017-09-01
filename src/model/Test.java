@@ -9,7 +9,7 @@ import utilities.TypeDress;
 
 public class Test implements Serializable{
 	
-	public static void main(String[] args){
+	/*public static void main(String[] args){
 		String fileName="Garment.ser";
 		String fileNameShelf="Shelf.ser";
 		Garment dress = new GarmentImpl("Air Max", 100.00, Brand.NIKE, false, 1, TypeDress.SHOES, null, DressSize.M);
@@ -40,5 +40,5 @@ public class Test implements Serializable{
 		
 		System.out.println("shelf Object::"+shelf.getNShelf());
 		System.out.println("shelfNew Object::"+shelfNew.getNShelf());
-	}
+	}*/
 }
