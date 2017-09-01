@@ -7,6 +7,7 @@ import com.jfoenix.controls.JFXCheckBox;
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXTextField;
 
+import controller.ControllerImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -76,6 +77,8 @@ public final class ItemdetailsController {
     
     private int mode = 0; //0 : add   1 : change
     
+    private ControllerImpl ci = ControllerImpl.getIstance();
+    
 	private static ItemdetailsController istance=null; //riferimento all' istanza
 
     private ItemdetailsController() {}//costruttore
@@ -101,7 +104,16 @@ public final class ItemdetailsController {
     
     @FXML
     void SendForm(MouseEvent event) {
-
+        if(mode==0) {
+            ci.createGarment(txt_name.toString(), Double.parseDouble(txt_price.toString()), chb_brand.getValue(),
+                    chk_discount.isSelected(), Integer.parseInt(txt_shelf.toString()), chb_type.getValue(),
+                    txt_url.toString(), chb_size.getValue());
+        }
+        if(mode==1) {
+            ci.modifyGarment(num,txt_name.toString(), Double.parseDouble(txt_price.toString()), chb_brand.getValue(),
+                    chk_discount.isSelected(), Integer.parseInt(txt_shelf.toString()), chb_type.getValue(),
+                    txt_url.toString(), chb_size.getValue());
+        }
     }
     
     @FXML
