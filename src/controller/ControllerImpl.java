@@ -25,8 +25,9 @@ public class ControllerImpl implements Controller{
 	private static final  String SHOP_FILE_NAME = "fileshop.dat";
 	
 	
-	private FilterBarController fbc = FilterBarController.getIstance();
+	//private FilterBarController fbc = FilterBarController.getIstance();
 	private ItemdetailsController idc = ItemdetailsController.getIstance();
+	private SearchControllerImpl sci = SearchControllerImpl.getIstance();
 	private List<Garment> itemViewList;
 	private ShopImpl shop = new ShopImpl(this.INIT_SHOP);
 	FileOutputStream fileShop;
@@ -60,8 +61,9 @@ public class ControllerImpl implements Controller{
 		
 		refresh();
 		
+		return sci.search(shop.getSellList(), dress, brand, size, onSale);
 		
-		if(dress != TypeDress.ANY){
+	/*	if(dress != TypeDress.ANY){
 			
 			this.itemViewList = SearchImpl.searchByType(itemViewList, dress);
 			
@@ -88,7 +90,7 @@ public class ControllerImpl implements Controller{
 		
 		}
 		
-		return this.itemViewList;
+		return this.itemViewList; */
 	}
 	
 

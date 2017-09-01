@@ -1,0 +1,68 @@
+package controller;
+
+import java.util.List;
+
+import model.Garment;
+import utilities.Brand;
+import utilities.DressSize;
+import utilities.SearchImpl;
+import utilities.TypeDress;
+import view.filterbar.FilterBarController;
+
+public class SearchControllerImpl {
+	
+	private List<Garment> itemViewList;
+	private FilterBarController fbc = FilterBarController.getIstance();
+	
+	
+	 private static SearchControllerImpl istance=null; //riferimento all' istanza
+
+	    private SearchControllerImpl() {}//costruttore
+
+	    public static SearchControllerImpl getIstance() {
+	        synchronized (SearchControllerImpl.class) {
+	            if(istance==null){
+	                    istance = new SearchControllerImpl();
+	            }
+	        }
+	        return istance;
+	    }
+	    
+	
+  public List<Garment> search(List<Garment> list, TypeDress dress, Brand brand, DressSize size, boolean onSale ) {
+		
+		
+		this.itemViewList = list;
+		
+		if(dress != TypeDress.ANY){
+			
+			this.itemViewList = SearchImpl.searchByType(itemViewList, dress);
+			
+		}
+		
+		if(fbc.isAdvfilterson()){
+		
+		    if( brand != Brand.ANY){
+			
+			    this.itemViewList = SearchImpl.searchByBrand(itemViewList, brand);
+			
+		    }
+		
+		    if ( size != DressSize.ANY){
+			
+		    	this.itemViewList = SearchImpl.searchBySize(itemViewList, size);
+			
+		    }
+		
+		    if (onSale == true){
+			
+		    	this.itemViewList = SearchImpl.searchByDiscount(itemViewList);
+		    }
+		
+		}
+		
+		return this.itemViewList;
+	}
+	
+
+}
