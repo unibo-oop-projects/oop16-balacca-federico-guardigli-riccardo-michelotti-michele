@@ -140,4 +140,8 @@ public final class FilterBarController {
 	public void setChb_filtertype(TypeDress value) {
 		chb_filtertype.setValue(value);
 	}
+	
+	public boolean isAdvfilterson() {
+	    return tgl_filters.isSelected();
+	}
 }
