@@ -51,9 +51,18 @@ public class ShopImpl implements Shop, Serializable{
 		this.itemViewList.add(g);
 	}
 	
+	
+	public void DelToSellList(int num){
+		
+		this.itemViewList.remove(num);
+	}
+	
+	
 	public List<Garment> getSellList(){
 		return this.itemViewList;
 	}
+	
+	
 	
 	@Override
 	public void createDirectory() {

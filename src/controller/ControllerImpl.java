@@ -3,6 +3,7 @@ package controller;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.List;
+import java.util.stream.Collector;
 
 import javafx.scene.layout.Pane;
 import model.Garment;
@@ -63,27 +64,31 @@ public class ControllerImpl implements Controller{
 			
 		}
 		
-		if()
+		if(fbc.isAdvfilterson()){
 		
-		if( brand != Brand.ANY){
+		    if( brand != Brand.ANY){
 			
-			this.itemViewList = SearchImpl.searchByBrand(itemViewList, brand);
+			    this.itemViewList = SearchImpl.searchByBrand(itemViewList, brand);
 			
-		}
+		    }
 		
-		if ( size != DressSize.ANY){
+		    if ( size != DressSize.ANY){
 			
-			this.itemViewList = SearchImpl.searchBySize(itemViewList, size);
+		    	this.itemViewList = SearchImpl.searchBySize(itemViewList, size);
 			
-		}
+		    }
 		
-		if (onSale == true){
+		    if (onSale == true){
 			
-			this.itemViewList = SearchImpl.searchByDiscount(itemViewList);
+		    	this.itemViewList = SearchImpl.searchByDiscount(itemViewList);
+		    }
+		
 		}
 		
 		return this.itemViewList;
 	}
+	
+
 
 	@Override
 	public void loginMethod(String username, String password) {
@@ -142,7 +147,7 @@ public class ControllerImpl implements Controller{
 	
 	private List<Garment> refresh(){
 		
-		return this.itemViewList.stream().collect(shop.getSellList());
+		return this.itemViewList = shop.getSellList();
 	} 
 	
 	
@@ -175,7 +180,7 @@ public class ControllerImpl implements Controller{
         this.createFile();
         
         try {
-			SerializationUtil.serialize(Shop, fileShop.toString());
+			SerializationUtil.serialize(shop, fileShop.toString());
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
