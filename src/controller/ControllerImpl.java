@@ -23,12 +23,12 @@ public class ControllerImpl implements Controller{
 	private static final  String SHOP_FILE_NAME = "fileshop.dat";
 	
 	
-	
+	private FilterBarController fbc = FilterBarController.getIstance();
 	private List<Garment> itemViewList;
 	private ShopImpl shop = new ShopImpl(this.INIT_SHOP);
 	FileOutputStream fileShop;
     
-	FilterBarController fbc = FilterBarController.getIstance();
+	
 	
 	
 	

@@ -124,7 +124,9 @@ public final class ShopCreatorController {
 
     	ItemdetailsController itc = ItemdetailsController.getIstance();
     	
-    	view.utils.Utils.ChangeFxml(btn_insertgarment, "/view/itemdetails/Itemdetails.fxml",itc);
+    	itc.setAdmin(true);
+    	itc.setMode(0);
+    	view.utils.Utils.NewWindow( "/view/itemdetails/Itemdetails.fxml",itc);
     	
     }
     
