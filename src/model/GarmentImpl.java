@@ -66,6 +66,21 @@ public class GarmentImpl implements Garment, Serializable{
 		return discount;
 	}
 
+	
+	
+	public void setName(String name){
+		
+		this.name = name;
+	}
+	
+	public void setBrand(Brand brand){
+		this.brand = brand;
+	}
+	
+	public void setType(TypeDress dress){
+		this.type = dress;
+	}
+	
 	@Override
 	public void setDiscount(Boolean b) {
 		// TODO Auto-generated method stub
@@ -77,6 +92,10 @@ public class GarmentImpl implements Garment, Serializable{
 		// TODO Auto-generated method stub
 		this.price=fPrice;
 	}
+	
+	public void setSize(DressSize size){
+		this.size = size;
+	}
 
 	@Override
 	public void setShelfNum(Integer nShelf) {
@@ -84,6 +103,22 @@ public class GarmentImpl implements Garment, Serializable{
 		this.shelfN=nShelf;
 	}
 
+	@Override
+	public void setPhoto(String path) {
+		// TODO Auto-generated method stub
+		this.URI=path;
+	}
+	
+	@Override
+	public void setPath() {
+		// TODO Auto-generated method stub
+		this.garmentPath=System.getProperty("user.home")+"/ShopAssistant";
+	}
+	
+	
+	
+	
+	
 	@Override
 	public Integer getShelfNum() {
 		// TODO Auto-generated method stub
@@ -96,11 +131,8 @@ public class GarmentImpl implements Garment, Serializable{
 		return this.type;
 	}
 
-	@Override
-	public void setPhoto(String path) {
-		// TODO Auto-generated method stub
-		this.URI=path;
-	}
+
+	
 
 	@Override
 	public String getPhoto() {
@@ -139,10 +171,6 @@ public class GarmentImpl implements Garment, Serializable{
 		return this.deserializeListGarment();
 	}
 
-	@Override
-	public void setPath() {
-		// TODO Auto-generated method stub
-		this.garmentPath=System.getProperty("user.home")+"/ShopAssistant";
-	}
+	
 
 }

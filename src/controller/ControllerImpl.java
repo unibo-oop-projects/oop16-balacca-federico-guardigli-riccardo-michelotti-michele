@@ -91,7 +91,9 @@ public class ControllerImpl implements Controller{
 
 
 	@Override
-	public void loginMethod(String username, String password) {
+	public boolean loginMethod(String username, String password) {
+		
+  	    return true;	
 		
 		
 	}
@@ -132,6 +134,20 @@ public class ControllerImpl implements Controller{
 		
 		shop.setSellList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size));
 		
+		
+	}
+	
+	public void modifyGarment(final int num, String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size){
+		
+		
+		this.itemViewList.get(num).setName(name);
+		this.itemViewList.get(num).setPrice(price);
+		this.itemViewList.get(num).setBrand(brand);
+		this.itemViewList.get(num).setDiscount(discount);
+		this.itemViewList.get(num).setShelfNum(shelfN);
+		this.itemViewList.get(num).setType(type);
+		this.itemViewList.get(num).setPhoto(URI);
+		this.itemViewList.get(num).setSize(size);
 		
 	}
 

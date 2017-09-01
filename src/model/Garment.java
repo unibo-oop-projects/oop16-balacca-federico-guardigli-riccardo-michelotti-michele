@@ -24,5 +24,9 @@ public interface Garment {
 	public List<GarmentImpl> deserializeListGarment();
 	public void setPath();
 	public DressSize getSize();
+	public void setName(String name);
+	public void setBrand(Brand brand);
+	public void setSize(DressSize size);
+	public void setType(TypeDress dress);
 
 }

@@ -14,7 +14,7 @@ public interface Controller {
 	
 	List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale);
 	
-	void loginMethod(final String username, final String password);
+	boolean loginMethod(final String username, final String password);
 	
 	String getItemName(final int num);
 	
