@@ -9,6 +9,7 @@ import java.util.stream.Collectors;
 import javafx.scene.layout.Pane;
 import model.Garment;
 import model.GarmentImpl;
+import model.IdCodeCounterImpl;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
@@ -28,6 +29,7 @@ public class ControllerImpl implements Controller{
 	//private FilterBarController fbc = FilterBarController.getIstance();
 	private ItemdetailsController idc = ItemdetailsController.getIstance();
 	private SearchControllerImpl sci = SearchControllerImpl.getIstance();
+	private IdCodeCounterImpl icc = IdCodeCounterImpl.getIstance();
 	private List<Garment> itemViewList;
 	private ShopImpl shop = new ShopImpl(this.INIT_SHOP);
 	FileOutputStream fileShop;
@@ -131,7 +133,7 @@ public class ControllerImpl implements Controller{
 	@Override
 	public void createGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
 		
-		shop.setSellList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size));
+		shop.setSellList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size, this.icc.getCode()));
 		
 		
 	}

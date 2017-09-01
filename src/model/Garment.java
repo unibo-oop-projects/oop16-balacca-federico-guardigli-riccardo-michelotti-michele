@@ -19,9 +19,9 @@ public interface Garment {
 	public TypeDress getTypeDress();
 	public void setPhoto(String path);
 	public String getPhoto();
-	public void newGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size);
-	public void serializeListGarment();
-	public List<GarmentImpl> deserializeListGarment();
+	//public void newGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size);
+	//public void serializeListGarment();
+	//public List<GarmentImpl> deserializeListGarment();
 	public void setPath();
 	public DressSize getSize();
 	public void setName(String name);

@@ -9,7 +9,7 @@ import utilities.SearchImpl;
 import utilities.TypeDress;
 import view.filterbar.FilterBarController;
 
-public class SearchControllerImpl {
+public class SearchControllerImpl implements SearchController {
 	
 	private List<Garment> itemViewList;
 	private FilterBarController fbc = FilterBarController.getIstance();

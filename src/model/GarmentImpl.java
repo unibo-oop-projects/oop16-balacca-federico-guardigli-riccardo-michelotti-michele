@@ -21,10 +21,11 @@ public class GarmentImpl implements Garment, Serializable{
 	private 	DressSize size;
 	private String URI;
 	private String garmentPath;
-	private List<GarmentImpl> garmentList = new ArrayList();
-	private List<GarmentImpl> deserializedList = new ArrayList<>();
+	private long codeNum;
+	//private List<GarmentImpl> garmentList = new ArrayList();
+	//private List<GarmentImpl> deserializedList = new ArrayList<>();
 	
-	public GarmentImpl(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
+	public GarmentImpl(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size, long codeNum) {
 		// TODO Auto-generated constructor stub
 		super();
 		this.name=name;
@@ -35,6 +36,7 @@ public class GarmentImpl implements Garment, Serializable{
 		this.type=type;
 		this.URI=URI;
 		this.size=size;
+		this.codeNum = codeNum;
 	}
 	
 	public DressSize getSize() {
@@ -140,7 +142,7 @@ public class GarmentImpl implements Garment, Serializable{
 		return this.URI;
 	}
 	
-	public void newGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
+	/*public void newGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
 		GarmentImpl garment = new GarmentImpl(name, price, brand, discount, shelfN, type, URI, size);
 		garmentList.add(garment);
 	}
@@ -171,6 +173,6 @@ public class GarmentImpl implements Garment, Serializable{
 		return this.deserializeListGarment();
 	}
 
-	
+	*/
 
 }
