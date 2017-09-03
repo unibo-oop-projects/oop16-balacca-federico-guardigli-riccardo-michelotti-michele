@@ -137,7 +137,9 @@ public final class ItemdetailsController {
     	txt_url.setEditable(true);
     	txt_url.setDisable(false);
     	txt_name.setEditable(true);
+    	txt_name.setDisable(false);
     	txt_price.setEditable(true);
+    	txt_price.setDisable(false);
     	chb_size.setEditable(true);
     	chb_size.setDisable(false);
     	chb_brand.setEditable(true);

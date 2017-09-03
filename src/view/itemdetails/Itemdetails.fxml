@@ -88,7 +88,7 @@
                            </font>
                         </Label>
                      </children></VBox>
-                  <VBox disable="true" prefWidth="208.0" spacing="10.0">
+                  <VBox prefWidth="208.0" spacing="10.0">
                      <padding>
                         <Insets left="20.0" />
                      </padding>
@@ -124,7 +124,7 @@
                               <Insets top="10.0" />
                            </VBox.margin>
                         </JFXTextField>
-                        <JFXCheckBox fx:id="chk_discount" text=" ">
+                        <JFXCheckBox fx:id="chk_discount" disable="true" text=" ">
                            <VBox.margin>
                               <Insets left="-10.0" top="15.0" />
                            </VBox.margin>
