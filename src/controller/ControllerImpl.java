@@ -131,14 +131,23 @@ public class ControllerImpl implements Controller{
 	}
 
 	@Override
-	public void createGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
+	public void createGarment(String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
+		
+		System.out.println("oggetti in negozio : " + shop.getSellList().size());
 		
 		shop.setSellList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size, this.icc.getCode()));
 		
 		
+		System.out.println("oggetti in negozio : " + shop.getSellList().size());
+		System.out.println(shop.getSellList().get(0).getName());
+		System.out.println(shop.getSellList().get(0).getPhoto());
+		System.out.println(shop.getSellList().get(0).getPrice());
+		System.out.println(shop.getSellList().get(0).getShelfNum());
+		System.out.println(shop.getSellList().get(0).getBrand());
+		System.out.println("PORCO DIO");
 	}
 	
-	public void modifyGarment(final int num, String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size){
+	public void modifyGarment(final int num, String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size){
 		
 		
 		this.itemViewList.get(num).setName(name);

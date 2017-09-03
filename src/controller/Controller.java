@@ -19,9 +19,9 @@ public interface Controller {
     
 	void openItemDetails(int num);	
 	
-	void createGarment(final String name, final Double price, final Brand brand, final boolean discount, final Integer shelfN, final TypeDress type, final String URI, final DressSize size);
+	void createGarment(final String name, final double price, final Brand brand, final boolean discount, final Integer shelfN, final TypeDress type, final String URI, final DressSize size);
 	
-	void modifyGarment(final int num, final String name, final Double price, final Brand brand, final boolean discount, 
+	void modifyGarment(final int num, final String name, final double price, final Brand brand, final boolean discount, 
 			           final Integer shelfN, final TypeDress type, final String URI, final DressSize size);
 	
 	void deleteGarment( final int num);

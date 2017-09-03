@@ -13,10 +13,10 @@ import utilities.TypeDress;
 public class GarmentImpl implements Garment, Serializable{
 	
 	private String name;
-	private Double price;
+	private double price;
 	private Brand brand;
 	private boolean discount;
-	private Integer shelfN;
+	private int shelfN;
 	private TypeDress type;
 	private 	DressSize size;
 	private String URI;
@@ -25,7 +25,7 @@ public class GarmentImpl implements Garment, Serializable{
 	//private List<GarmentImpl> garmentList = new ArrayList();
 	//private List<GarmentImpl> deserializedList = new ArrayList<>();
 	
-	public GarmentImpl(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size, long codeNum) {
+	public GarmentImpl(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type, String URI, DressSize size, long codeNum) {
 		// TODO Auto-generated constructor stub
 		super();
 		this.name=name;
@@ -51,7 +51,7 @@ public class GarmentImpl implements Garment, Serializable{
 	}
 
 	@Override
-	public Double getPrice() {
+	public double getPrice() {
 		// TODO Auto-generated method stub
 		return price;
 	}
@@ -122,7 +122,7 @@ public class GarmentImpl implements Garment, Serializable{
 	
 	
 	@Override
-	public Integer getShelfNum() {
+	public int getShelfNum() {
 		// TODO Auto-generated method stub
 		return this.shelfN;
 	}

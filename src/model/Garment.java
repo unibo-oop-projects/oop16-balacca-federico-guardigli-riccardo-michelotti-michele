@@ -9,13 +9,13 @@ import utilities.TypeDress;
 public interface Garment {
 	
 	public String getName();
-	public Double getPrice();
+	public double getPrice();
 	public Brand getBrand();
 	public Boolean getDiscount(); //getSconto
 	public void setDiscount(Boolean b);
 	public void setPrice(Double fPrice);
 	public void setShelfNum(Integer nShelf);
-	public Integer getShelfNum();
+	public int getShelfNum();
 	public TypeDress getTypeDress();
 	public void setPhoto(String path);
 	public String getPhoto();
