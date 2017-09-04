@@ -105,9 +105,9 @@ public final class ItemdetailsController {
     @FXML
     void SendForm(MouseEvent event) {
         if(mode==0) {
-            ci.createGarment(txt_name.getText(),Double.parseDouble(txt_price.getText()), Brand.ADIDAS/*chb_brand.getValue()*/,
-                    chk_discount.isSelected(), Integer.parseInt(txt_shelf.getText()), TypeDress.TSHIRT /*chb_type.getValue()*/,
-                    txt_url.getText(), DressSize.M/*chb_size.getValue()*/);
+            ci.createGarment(txt_name.getText(),Double.parseDouble(txt_price.getText()),chb_brand.getValue(),
+                    chk_discount.isSelected(), Integer.parseInt(txt_shelf.getText()),chb_type.getValue(),
+                    txt_url.getText(),chb_size.getValue());
         }
         if(mode==1) {
            /* ci.modifyGarment(num,txt_name.toString(), Double.parseDouble(txt_price.toString()), chb_brand.getValue(),
@@ -140,11 +140,8 @@ public final class ItemdetailsController {
     	txt_name.setDisable(false);
     	txt_price.setEditable(true);
     	txt_price.setDisable(false);
-    	chb_size.setEditable(true);
     	chb_size.setDisable(false);
-    	chb_brand.setEditable(true);
     	chb_brand.setDisable(false);
-    	chb_type.setEditable(true);
     	chb_type.setDisable(false);
     	txt_shelf.setEditable(true);
     	txt_shelf.setDisable(false);
