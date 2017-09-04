@@ -22,8 +22,6 @@ public class GarmentImpl implements Garment, Serializable{
 	private String URI;
 	private String garmentPath;
 	private long codeNum;
-	//private List<GarmentImpl> garmentList = new ArrayList();
-	//private List<GarmentImpl> deserializedList = new ArrayList<>();
 	
 	public GarmentImpl(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type, String URI, DressSize size, long codeNum) {
 		// TODO Auto-generated constructor stub
@@ -142,37 +140,6 @@ public class GarmentImpl implements Garment, Serializable{
 		return this.URI;
 	}
 	
-	/*public void newGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
-		GarmentImpl garment = new GarmentImpl(name, price, brand, discount, shelfN, type, URI, size);
-		garmentList.add(garment);
-	}
-
-	@Override
-	public void serializeListGarment() {
-		// TODO Auto-generated method stub
-		try {
-			SerializationUtil.serialize(garmentList,garmentPath) ;
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-	}
-
-	@Override
-	public List<GarmentImpl> deserializeListGarment() {
-		// TODO Auto-generated method stub
-		try {
-			deserializedList.addAll((Collection<? extends GarmentImpl>) SerializationUtil.deserialize(garmentPath));
-		} catch (ClassNotFoundException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		return this.deserializeListGarment();
-	}
-
-	*/
+	
 
 }
