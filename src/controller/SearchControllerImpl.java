@@ -68,6 +68,8 @@ public class SearchControllerImpl implements SearchController {
 		
 		return this.itemViewList;
 	}
-	
+
+
+
 
 }
