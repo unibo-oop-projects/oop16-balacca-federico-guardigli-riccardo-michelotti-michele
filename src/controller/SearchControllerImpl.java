@@ -29,7 +29,7 @@ public class SearchControllerImpl implements SearchController {
 	    }
 	    
 	
-  public List<Garment> search(List<Garment> list, TypeDress dress, Brand brand, DressSize size, boolean onSale ) {
+  public List<Garment> search(List<Garment> list, TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax ) {
 		
 		
 		this.itemViewList = list;
@@ -41,6 +41,9 @@ public class SearchControllerImpl implements SearchController {
 		}
 		
 		if(fbc.isAdvfilterson()){
+			
+			
+			this.itemViewList = SearchImpl.searchByPrice(itemViewList, priceMin, priceMax);
 		
 		    if( brand != Brand.ANY){
 			
@@ -58,6 +61,8 @@ public class SearchControllerImpl implements SearchController {
 			
 		    	this.itemViewList = SearchImpl.searchByDiscount(itemViewList);
 		    }
+		    
+		    
 		
 		}
 		

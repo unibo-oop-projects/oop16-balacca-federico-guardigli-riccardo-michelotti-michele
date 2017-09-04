@@ -12,7 +12,7 @@ public interface Controller {
 	
 	
 	
-	List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale);
+	List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax);
 	
 	boolean loginMethod(final String username, final String password);
 	

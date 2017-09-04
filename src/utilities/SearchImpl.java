@@ -49,7 +49,7 @@ public  class SearchImpl {
 	
 	}
 	
-	public static List<Garment> searchByPrice(final List<Garment> list, final int min, final int max) {
+	public static List<Garment> searchByPrice(final List<Garment> list, final double min, final double max) {
 		
 		return list.stream().filter(x -> x.getPrice() >= min).filter(x-> x.getPrice() <= max).collect(Collectors.toList());
 	}

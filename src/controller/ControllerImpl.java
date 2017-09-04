@@ -66,11 +66,11 @@ public class ControllerImpl implements Controller{
 	    
 
 	@Override
-	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale ) {
+	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax ) {
 		
 		refresh();
 		
-		return sci.search(shop.getGarmentList(), dress, brand, size, onSale);
+		return sci.search(shop.getGarmentList(), dress, brand, size, onSale, priceMin, priceMax);
 	
 	}
 	
