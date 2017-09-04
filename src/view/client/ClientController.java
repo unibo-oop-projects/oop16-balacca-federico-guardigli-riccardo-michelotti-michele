@@ -109,7 +109,8 @@ public final class ClientController {
 		iconmic.setFitWidth(32);
 		btn_voice.setGraphic(iconmic);
 		setup_fxmls();
-		icon_test();
+	    List<Garment> lol = ci.getShopList();
+		PopulateView(lol);
 		if(Admin){
 			IsAdmin();
 		}
@@ -122,6 +123,12 @@ public final class ClientController {
 	void Search(ActionEvent event) {
 	     garmentList = ci.multiSearch(fb.getChb_filtertype(), fb.getChb_filterbrand(),
 	            fb.getChb_filtersize(), fb.getCkb_sale());
+	     
+	     client_flowpane.getChildren().clear();
+	     
+	     PopulateView(garmentList);
+	     
+	     
 	    
 	}
 
@@ -168,13 +175,11 @@ public final class ClientController {
 		}
 	}
 
-	void icon_test(){
+	void PopulateView(List<Garment> list){
 		client_flowpane.setVgap(20);
 		client_flowpane.setHgap(20);
-		
-		List<Garment> lol = ci.getShopList();
 
-		for(Garment i : lol)
+		for(Garment i : list)
 		{
 			ImageView icon1;
 			icon1 = new ImageView(new Image(i.getPhoto(),true));
