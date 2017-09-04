@@ -22,7 +22,7 @@ public interface Garment {
 	//public void newGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size);
 	//public void serializeListGarment();
 	//public List<GarmentImpl> deserializeListGarment();
-	public void setPath();
+	public long getCodeNum();
 	public DressSize getSize();
 	public void setName(String name);
 	public void setBrand(Brand brand);

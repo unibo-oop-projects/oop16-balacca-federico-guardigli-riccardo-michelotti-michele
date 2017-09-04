@@ -39,27 +39,39 @@ public class GarmentImpl implements Garment, Serializable{
 		this.codeNum = codeNum;
 	}
 	
-	public DressSize getSize() {
-		// TODO Auto-generated method stub
-		return size;
-	}
-
 	@Override
 	public String getName() {
 		// TODO Auto-generated method stub
 		return name;
 	}
-
+	
+	@Override
+	public String getPhoto() {
+		// TODO Auto-generated method stub
+		return this.URI;
+	}
+	
+	@Override
+	public TypeDress getTypeDress() {
+		// TODO Auto-generated method stub
+		return this.type;
+	}
+	
 	@Override
 	public double getPrice() {
 		// TODO Auto-generated method stub
 		return price;
 	}
-
+	
 	@Override
 	public Brand getBrand() {
 		// TODO Auto-generated method stub
 		return brand;
+	}
+	
+	public DressSize getSize() {
+		// TODO Auto-generated method stub
+		return size;
 	}
 
 	@Override
@@ -67,6 +79,19 @@ public class GarmentImpl implements Garment, Serializable{
 		// TODO Auto-generated method stub
 		return discount;
 	}
+	
+	@Override
+	public int getShelfNum() {
+		// TODO Auto-generated method stub
+		return this.shelfN;
+	}
+	
+	public long getCodeNum(){
+		
+		return this.codeNum;
+	}
+
+
 
 	
 	
@@ -75,12 +100,28 @@ public class GarmentImpl implements Garment, Serializable{
 		this.name = name;
 	}
 	
-	public void setBrand(Brand brand){
-		this.brand = brand;
+	@Override
+	public void setPhoto(String path) {
+		// TODO Auto-generated method stub
+		this.URI=path;
 	}
 	
 	public void setType(TypeDress dress){
 		this.type = dress;
+	}
+	
+	@Override
+	public void setPrice(Double fPrice) {
+		// TODO Auto-generated method stub
+		this.price=fPrice;
+	}
+	
+	public void setBrand(Brand brand){
+		this.brand = brand;
+	}
+	
+	public void setSize(DressSize size){
+		this.size = size;
 	}
 	
 	@Override
@@ -90,57 +131,15 @@ public class GarmentImpl implements Garment, Serializable{
 	}
 
 	@Override
-	public void setPrice(Double fPrice) {
-		// TODO Auto-generated method stub
-		this.price=fPrice;
-	}
-	
-	public void setSize(DressSize size){
-		this.size = size;
-	}
-
-	@Override
 	public void setShelfNum(Integer nShelf) {
 		// TODO Auto-generated method stub
 		this.shelfN=nShelf;
 	}
 
-	@Override
-	public void setPhoto(String path) {
-		// TODO Auto-generated method stub
-		this.URI=path;
-	}
-	
-	@Override
-	public void setPath() {
-		// TODO Auto-generated method stub
-		this.garmentPath=System.getProperty("user.home")+"/ShopAssistant";
-	}
-	
-	
-	
-	
-	
-	@Override
-	public int getShelfNum() {
-		// TODO Auto-generated method stub
-		return this.shelfN;
-	}
-
-	@Override
-	public TypeDress getTypeDress() {
-		// TODO Auto-generated method stub
-		return this.type;
-	}
 
 
-	
 
-	@Override
-	public String getPhoto() {
-		// TODO Auto-generated method stub
-		return this.URI;
-	}
+
 	
 	/*public void newGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
 		GarmentImpl garment = new GarmentImpl(name, price, brand, discount, shelfN, type, URI, size);

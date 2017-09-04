@@ -42,6 +42,7 @@ public class ControllerImpl implements Controller{
 	
 	
 	
+	
 	 private static ControllerImpl istance=null; //riferimento all' istanza
 
 	    private ControllerImpl() {}//costruttore
@@ -57,6 +58,12 @@ public class ControllerImpl implements Controller{
 	
 	
 	
+	    
+	public List<Garment> getShopList(){
+		
+		return shop.getGarmentList();
+	}    
+	    
 
 	@Override
 	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale ) {
@@ -108,7 +115,7 @@ public class ControllerImpl implements Controller{
 		
 		shop.addToGarmentList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size, this.icc.getCode()));
 		
-		SerializerController.inizializedDirectory(shop);
+		
 		SerializerController.saveShop(shop);
 		
 		
@@ -144,27 +151,12 @@ public class ControllerImpl implements Controller{
 	
 	
 	
-	public void loadShop(){
+	public void loadShop(){	
 		
-		
-		this.shop = SerializerController.loadShop( shop);
+		shop = SerializerController.loadShop( shop);
 		
 		System.out.println(this.shop.getGarmentList().size());
 		
-		/*System.out.println(shop.getGarmentList().get(0).getName());
-		System.out.println(shop.getGarmentList().get(0).getPhoto());
-		System.out.println(shop.getGarmentList().get(0).getPrice());
-		System.out.println(shop.getGarmentList().get(0).getShelfNum());
-		System.out.println(shop.getGarmentList().get(0).getBrand());
-		
-		System.out.println("-------------------------------");
-		
-		System.out.println(shop.getGarmentList().get(1).getName());
-		System.out.println(shop.getGarmentList().get(1).getPhoto());
-		System.out.println(shop.getGarmentList().get(1).getPrice());
-		System.out.println(shop.getGarmentList().get(1).getShelfNum());
-		System.out.println(shop.getGarmentList().get(1).getBrand());
-		*/
 	}
 	
 	

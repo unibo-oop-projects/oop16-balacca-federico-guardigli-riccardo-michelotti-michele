@@ -50,6 +50,7 @@ public static ShopImpl loadShop(ShopImpl shop) {
 		   }
 	   } else {
 		   
+		   inizializedDirectory(shop);
 		   saveShop(shop);
 	   }
 	   
