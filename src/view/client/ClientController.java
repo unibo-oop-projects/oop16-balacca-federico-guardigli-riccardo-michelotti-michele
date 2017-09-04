@@ -195,8 +195,16 @@ public final class ClientController {
 				public void handle(MouseEvent event) {
 					ItemdetailsController ic = ItemdetailsController.getIstance();
 					if(!Admin){
-						ic.setAdmin(false);
 						Utils.NewWindow("/view/itemdetails/Itemdetails.fxml",ic);
+						ic.setAdmin(false);
+	                    ic.setImg_item(i.getPhoto().toString());
+                        ic.setTxt_name(i.getName());
+                        ic.setTxt_price(String.valueOf(i.getPrice()));
+                        ic.setChb_size(i.getSize());
+                        ic.setChb_brand(i.getBrand());
+                        ic.setChb_type(i.getTypeDress());
+                        ic.setTxt_shelf(String.valueOf(i.getShelfNum()));
+                        ic.setChk_discount(i.getDiscount());
 					}
 
 					if(Admin && mode==0){
