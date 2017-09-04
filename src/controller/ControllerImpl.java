@@ -109,7 +109,7 @@ public class ControllerImpl implements Controller{
 		shop.addToGarmentList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size, this.icc.getCode()));
 		
 		SerializerController.inizializedDirectory(shop);
-		SerializerController.SaveShop(shop);
+		SerializerController.saveShop(shop);
 		
 		
 		System.out.println("oggetti in negozio : " + shop.getGarmentList().size());
@@ -150,7 +150,8 @@ public class ControllerImpl implements Controller{
 		this.shop = SerializerController.loadShop( shop);
 		
 		System.out.println(this.shop.getGarmentList().size());
-		System.out.println(shop.getGarmentList().get(0).getName());
+		
+		/*System.out.println(shop.getGarmentList().get(0).getName());
 		System.out.println(shop.getGarmentList().get(0).getPhoto());
 		System.out.println(shop.getGarmentList().get(0).getPrice());
 		System.out.println(shop.getGarmentList().get(0).getShelfNum());
@@ -163,7 +164,7 @@ public class ControllerImpl implements Controller{
 		System.out.println(shop.getGarmentList().get(1).getPrice());
 		System.out.println(shop.getGarmentList().get(1).getShelfNum());
 		System.out.println(shop.getGarmentList().get(1).getBrand());
-		
+		*/
 	}
 	
 	

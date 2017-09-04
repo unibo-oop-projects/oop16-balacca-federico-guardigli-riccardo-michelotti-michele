@@ -38,18 +38,27 @@ public class SerializerController {
 	
 public static ShopImpl loadShop(ShopImpl shop) {
 	
-		try {
-			 shop = (ShopImpl)SerializationUtil.deserialize(DIRECTORY + "\\" + SHOP_FILE_NAME);
-		} catch (ClassNotFoundException e) {
+	   if(new File(DIRECTORY + "\\" + SHOP_FILE_NAME).exists()){
+		   
+	   
+		   try {
+			   shop = (ShopImpl)SerializationUtil.deserialize(DIRECTORY + "\\" + SHOP_FILE_NAME);
+		   } catch (ClassNotFoundException e) {
+			   e.printStackTrace();
+		   } catch (IOException e) {
 			e.printStackTrace();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		 return shop;
-	}
+		   }
+	   } else {
+		   
+		   saveShop(shop);
+	   }
+	   
+	   return shop;
+	
+}
 
 
-	public static void SaveShop(ShopImpl shop) {
+	public static void saveShop(ShopImpl shop) {
 		
 		try {
 			SerializationUtil.serialize(shop, DIRECTORY + "\\" + SHOP_FILE_NAME);		
