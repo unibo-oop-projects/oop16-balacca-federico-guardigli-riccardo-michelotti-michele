@@ -171,18 +171,20 @@ public final class ClientController {
 	void icon_test(){
 		client_flowpane.setVgap(20);
 		client_flowpane.setHgap(20);
+		
+		List<Garment> lol = ci.getShopList();
 
-		for(int i=0;i<40;i++)
+		for(Garment i : lol)
 		{
 			ImageView icon1;
-			icon1 = new ImageView(new Image("null.png",true));
+			icon1 = new ImageView(new Image(i.getPhoto(),true));
 			icon1.setCache(true);
 			icon1.setFitHeight(150);
 			icon1.setFitWidth(150);
 			icon1.setPreserveRatio(true);
 			icon1.setSmooth(true);
 
-			Label label = new Label("NOME PRODOTTO\nPREZZO PRODOTTO");
+			Label label = new Label(i.getName()+"\n"+i.getPrice());
 			label.setGraphic(icon1);
 			label.setContentDisplay(ContentDisplay.TOP);
 
