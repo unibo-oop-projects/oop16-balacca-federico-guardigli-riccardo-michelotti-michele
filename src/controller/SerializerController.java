@@ -36,23 +36,23 @@ public class SerializerController {
 		
 	}
 	
-public static void loadShop() {
-		
+public static ShopImpl loadShop(ShopImpl shop) {
+	
 		try {
-			SerializationUtil.deserialize(DIRECTORY + SHOP_FILE_NAME);
+			 shop = (ShopImpl)SerializationUtil.deserialize(DIRECTORY + "\\" + SHOP_FILE_NAME);
 		} catch (ClassNotFoundException e) {
 			e.printStackTrace();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-		
+		 return shop;
 	}
 
 
 	public static void SaveShop(ShopImpl shop) {
 		
 		try {
-			SerializationUtil.serialize(shop, DIRECTORY + SHOP_FILE_NAME);		
+			SerializationUtil.serialize(shop, DIRECTORY + "\\" + SHOP_FILE_NAME);		
 		} catch (IOException e) {
 			e.printStackTrace();
 		}

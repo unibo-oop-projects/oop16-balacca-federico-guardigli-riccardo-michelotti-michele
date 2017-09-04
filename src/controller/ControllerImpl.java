@@ -108,6 +108,9 @@ public class ControllerImpl implements Controller{
 		
 		shop.addToGarmentList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size, this.icc.getCode()));
 		
+		SerializerController.inizializedDirectory(shop);
+		SerializerController.SaveShop(shop);
+		
 		
 		System.out.println("oggetti in negozio : " + shop.getGarmentList().size());
 		System.out.println(shop.getGarmentList().get(0).getName());
@@ -115,7 +118,7 @@ public class ControllerImpl implements Controller{
 		System.out.println(shop.getGarmentList().get(0).getPrice());
 		System.out.println(shop.getGarmentList().get(0).getShelfNum());
 		System.out.println(shop.getGarmentList().get(0).getBrand());
-		System.out.println("PORCO DIO");
+		
 	}
 	
 	public void modifyGarment(final int num, String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size){
@@ -138,6 +141,31 @@ public class ControllerImpl implements Controller{
 		this.shop.DelToGarmentList(num);
 		
 	}
+	
+	
+	
+	public void loadShop(){
+		
+		
+		this.shop = SerializerController.loadShop( shop);
+		
+		System.out.println(this.shop.getGarmentList().size());
+		System.out.println(shop.getGarmentList().get(0).getName());
+		System.out.println(shop.getGarmentList().get(0).getPhoto());
+		System.out.println(shop.getGarmentList().get(0).getPrice());
+		System.out.println(shop.getGarmentList().get(0).getShelfNum());
+		System.out.println(shop.getGarmentList().get(0).getBrand());
+		
+		System.out.println("-------------------------------");
+		
+		System.out.println(shop.getGarmentList().get(1).getName());
+		System.out.println(shop.getGarmentList().get(1).getPhoto());
+		System.out.println(shop.getGarmentList().get(1).getPrice());
+		System.out.println(shop.getGarmentList().get(1).getShelfNum());
+		System.out.println(shop.getGarmentList().get(1).getBrand());
+		
+	}
+	
 	
 	
 	

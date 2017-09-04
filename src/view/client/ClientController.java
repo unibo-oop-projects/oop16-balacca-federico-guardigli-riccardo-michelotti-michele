@@ -100,6 +100,9 @@ public final class ClientController {
 
 	@FXML
 	void initialize() {
+		
+		ci.loadShop();
+		
 		btn_voice.setText("");
 		ImageView iconmic = new ImageView(new Image("mic.png",true));
 		iconmic.setFitHeight(32);
@@ -110,6 +113,8 @@ public final class ClientController {
 		if(Admin){
 			IsAdmin();
 		}
+		
+		
 
 	}
 
