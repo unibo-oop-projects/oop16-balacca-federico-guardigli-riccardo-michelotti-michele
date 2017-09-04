@@ -26,9 +26,9 @@ public interface Controller {
 	
 	void deleteGarment( final int num);
 	
-	void loadShop();
+	/*void loadShop();
 	
-	void SaveShop();
+	void SaveShop();*/
 	
 	
 	

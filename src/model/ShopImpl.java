@@ -11,20 +11,33 @@ import java.util.Map;
 
 import javafx.scene.layout.Pane;
 import utilities.TypeDress;
+import view.shopcreator.ShopCreatorController;
 
 public class ShopImpl implements Shop, Serializable{
 	
 	private Map<ShelfImpl,int[][]> map; //numero scaffale e posizione
-	private Pane[][] dim;
+	private int[][] ShopMap ;
 	private String shelfPath; // aggiungere path
 	private List<ShelfImpl> list = new ArrayList<>();
-	private List<Garment> itemViewList = new ArrayList<>();
+	private List<Garment> GarmentList = new ArrayList<>();
+	private static ShopImpl istance=null; //riferimento all' istanza
+
 	
-	public ShopImpl(Pane [][] dim) {
-		this.dim=dim;
+	private ShopImpl() {
+	
 	}
 	
 
+    public static ShopImpl getIstance() {
+        synchronized (ShopImpl.class) {
+            if(istance==null){
+                    istance = new ShopImpl();
+            }
+        }
+        return istance;
+    }
+	
+	
 	@Override
 	public List<ShelfImpl> getListofShelfs() {
 		// TODO Auto-generated method stub
@@ -47,27 +60,27 @@ public class ShopImpl implements Shop, Serializable{
 		return s.getPosYShelf();
 	}
 	
-	public void setSellList(Garment g) {
-		this.itemViewList.add(g);
+	public void addToGarmentList(Garment g) {
+		this.GarmentList.add(g);
 	}
 	
 	
-	public void DelToSellList(int num){
+	public void DelToGarmentList(int num){
 		
-		this.itemViewList.remove(num);
+		this.GarmentList.remove(num);
 	}
 	
 	
-	public List<Garment> getSellList(){
-		return this.itemViewList;
+	public List<Garment> getGarmentList(){
+		return this.GarmentList;
 	}
 	
 	
 	
 	@Override
-	public void createDirectory() {
+	public void createDirectory(String directory) {
 		// TODO Auto-generated method stub
-		File dir = new File("user.home/ShopAssistant");
+		File dir = new File(directory);
 		dir.mkdir();
 	}
 	

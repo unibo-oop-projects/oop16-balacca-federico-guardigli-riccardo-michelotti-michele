@@ -22,8 +22,8 @@ import model.SerializationUtil;
 public class ControllerImpl implements Controller{
 
 	
-	private static final  Pane [][]INIT_SHOP = new Pane[10][8]; 
-	private static final  String SHOP_FILE_NAME = "fileshop.dat";
+	//private static final  Pane [][]INIT_SHOP = new Pane[10][8]; 
+	//private static final  String SHOP_FILE_NAME = "fileshop.dat";
 	
 	
 	private FilterBarController fbc = FilterBarController.getIstance();
@@ -31,8 +31,8 @@ public class ControllerImpl implements Controller{
 	private SearchControllerImpl sci = SearchControllerImpl.getIstance();
 	private IdCodeCounterImpl icc = IdCodeCounterImpl.getIstance();
 	private List<Garment> itemViewList;
-	private ShopImpl shop = new ShopImpl(this.INIT_SHOP);
-	FileOutputStream fileShop;
+	private ShopImpl shop = ShopImpl.getIstance();
+	//FileOutputStream fileShop;
     
 	
 	
@@ -63,36 +63,8 @@ public class ControllerImpl implements Controller{
 		
 		refresh();
 		
-		return sci.search(shop.getSellList(), dress, brand, size, onSale);
-		
-	/*	if(dress != TypeDress.ANY){
-			
-			this.itemViewList = SearchImpl.searchByType(itemViewList, dress);
-			
-		}
-		
-		if(fbc.isAdvfilterson()){
-		
-		    if( brand != Brand.ANY){
-			
-			    this.itemViewList = SearchImpl.searchByBrand(itemViewList, brand);
-			
-		    }
-		
-		    if ( size != DressSize.ANY){
-			
-		    	this.itemViewList = SearchImpl.searchBySize(itemViewList, size);
-			
-		    }
-		
-		    if (onSale == true){
-			
-		    	this.itemViewList = SearchImpl.searchByDiscount(itemViewList);
-		    }
-		
-		}
-		
-		return this.itemViewList; */
+		return sci.search(shop.getGarmentList(), dress, brand, size, onSale);
+	
 	}
 	
 
@@ -101,8 +73,7 @@ public class ControllerImpl implements Controller{
 	public boolean loginMethod(String username, String password) {
 		
   	    return true;	
-		
-		
+			
 	}
 
 	
@@ -133,17 +104,17 @@ public class ControllerImpl implements Controller{
 	@Override
 	public void createGarment(String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
 		
-		System.out.println("oggetti in negozio : " + shop.getSellList().size());
+		System.out.println("oggetti in negozio : " + shop.getGarmentList().size());
 		
-		shop.setSellList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size, this.icc.getCode()));
+		shop.addToGarmentList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size, this.icc.getCode()));
 		
 		
-		System.out.println("oggetti in negozio : " + shop.getSellList().size());
-		System.out.println(shop.getSellList().get(0).getName());
-		System.out.println(shop.getSellList().get(0).getPhoto());
-		System.out.println(shop.getSellList().get(0).getPrice());
-		System.out.println(shop.getSellList().get(0).getShelfNum());
-		System.out.println(shop.getSellList().get(0).getBrand());
+		System.out.println("oggetti in negozio : " + shop.getGarmentList().size());
+		System.out.println(shop.getGarmentList().get(0).getName());
+		System.out.println(shop.getGarmentList().get(0).getPhoto());
+		System.out.println(shop.getGarmentList().get(0).getPrice());
+		System.out.println(shop.getGarmentList().get(0).getShelfNum());
+		System.out.println(shop.getGarmentList().get(0).getBrand());
 		System.out.println("PORCO DIO");
 	}
 	
@@ -164,7 +135,7 @@ public class ControllerImpl implements Controller{
 	@Override
 	public void deleteGarment(final int num) {
 		
-		this.shop.DelToSellList(num);
+		this.shop.DelToGarmentList(num);
 		
 	}
 	
@@ -173,7 +144,7 @@ public class ControllerImpl implements Controller{
 	
 	private List<Garment> refresh(){
 		
-		return this.itemViewList = shop.getSellList();
+		return this.itemViewList = shop.getGarmentList();
 	} 
 	
 	
@@ -184,7 +155,7 @@ public class ControllerImpl implements Controller{
 	
 	
 	
-
+/*
 	@Override
 	public void loadShop() {
 		
@@ -223,7 +194,8 @@ public class ControllerImpl implements Controller{
 		      System.out.println("Errore: " + e);
 		      System.exit(1);
 		    }
-		  } 
-		}
+	 } */
+		
+}
 
 

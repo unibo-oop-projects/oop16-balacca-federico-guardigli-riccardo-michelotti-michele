@@ -13,6 +13,6 @@ public interface Shop {
 	
 	public int getPositionY(ShelfImpl s);
 	
-	public void createDirectory();
+	public void createDirectory(String directory);
 
 }
