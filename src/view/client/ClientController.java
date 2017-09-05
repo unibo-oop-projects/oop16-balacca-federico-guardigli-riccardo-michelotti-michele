@@ -120,7 +120,7 @@ public final class ClientController {
 	}
 
 	@FXML
-	void Search(ActionEvent event) {
+	public void Search(ActionEvent event) {
 	     garmentList = ci.multiSearch(fb.getChb_filtertype(), fb.getChb_filterbrand(),
 	            fb.getChb_filtersize(), fb.getCkb_sale(), fb.getSld_pricerange_Min(), fb.getSld_pricerange_Max());
 	     

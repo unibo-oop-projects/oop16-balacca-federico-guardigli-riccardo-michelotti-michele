@@ -6,9 +6,11 @@ import edu.cmu.sphinx.api.LiveSpeechRecognizer;
 import edu.cmu.sphinx.recognizer.Recognizer;
 import edu.cmu.sphinx.recognizer.Recognizer.State;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import speech.controller.Controller;
 import utils.Constants;
 import utilities.TypeDress;
+import view.client.ClientController;
 import view.filterbar.FilterBarController;
 import view.speech.SpeechController;
 import view.utils.Utils;
@@ -32,8 +34,6 @@ import com.github.fedy2.weather.data.Channel;
 import com.github.fedy2.weather.data.Forecast;
 import com.github.fedy2.weather.data.unit.DegreeUnit;
 
-//TODO I COMMENTI LI CANCELLO QUANDO IL COLLEGAMENTO � A POSTO!!
-//TODO quando è tutto a posto cancellare Sysout initili!!!!
 
 //PS: ho lasciato i Sysout per sicurezza, così almeno le stampe si vedono anche su console
 
@@ -49,13 +49,14 @@ public class Model {
 	private LiveSpeechRecognizer jsgfRecognizer ;
 	private static Model instance;
 	private boolean flag;
+	private ActionEvent event;
 
 	//variables and constants for the RecognizePrice() method
 	private static final int MINIMUM_PRICE=0;
 	private static final int MAXIMUM_PRICE=100;
 	private static final int MIN_RANGE=20;
 	private static final int MAX_RANGE=80;
-	private static final int RANGE=5;
+	private static final int RANGE=10;
 	//initial values
 	double min=0;
 	double high=100;
@@ -64,6 +65,8 @@ public class Model {
 	SpeechController sc=SpeechController.getIstance();
 	//istance of the FilterBarController, for calling the setters and getters method that I need
 	FilterBarController types=FilterBarController.getIstance();
+	//istance of Client Controller
+	ClientController controller=ClientController.getIstance();
 
 	/**
 	 * method for creating the singleton at the first call
@@ -118,6 +121,15 @@ public class Model {
 			}});
 	}
 
+	void Search(){
+		Platform.runLater(new Runnable(){
+			public void run(){
+				controller.Search(event);
+			}
+		}
+				);
+	}
+
 	/**
 	 * Start of the recognition, with the view of the principal menu
 	 */
@@ -129,6 +141,7 @@ public class Model {
 
 			//it resets all the previous filters
 			ResetFilters();
+			Search();
 			//when it goes back to the principal menu the previous output is cancelled
 			ClearOutput();
 
@@ -281,6 +294,7 @@ public class Model {
 				System.out.println("The new entries:... End with 'back'");
 				//a vision of the entire shop-> any brand
 				Platform.runLater(new Runnable() {public void run() { types.setChb_filterbrand(Brand.ANY);}});
+				Search();
 			}
 
 			else if(utterance.equals("discounts")){
@@ -291,6 +305,7 @@ public class Model {
 				System.out.println("New entries in discount: ... End with 'back'");
 				//all items in discounts
 				Platform.runLater(new Runnable() {public void run() { types.setCkb_sale(true);  }});
+				Search();
 			}
 		}
 		jsgfRecognizer.stopRecognition();
@@ -345,6 +360,7 @@ public class Model {
 						SetOutput(utterance+"\n");
 
 						Platform.runLater(new Runnable() {public void run() { types.setChb_filtersize(DressSize.getEnum(utterance)); }});
+						Search();
 					}
 				});
 			}
@@ -389,8 +405,8 @@ public class Model {
 		SetOutput("say 'discount' (if you want to view clothes in discount of the same type)\n");
 		SetOutput("say 'yes' (if the item is ok and you want to continue talking with me about it\n "
 				+ "\t\tor if you want to return to the principal menu)\n");
-
 		SetOutput("--------------------------------------------------------------------------\n");
+
 		System.out.println("The price is ok?");
 		System.out.println("Choose menu item");
 		System.out.println("'cheaper' (if you want to view cheaper clothes of the same type)");
@@ -411,12 +427,13 @@ public class Model {
 				high=high-RANGE;
 				//it shows a range for cheaper
 				this.checkConditions();
+
 				System.out.println("Cheaper");
 				System.out.println("min is:" + min);
 				System.out.println("max is:" + high);
 
 				Platform.runLater(new Runnable() {public void run() { types.setSld_pricerange(min, high); }});
-
+				Search();
 			}else if(utterance.startsWith("more expensive")){
 
 				SetOutput("more expensive\n");
@@ -430,9 +447,10 @@ public class Model {
 				System.out.println("more expensive");
 				System.out.println("min is:" + min);
 				System.out.println("max is:" + high);
-				
-				
+
+
 				Platform.runLater(new Runnable() {public void run() { types.setSld_pricerange(min, high); }});
+				Search();
 
 			}else if(utterance.startsWith("discount")){
 
@@ -441,6 +459,7 @@ public class Model {
 				System.out.println("in discount");
 				//it shows discounts in the item you're interested in
 				Platform.runLater(new Runnable() {public void run() { types.setCkb_sale(true); }});
+				Search();
 			}else if(utterance.endsWith("yes")){
 				//the price is ok
 				ClearOutput();
@@ -493,6 +512,7 @@ public class Model {
 				//back to the principal menu
 				//reset of the previous filters
 				ResetFilters();
+				Search();
 				break;
 			}
 
@@ -552,6 +572,7 @@ public class Model {
 						System.out.println(TypeDress.getEnum(utterance));
 						//I pass to the view the item I've said
 						Platform.runLater(new Runnable() {public void run() { types.setChb_filtertype(TypeDress.getEnum(utterance)); }});
+						Search();
 						//the dialog continues
 						dialog(x);
 					}
@@ -637,7 +658,7 @@ public class Model {
 	}
 	/**
 	 * a method that implements a real weather forecast. You can say a day you are interested in for knowing the weather
-	 * Sometimes thursay is hard to be recognized, maybe for my pronunciation
+	 * Sometimes thursay and monday are hard to be recognized, maybe for my pronunciation
 	 */
 
 	private void recognizeWeather() {
