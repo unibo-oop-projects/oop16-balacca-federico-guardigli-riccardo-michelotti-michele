@@ -10,13 +10,18 @@ import com.jfoenix.controls.JFXTextField;
 import controller.ControllerImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextInputControl;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 import utilities.Brand;
 import utilities.DressSize;
@@ -32,7 +37,7 @@ public final class ItemdetailsController {
     private URL location;
     
     @FXML
-    private BorderPane borderpane_itemdetail;
+    private VBox vbox_content;
     
     @FXML
     private ImageView img_item;
@@ -100,57 +105,82 @@ public final class ItemdetailsController {
     	chb_type.getItems().setAll(TypeDress.values());
     	chb_size.getItems().setAll(DressSize.values());
     	chb_brand.getItems().setAll(Brand.values());
+    	//removes the last item from all the comboboxes 
+    	for (Node node : vbox_content.getChildren()) {
+            if (node instanceof JFXComboBox) {
+                ((JFXComboBox<?>) node).getItems().remove(((JFXComboBox<?>) node).getItems().size()-1);
+            }
+        }       
     }
     
     @FXML
     void SendForm(MouseEvent event) {
-        if(mode==0) {
-            ci.createGarment(txt_name.getText(),Double.parseDouble(txt_price.getText()),chb_brand.getValue(),
-                    chk_discount.isSelected(), Integer.parseInt(txt_shelf.getText()),chb_type.getValue(),
-                    txt_url.getText(),chb_size.getValue());
+        if(CheckInputs()) {
+                
+            if(mode==0) {
+                ci.createGarment(txt_name.getText(),Double.parseDouble(txt_price.getText()),chb_brand.getValue(),
+                        chk_discount.isSelected(), Integer.parseInt(txt_shelf.getText()),chb_type.getValue(),
+                        txt_url.getText(),chb_size.getValue());
+            }
+            if(mode==1) {
+               /* ci.modifyGarment(num,txt_name.toString(), Double.parseDouble(txt_price.toString()), chb_brand.getValue(),
+                        chk_discount.isSelected(), Integer.parseInt(txt_shelf.toString()), chb_type.getValue(),
+                        txt_url.toString(), chb_size.getValue());*/
+            }
         }
-        if(mode==1) {
-           /* ci.modifyGarment(num,txt_name.toString(), Double.parseDouble(txt_price.toString()), chb_brand.getValue(),
-                    chk_discount.isSelected(), Integer.parseInt(txt_shelf.toString()), chb_type.getValue(),
-                    txt_url.toString(), chb_size.getValue());*/
+        else {
+            Utils.Alert(AlertType.ERROR, "ERROR", "ERROR", "Check the inputs!");
         }
     }
-    
+
     @FXML
     void UpdateImage(ActionEvent event) {
     	try{
     		img_item.setImage(new Image(txt_url.getText()));
     	}catch (Exception e) {
-    		Alert alert = new Alert(AlertType.ERROR);
-    		alert.setTitle("Error");
-    		alert.setHeaderText("ERROR");
-    		alert.setContentText("The URL that you submitted is wrong or the resource was not found");
-    		alert.show();
+    	    Utils.Alert(AlertType.ERROR, "ERROR", "ERROR", "Wrong url or resource not found!");
     		Utils.PlaySound("error.wav");
 		}
     }
 
     
-     void IsAdmin(){
+     private void IsAdmin(){
     	lbl_url.setOpacity(1);
     	txt_url.setOpacity(1);
-    	txt_url.setEditable(true);
-    	txt_url.setDisable(false);
-    	txt_name.setEditable(true);
-    	txt_name.setDisable(false);
-    	txt_price.setEditable(true);
-    	txt_price.setDisable(false);
-    	chb_size.setDisable(false);
-    	chb_brand.setDisable(false);
-    	chb_type.setDisable(false);
-    	txt_shelf.setEditable(true);
-    	txt_shelf.setDisable(false);
     	chk_discount.setDisable(false);
-    	btn_form.setOpacity(1);
-    	btn_form.setDisable(false);
+        btn_form.setOpacity(1);
+        btn_form.setDisable(false);
     	
+    	for (Node node : vbox_content.getChildren()) {
+            if (node instanceof JFXTextField) {
+                ((JFXTextField) node).setEditable(true);
+                ((JFXTextField) node).setDisable(false);
+            }
+            if (node instanceof JFXComboBox) {
+                ((JFXComboBox<?>) node).setDisable(false);
+            }
+        }    	
     }
-
+     
+     private boolean CheckInputs() {
+         boolean flag = true;
+         for (Node node : vbox_content.getChildren()) {
+             if (node instanceof JFXTextField) {
+                 if(((JFXTextField) node).getText() == null || (((JFXTextField) node).getText().trim().isEmpty())) {
+                     flag=false;
+                 }
+             }
+             else {
+                 if(node instanceof JFXComboBox) {
+                     if((((JFXComboBox<?>) node).getValue() == null)){
+                         flag=false;
+                     }
+                 }
+             }
+         }
+         return flag;
+     }
+    
      public void setImg_item(String url) {
          img_item.setImage(new Image(url));
      }
