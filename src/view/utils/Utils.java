@@ -10,6 +10,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.effect.GaussianBlur;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -105,6 +107,14 @@ public final class Utils {
 	public final static void PlaySound(String file){
 		final AudioClip audio = new AudioClip(Utils.class.getResource("/"+file).toString());
 		audio.play();
+	}
+	
+	public final static void Alert(AlertType type,String title, String header, String context) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(context);
+        alert.show();
 	}
 	
 	public final static void BlurNodes(Node node, GaussianBlur blur) {
