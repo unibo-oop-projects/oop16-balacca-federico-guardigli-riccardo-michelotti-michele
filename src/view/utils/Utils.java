@@ -27,7 +27,7 @@ public final class Utils {
 	private static boolean IsSpeechOpen = false;
 	private static boolean IsItemOpen = false;
 	
-	public final static void ChangeFxml(Node node,String FxmlFile,Object controller){
+	public final static void changeFxml(Node node,String FxmlFile,Object controller){
 		try {
 		    final Stage stage=(Stage) node.getScene().getWindow();
 		    final FXMLLoader loader = new FXMLLoader();
@@ -42,7 +42,7 @@ public final class Utils {
 		}
     }
 	
-	public final static void NewWindow(String FxmlFile,Object controller){
+	public final static void newWindow(String FxmlFile,Object controller){
 		try {
 			
 			if(FxmlFile.contains("Speech")){
@@ -80,7 +80,7 @@ public final class Utils {
                     	Recognizer.State stato=State.DEALLOCATED;
                     	IsSpeechOpen=false; 
                     	
-                    	Utils.PlaySound("SpeechOff.wav");
+                    	Utils.playSound("SpeechOff.wav");
                     	
                     }
                     
@@ -94,7 +94,7 @@ public final class Utils {
 		}
 	}
 	
-	public final static void LoadSidebar(Node menu){
+	public final static void loadSidebar(Node menu){
         VBox box;
         try {
             box = FXMLLoader.load(Utils.class.getResource("/view/menu/Menu.fxml"));
@@ -104,12 +104,12 @@ public final class Utils {
         }
 	}
 	
-	public final static void PlaySound(String file){
+	public final static void playSound(String file){
 		final AudioClip audio = new AudioClip(Utils.class.getResource("/"+file).toString());
 		audio.play();
 	}
 	
-	public final static void Alert(AlertType type,String title, String header, String context) {
+	public final static void alert(AlertType type,String title, String header, String context) {
         Alert alert = new Alert(type);
         alert.setTitle(title);
         alert.setHeaderText(header);
@@ -117,13 +117,13 @@ public final class Utils {
         alert.show();
 	}
 	
-	public final static void BlurNodes(Node node, GaussianBlur blur) {
+	public final static void blurNodes(Node node, GaussianBlur blur) {
 		node.setEffect(blur);
 		if(node instanceof Parent) {
 			Parent parent = (Parent) node;
 			ObservableList<Node> children = parent.getChildrenUnmodifiable();
 			for(Node child : children){
-				BlurNodes(child, blur);
+				blurNodes(child, blur);
 			}
 		}
 	}

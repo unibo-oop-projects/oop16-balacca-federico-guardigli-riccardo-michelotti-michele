@@ -35,7 +35,7 @@
                   <FlowPane fx:id="client_filterbar" BorderPane.alignment="CENTER" />
                </bottom>
                <center>
-                  <JFXTextField fx:id="client_txtbox" labelFloat="true" onAction="#Search" promptText="Search here..." BorderPane.alignment="CENTER">
+                  <JFXTextField fx:id="client_txtbox" labelFloat="true" onAction="#search" promptText="Search here..." BorderPane.alignment="CENTER">
                      <font>
                         <Font size="14.0" />
                      </font>
@@ -51,7 +51,7 @@
                   <Insets />
                </BorderPane.margin>
                <right>
-                  <JFXButton fx:id="btn_voice" buttonType="RAISED" onMouseClicked="#StartVoice" ripplerFill="LIME" text="START VOICE" BorderPane.alignment="CENTER" />
+                  <JFXButton fx:id="btn_voice" buttonType="RAISED" onMouseClicked="#startVoice" ripplerFill="LIME" text="START VOICE" BorderPane.alignment="CENTER" />
                </right>
                <top>
                   <Label fx:id="lbl_title" BorderPane.alignment="CENTER">

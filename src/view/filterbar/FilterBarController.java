@@ -67,15 +67,15 @@ public final class FilterBarController {
     	chb_filtersize.getItems().setAll(DressSize.values());
     	chb_filterbrand.getItems().setAll(Brand.values());
     	chb_filterbrand.setValue(Brand.ANY);
-    	ResetFilters();
+    	resetFilters();
     }
       
     @FXML
-    void ToggleFilters(MouseEvent event) {
-    	Utils.PlaySound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
+    void toggleFilters(MouseEvent event) {
+    	Utils.playSound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
     	if(!flp_advancedfilters.isDisabled()){
     		flp_advancedfilters.setDisable(true);
-    		ResetFilters();
+    		resetFilters();
 
     	}
     	else{
@@ -84,7 +84,7 @@ public final class FilterBarController {
     	}
     }
     
-    public void ResetFilters() {
+    public void resetFilters() {
     	ckb_sale.setSelected(false);
     	chb_filterbrand.getSelectionModel().selectLast();
 		chb_filtersize.getSelectionModel().selectLast();

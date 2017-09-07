@@ -83,7 +83,7 @@ public final class ShopCreatorController {
     @FXML
     void initialize() {
     	
-    	Utils.LoadSidebar(vbox_menu);
+    	Utils.loadSidebar(vbox_menu);
     	this.csb_element.getItems().addAll(ShopElement.values());
     	
 
@@ -108,7 +108,7 @@ public final class ShopCreatorController {
     @FXML
     void activeEditor(MouseEvent event) {
     	
-    	Utils.PlaySound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
+    	Utils.playSound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
     	if(this.vbx_modifier.isDisabled()){
     		this.vbx_modifier.setDisable(false);
     	}
@@ -126,7 +126,7 @@ public final class ShopCreatorController {
     	
     	itc.setAdmin(true);
     	itc.setMode(0);
-    	view.utils.Utils.NewWindow( "/view/itemdetails/Itemdetails.fxml",itc);
+    	view.utils.Utils.newWindow( "/view/itemdetails/Itemdetails.fxml",itc);
     	
     }
     

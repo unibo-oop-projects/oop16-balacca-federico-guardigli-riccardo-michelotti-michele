@@ -32,7 +32,7 @@ public class SidebarController {
     }
     
     @FXML
-    void Exit(MouseEvent event) {
+    void exit(MouseEvent event) {
     	System.exit(0);
     }
     
@@ -42,24 +42,24 @@ public class SidebarController {
     ItemdetailsController ic = ItemdetailsController.getIstance();
 
     @FXML
-    void OpenAbout(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_about,"/view/about/About.fxml",ac);
+    void openAbout(MouseEvent event) {
+    	view.utils.Utils.changeFxml(btn_about,"/view/about/About.fxml",ac);
     }
 
     @FXML
-    void OpenAdmin(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_about,"/view/login/Login.fxml",lc);
+    void openAdmin(MouseEvent event) {
+    	view.utils.Utils.changeFxml(btn_about,"/view/login/Login.fxml",lc);
 
     }
     
     @FXML
-    void OpenMenu(ActionEvent event) {
+    void openMenu(ActionEvent event) {
     	cc.setAdmin(false);
-    	view.utils.Utils.ChangeFxml(btn_about,"/view/client/Client.fxml",cc);
+    	view.utils.Utils.changeFxml(btn_about,"/view/client/Client.fxml",cc);
     }
 
     @FXML
-    void OpenSettings(MouseEvent event) {
+    void openSettings(MouseEvent event) {
     	System.err.println("not yet implemented");
 
     }

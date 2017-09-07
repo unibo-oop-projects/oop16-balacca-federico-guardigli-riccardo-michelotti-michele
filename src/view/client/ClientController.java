@@ -110,34 +110,31 @@ public final class ClientController {
 		btn_voice.setGraphic(iconmic);
 		setup_fxmls();
 	    List<Garment> lol = ci.getShopList();
-		PopulateView(lol);
+		populateView(lol);
 		if(Admin){
-			IsAdmin();
+			isAdmin();
 		}
-		
-		
-
 	}
 
 	@FXML
-	public void Search(ActionEvent event) {
+	public void search(ActionEvent event) {
 	     garmentList = ci.multiSearch(fb.getChb_filtertype(), fb.getChb_filterbrand(),
 	            fb.getChb_filtersize(), fb.getCkb_sale(), fb.getSld_pricerange_Min(), fb.getSld_pricerange_Max());
 	     
 	     client_flowpane.getChildren().clear();
 	     
-	     PopulateView(garmentList);
+	     populateView(garmentList);
 	     
 	     
 	    
 	}
 
 	@FXML
-	void StartVoice(MouseEvent event) {
-		Utils.PlaySound("SpeechOn.wav");	
+	void startVoice(MouseEvent event) {
+		Utils.playSound("SpeechOn.wav");	
 
 		SpeechController sc = SpeechController.getIstance();
-		Utils.NewWindow("/view/speech/Speech.fxml",sc);
+		Utils.newWindow("/view/speech/Speech.fxml",sc);
 		try {
 			Controller controller = Controller.getInstance();
 			controller.enableVoiceRecognition();
@@ -152,7 +149,7 @@ public final class ClientController {
 
 	void setup_fxmls(){
 
-		Utils.LoadSidebar(vbox_menu);
+		Utils.loadSidebar(vbox_menu);
 
 		BorderPane borderpane;
 		try {
@@ -166,7 +163,7 @@ public final class ClientController {
 		}  
 	}
 
-	void IsAdmin() {
+	void isAdmin() {
 		if(mode==0){
 			lbl_title.setText("ADMIN MODE (DELETE)");
 		}
@@ -175,7 +172,7 @@ public final class ClientController {
 		}
 	}
 
-	void PopulateView(List<Garment> list){
+	void populateView(List<Garment> list){
 		client_flowpane.setVgap(20);
 		client_flowpane.setHgap(20);
 
@@ -200,7 +197,7 @@ public final class ClientController {
 				public void handle(MouseEvent event) {
 					ItemdetailsController ic = ItemdetailsController.getIstance();
 					if(!Admin){
-						Utils.NewWindow("/view/itemdetails/Itemdetails.fxml",ic);
+						Utils.newWindow("/view/itemdetails/Itemdetails.fxml",ic);
 						ic.setAdmin(false);
 	                    ic.setImg_item(i.getPhoto().toString());
                         ic.setTxt_name(i.getName());
@@ -227,7 +224,7 @@ public final class ClientController {
 					if(Admin && mode==1){
 						ic.setAdmin(true);
 						ic.setMode(1);
-						Utils.NewWindow("/view/itemdetails/Itemdetails.fxml",ic);
+						Utils.newWindow("/view/itemdetails/Itemdetails.fxml",ic);
 					}
 				}
 			});

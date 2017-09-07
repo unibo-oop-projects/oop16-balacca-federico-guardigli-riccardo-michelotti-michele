@@ -49,12 +49,12 @@ public class MenuController {
             Scene scene = jfx_drawer.getScene();
         	Node root = scene.lookup("#borderpane");
             if(jfx_drawer.isShown()){
-            	Utils.PlaySound("SlideClose.wav");
-            	Utils.BlurNodes(root, new GaussianBlur(0));
+            	Utils.playSound("SlideClose.wav");
+            	Utils.blurNodes(root, new GaussianBlur(0));
                 jfx_drawer.close();
             }
             else{
-            	Utils.PlaySound("SlideOpen.wav");
-            	Utils.BlurNodes(root, new GaussianBlur(5));
+            	Utils.playSound("SlideOpen.wav");
+            	Utils.blurNodes(root, new GaussianBlur(5));
                 jfx_drawer.open();
             }});}}

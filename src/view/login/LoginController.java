@@ -42,12 +42,12 @@ public final class LoginController {
     
     @FXML
     void initialize() {
-    	view.utils.Utils.LoadSidebar(vbox_menu);
+    	view.utils.Utils.loadSidebar(vbox_menu);
     }
     
     @FXML
-    void Login(MouseEvent event) {
-    	view.utils.Utils.ChangeFxml(btn_login, "/view/shopcreator/ShopCreator.fxml",scc);
+    void login(MouseEvent event) {
+    	view.utils.Utils.changeFxml(btn_login, "/view/shopcreator/ShopCreator.fxml",scc);
 
     }
 }
