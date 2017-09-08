@@ -93,7 +93,7 @@
                         <Insets left="20.0" />
                      </padding>
                      <children>
-                        <JFXTextField fx:id="txt_url" disable="true" editable="false" onAction="#UpdateImage" opacity="0.0">
+                        <JFXTextField fx:id="txt_url" disable="true" editable="false" onAction="#updateImage" opacity="0.0">
                            <font>
                               <Font size="18.0" />
                            </font>
@@ -134,7 +134,7 @@
             </FlowPane>
          </center>
          <bottom>
-            <JFXButton fx:id="btn_form" buttonType="FLAT" disable="true" onMouseClicked="#SendForm" opacity="0.0" ripplerFill="LIME" style="-fx-background-color: #f1f1f1;" text="OK" BorderPane.alignment="CENTER">
+            <JFXButton fx:id="btn_form" buttonType="FLAT" disable="true" onMouseClicked="#sendForm" opacity="0.0" ripplerFill="LIME" style="-fx-background-color: #f1f1f1;" text="OK" BorderPane.alignment="CENTER">
                <font>
                   <Font size="18.0" />
                </font>

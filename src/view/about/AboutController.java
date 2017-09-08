@@ -32,7 +32,7 @@ public final class AboutController {
     
     @FXML
     void initialize() {
-    	view.utils.Utils.LoadSidebar(vbox_menu);
+    	view.utils.Utils.loadSidebar(vbox_menu);
 
     }
 

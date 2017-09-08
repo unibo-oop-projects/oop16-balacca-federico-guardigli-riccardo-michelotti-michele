@@ -20,7 +20,7 @@
                </font>
             </Label>
             <JFXComboBox fx:id="chb_filtertype" labelFloat="true" />
-            <JFXToggleButton fx:id="tgl_filters" graphicTextGap="2.0" onMouseClicked="#ToggleFilters" selected="true" text="Filters">
+            <JFXToggleButton fx:id="tgl_filters" graphicTextGap="2.0" onMouseClicked="#toggleFilters" selected="true" text="Filters">
                <font>
                   <Font size="18.0" />
                </font>

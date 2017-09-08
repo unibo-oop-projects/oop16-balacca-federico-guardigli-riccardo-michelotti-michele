@@ -103,28 +103,28 @@ public class Model {
 	void ResetFilters(){
 		Platform.runLater(new Runnable() {
 			public void run() {
-				types.ResetFilters();
+				types.resetFilters();
 			}});
 	}
 
 	void SetOutput(String output){
 		Platform.runLater(new Runnable() {
 			public void run() {
-				sc.SetOutput(output);
+				sc.setOutput(output);
 			}});
 	}
 
 	void ClearOutput(){
 		Platform.runLater(new Runnable() {
 			public void run() {
-				sc.ClearOutput();
+				sc.clearOutput();
 			}});
 	}
 
 	void Search(){
 		Platform.runLater(new Runnable(){
 			public void run(){
-				controller.Search(event);
+				controller.search(event);
 			}
 		}
 				);

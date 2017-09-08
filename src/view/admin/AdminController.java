@@ -52,7 +52,7 @@ public final class AdminController {
     
     @FXML
     void initialize() {
-    	view.utils.Utils.LoadSidebar(vbox_menu);
+    	view.utils.Utils.loadSidebar(vbox_menu);
 
     }
 
@@ -60,14 +60,14 @@ public final class AdminController {
     void AddGarment(MouseEvent event) {
     	ic.setAdmin(true);
     	ic.setMode(0);
-    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/itemdetails/Itemdetails.fxml",ic);
+    	view.utils.Utils.changeFxml(btn_AddGarment,"/view/itemdetails/Itemdetails.fxml",ic);
     }
 
     @FXML
     void ChangeGarment(MouseEvent event) {
     	cc.setAdmin(true);
     	cc.setMode(1);
-    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml",cc);
+    	view.utils.Utils.changeFxml(btn_AddGarment,"/view/client/Client.fxml",cc);
     }
 
     @FXML
@@ -79,6 +79,6 @@ public final class AdminController {
     void RemoveGarment(MouseEvent event) {
     	cc.setAdmin(true);
     	cc.setMode(0);
-    	view.utils.Utils.ChangeFxml(btn_AddGarment,"/view/client/Client.fxml",cc);
+    	view.utils.Utils.changeFxml(btn_AddGarment,"/view/client/Client.fxml",cc);
     }
 }

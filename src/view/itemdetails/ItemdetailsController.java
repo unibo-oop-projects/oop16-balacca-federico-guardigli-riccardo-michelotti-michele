@@ -100,7 +100,7 @@ public final class ItemdetailsController {
     @FXML
     void initialize() {
     	if(Admin) {
-    		IsAdmin();
+    		isAdmin();
     	}
     	chb_type.getItems().setAll(TypeDress.values());
     	chb_size.getItems().setAll(DressSize.values());
@@ -114,8 +114,8 @@ public final class ItemdetailsController {
     }
     
     @FXML
-    void SendForm(MouseEvent event) {
-        if(CheckInputs()) {
+    void sendForm(MouseEvent event) {
+        if(checkInputs()) {
                 
             if(mode==0) {
                 ci.createGarment(txt_name.getText(),Double.parseDouble(txt_price.getText()),chb_brand.getValue(),
@@ -129,22 +129,22 @@ public final class ItemdetailsController {
             }
         }
         else {
-            Utils.Alert(AlertType.ERROR, "ERROR", "ERROR", "Check the inputs!");
+            Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Check the inputs!");
         }
     }
 
     @FXML
-    void UpdateImage(ActionEvent event) {
+    void updateImage(ActionEvent event) {
     	try{
     		img_item.setImage(new Image(txt_url.getText()));
     	}catch (Exception e) {
-    	    Utils.Alert(AlertType.ERROR, "ERROR", "ERROR", "Wrong url or resource not found!");
-    		Utils.PlaySound("error.wav");
+    	    Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Wrong url or resource not found!");
+    		Utils.playSound("error.wav");
 		}
     }
 
     
-     private void IsAdmin(){
+     private void isAdmin(){
     	lbl_url.setOpacity(1);
     	txt_url.setOpacity(1);
     	chk_discount.setDisable(false);
@@ -162,7 +162,7 @@ public final class ItemdetailsController {
         }    	
     }
      
-     private boolean CheckInputs() {
+     private boolean checkInputs() {
          boolean flag = true;
          for (Node node : vbox_content.getChildren()) {
              if (node instanceof JFXTextField) {
