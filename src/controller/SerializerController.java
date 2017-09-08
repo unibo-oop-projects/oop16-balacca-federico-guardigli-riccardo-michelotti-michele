@@ -6,10 +6,12 @@ import java.io.IOException;
 
 import model.SerializationUtil;
 import model.ShopImpl;
+import view.shopcreator.ShopMapImpl;
 
 public class SerializerController {
 	
-	private static final  String SHOP_FILE_NAME = "fileshop.ser";
+	private static final  String SHOP_FILE_NAME = "shop.ser";
+	private static final  String SHOP_MAP_NAME = "shopmap.ser";
 	private static final String DIRECTORY = System.getProperties().getProperty("user.home") + "\\ShopAssistant";
 	
 	
@@ -22,9 +24,10 @@ public class SerializerController {
 	
 	
 	
-	public static void inizializedDirectory(ShopImpl shop){
+	public static void inizializedDirectory(){
 		
-		shop.createDirectory(DIRECTORY);
+		File dir = new File(DIRECTORY);
+		dir.mkdir();
 		
 		
 	}
@@ -50,7 +53,7 @@ public static ShopImpl loadShop(ShopImpl shop) {
 		   }
 	   } else {
 		   
-		   inizializedDirectory(shop);
+		   inizializedDirectory();
 		   saveShop(shop);
 	   }
 	   
@@ -70,7 +73,38 @@ public static ShopImpl loadShop(ShopImpl shop) {
 	}
 	
     
-	
+	public static ShopMapImpl loadShopMap(ShopMapImpl map) {
+		
+		   if(new File(DIRECTORY + "\\" + SHOP_MAP_NAME).exists()){
+			   
+		   
+			   try {
+				   map = (ShopMapImpl)SerializationUtil.deserialize(DIRECTORY + "\\" + SHOP_MAP_NAME);
+			   } catch (ClassNotFoundException e) {
+				   e.printStackTrace();
+			   } catch (IOException e) {
+				e.printStackTrace();
+			   }
+		   } else {
+			   
+			   inizializedDirectory();
+			   saveShopMap(map);
+		   }
+		   
+		   return map;
+		
+	}
+
+
+		public static void saveShopMap(ShopMapImpl map) {
+			
+			try {
+				SerializationUtil.serialize(map, DIRECTORY + "\\" + SHOP_MAP_NAME);		
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+			
+		}
 
 
 

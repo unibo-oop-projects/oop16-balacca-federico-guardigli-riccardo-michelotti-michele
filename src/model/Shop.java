@@ -4,6 +4,7 @@ import java.io.File;
 import java.util.List;
 
 import utilities.TypeDress;
+import view.shopcreator.MyPane;
 
 public interface Shop {
 		
@@ -13,6 +14,5 @@ public interface Shop {
 	
 	public int getPositionY(ShelfImpl s);
 	
-	public void createDirectory(String directory);
 
 }

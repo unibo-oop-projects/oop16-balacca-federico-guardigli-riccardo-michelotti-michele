@@ -4,21 +4,19 @@ import java.util.concurrent.ThreadLocalRandom;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXToggleButton;
-import com.sun.prism.paint.Color;
 
+
+import controller.SerializerController;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-import view.about.AboutController;
 import view.itemdetails.ItemdetailsController;
 import view.utils.Utils;
 import utilities.ShopElement;
@@ -52,6 +50,10 @@ public final class ShopCreatorController {
 
     @FXML
     private JFXButton btn_Insert;
+    
+
+    @FXML
+    private JFXButton btn_rotate;
 
     @FXML
     private JFXButton btn_delete;
@@ -63,6 +65,11 @@ public final class ShopCreatorController {
     private ChoiceBox<ShopElement> csb_element;
     
     private Pane[][] gridPane = new Pane[10][8];
+    
+    ShopMapImpl map = ShopMapImpl.getIstance();
+    
+    private int x;
+    private int y;
 
     
     
@@ -81,23 +88,74 @@ public final class ShopCreatorController {
 
     
     @FXML
-    void initialize() {
+    public void initialize() {
     	
     	Utils.LoadSidebar(vbox_menu);
     	this.csb_element.getItems().addAll(ShopElement.values());
     	
-
-    	
-        for(int i = 0; i < 10; i++ ){
-        	for(int j = 0; j < 8; j++){
+    	map = SerializerController.loadShopMap(map);
+    	System.out.println(map);
+    		
+    		
+    		for(int i = 0; i < 10; i++ ){
+    			for(int j = 0; j < 8; j++){
             	
-        		Pane pane = new Pane();
-        		
-            	pane.setVisible(false);
-        		this.grd_shop.add(pane, i, j);
-        		this.gridPane[i][j] = pane;
-        	}
-        }
+        		    Pane pane = new Pane();
+        		    
+    				switch(map.getElementFromMap(i, j) ){
+    				
+    				case  SHELF:
+    					
+    					this.grd_shop.add(pane, i, j);
+    					this.gridPane[i][j] = pane;
+    					this.gridPane[i][j].getChildren().add(new ImageView(new Image("shelf.png")));
+    					this.gridPane[i][j].setVisible(true);
+    					break;
+    					
+    				case YOU_ARE_HERE:
+    					
+    					this.grd_shop.add(pane, i, j);
+    					this.gridPane[i][j] = pane;
+    					this.gridPane[i][j].getChildren().add(new ImageView(new Image("URHere.png")));
+    					this.gridPane[i][j].setVisible(true);
+    					break;
+    					
+    				case DOOR:
+    					
+    					this.grd_shop.add(pane, i, j);
+    					this.gridPane[i][j] = pane;
+    					this.gridPane[i][j].getChildren().add(new ImageView(new Image("door.png")));
+    					this.gridPane[i][j].setVisible(true);
+    					break;
+    					
+    				case PC:
+    					
+    					this.grd_shop.add(pane, i, j);
+    					this.gridPane[i][j] = pane;
+    					this.gridPane[i][j].getChildren().add(new ImageView(new Image("pc.png")));
+    					this.gridPane[i][j].setVisible(true);
+    					break;
+    					
+    				case CASH:
+    				
+    					this.grd_shop.add(pane, i, j);
+    					this.gridPane[i][j] = pane;
+    					this.gridPane[i][j].getChildren().add(new ImageView(new Image("casse_pagamenti_2.jpg")));
+    					this.gridPane[i][j].setVisible(true);
+    					break;
+    				
+    				default:
+    					
+    					this.grd_shop.add(pane, i, j);
+    					this.gridPane[i][j] = pane;
+    					this.gridPane[i][j].setVisible(false);
+    					
+    				}
+    				
+    					
+    				
+    			}
+    		}
     	
    
     			
@@ -106,7 +164,7 @@ public final class ShopCreatorController {
     }
 
     @FXML
-    void activeEditor(MouseEvent event) {
+    public void activeEditor(MouseEvent event) {
     	
     	Utils.PlaySound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
     	if(this.vbx_modifier.isDisabled()){
@@ -118,9 +176,17 @@ public final class ShopCreatorController {
     	}
 
     }
+    
+    @FXML
+    public void saveMapShop(MouseEvent event) {
+            
+    	
+    	SerializerController.saveShopMap(map);
+    	System.out.println(map);
+    }
 
     @FXML
-    void insertGarment(MouseEvent event) {
+    public void insertGarment(MouseEvent event) {
 
     	ItemdetailsController itc = ItemdetailsController.getIstance();
     	
@@ -132,48 +198,84 @@ public final class ShopCreatorController {
     
 
     @FXML
-    void insertShelf(MouseEvent event) {
+    public void insertElement(MouseEvent event) {
     	
-    	/*Pane pane = new Pane();
-
-    	pane.setStyle("-fx-background-color: #09c");
-    	pane.setVisible(true);
+        
+    	setCoord();
     	
-    	*/
+    	
     	if(this.csb_element.getValue() == ShopElement.SHELF){
-    	//this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setStyle("-fx-background-color: #09c");
-    	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().add(new ImageView(new Image("shelf.png")));
+    	
+    		map.setElementOnMap(x, y, ShopElement.SHELF);
+    	this.gridPane[x][y].getChildren().add(new ImageView(new Image("shelf.png")));
     	
     	}else if(this.csb_element.getValue() == ShopElement.YOU_ARE_HERE){
-    		//this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setStyle("-fx-background-color: #A9C");
     		
-    		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().add(new ImageView(new Image("URHere.png")));
+    		map.setElementOnMap(x, y, ShopElement.YOU_ARE_HERE);
+    		this.gridPane[x][y].getChildren().add(new ImageView(new Image("URHere.png")));
     	
     	}else if(this.csb_element.getValue() == ShopElement.DOOR){
-    		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().add(new ImageView(new Image("door.png")));
+    		
+    		map.setElementOnMap(x, y, ShopElement.DOOR);
+    		this.gridPane[x][y].getChildren().add(new ImageView(new Image("door.png")));
     		
     	}else if(this.csb_element.getValue() == ShopElement.PC){
-    		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().add(new ImageView(new Image("pc.png")));
+    		
+    		map.setElementOnMap(x, y, ShopElement.PC);
+    		this.gridPane[x][y].getChildren().add(new ImageView(new Image("pc.png")));
     		
     	}else if(this.csb_element.getValue() == ShopElement.CASH){
-    		this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().add(new ImageView(new Image("casse_pagamenti_2.jpg")));
+    		
+    		map.setElementOnMap(x, y, ShopElement.CASH);
+    		this.gridPane[x][y].getChildren().add(new ImageView(new Image("casse_pagamenti_2.jpg")));
     		
     	}else {
         	
         }
-
-    	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setVisible(true);
+        
+    	this.setAngleOfElement(x, y);
+    	this.gridPane[x][y].setVisible(true);
 
     } 
+    
+    
+    
     @FXML
-    void deleteShelf(MouseEvent event) {
+    public void RotateElement(MouseEvent event) {
+    	
+    	
+    	setCoord();
+    	this.map.getShopMap()[x][y].modifyAngle();
+    	this.setAngleOfElement(x, y);
+    	
 
-    	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].getChildren().clear();
-    	this.gridPane[Integer.parseInt(this.txt_xcoord.getText())-1][Integer.parseInt(this.txt_ycoord.getText())-1].setVisible(false);
+    }
+    
+    
+    @FXML
+    public void deleteElement(MouseEvent event) {
+    	
+    	setCoord();
+
+    	this.gridPane[x][y].getChildren().clear();
+    	this.gridPane[x][y].setVisible(false);
+    	map.setElementOnMap(x, y, ShopElement.NONE);
     	
     }
     
     
+    private void setCoord(){
+    	
+    	this.x = Integer.parseInt(this.txt_xcoord.getText())-1;
+    	this.y = Integer.parseInt(this.txt_ycoord.getText())-1;
+    }
+    
+    
+    private void setAngleOfElement(int x, int y){
+    	
+    	this.gridPane[x][y].setRotate(this.map.getShopMap()[x][y].getAngle());
+    	
+    }
     
     
 	

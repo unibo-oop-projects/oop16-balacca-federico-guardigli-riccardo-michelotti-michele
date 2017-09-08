@@ -70,17 +70,25 @@
                               </TextField>
                               <TextField fx:id="txt_ycoord" prefWidth="40.0" promptText="Y..">
                                  <HBox.margin>
-                                    <Insets left="30.0" right="30.0" />
+                                    <Insets left="30.0" right="20.0" />
                                  </HBox.margin>
                               </TextField>
-                              <JFXButton fx:id="btn_Insert" onMouseClicked="#insertShelf" prefWidth="65.0" text="Insert">
+                              <JFXButton fx:id="btn_Insert" onMouseClicked="#insertElement" prefWidth="65.0" text="Insert">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </JFXButton>
-                              <JFXButton fx:id="btn_delete" onMouseClicked="#deleteShelf" prefWidth="65.0" text="Delete">
+                              <JFXButton fx:id="btn_rotate" onMouseClicked="#RotateElement" prefWidth="65.0" text="Rotate">
                                  <HBox.margin>
-                                    <Insets left="30.0" />
+                                    <Insets left="12.0" />
+                                 </HBox.margin>
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </JFXButton>
+                              <JFXButton fx:id="btn_delete" onMouseClicked="#deleteElement" prefWidth="65.0" text="Delete">
+                                 <HBox.margin>
+                                    <Insets left="12.0" />
                                  </HBox.margin>
                                  <font>
                                     <Font name="System Bold" size="12.0" />
@@ -88,7 +96,7 @@
                               </JFXButton>
                            </children>
                         </HBox>
-                        <JFXButton fx:id="btn_saveshop" prefWidth="90.0" text="Save Shop">
+                        <JFXButton fx:id="btn_saveshop" onMouseClicked="#saveMapShop" prefWidth="90.0" text="Save Shop">
                            <font>
                               <Font name="System Bold" size="14.0" />
                            </font>

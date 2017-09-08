@@ -11,12 +11,12 @@ import java.util.Map;
 
 import javafx.scene.layout.Pane;
 import utilities.TypeDress;
+import view.shopcreator.MyPane;
 import view.shopcreator.ShopCreatorController;
 
 public class ShopImpl implements Shop, Serializable{
 	
 	private Map<ShelfImpl,int[][]> map; //numero scaffale e posizione
-	private int[][] ShopMap ;
 	private String shelfPath; // aggiungere path
 	private List<ShelfImpl> list = new ArrayList<>();
 	private List<Garment> GarmentList = new ArrayList<>();
@@ -37,6 +37,8 @@ public class ShopImpl implements Shop, Serializable{
         return istance;
     }
 	
+    
+    
 	
 	@Override
 	public List<ShelfImpl> getListofShelfs() {
@@ -77,11 +79,11 @@ public class ShopImpl implements Shop, Serializable{
 	
 	
 	
-	@Override
-	public void createDirectory(String directory) {
-		// TODO Auto-generated method stub
-		File dir = new File(directory);
-		dir.mkdir();
-	}
+
+
+
+
+
+
 	
 }
