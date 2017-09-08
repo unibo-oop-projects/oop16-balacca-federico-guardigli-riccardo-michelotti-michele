@@ -1,22 +1,29 @@
 package view.shopcreator;
 
+import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXToggleButton;
 
-
+import controller.ControllerImpl;
 import controller.SerializerController;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ContentDisplay;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import model.Garment;
 import view.itemdetails.ItemdetailsController;
 import view.utils.Utils;
 import utilities.ShopElement;
@@ -67,6 +74,7 @@ public final class ShopCreatorController {
     private Pane[][] gridPane = new Pane[10][8];
     
     ShopMapImpl map = ShopMapImpl.getIstance();
+    ControllerImpl ci = ControllerImpl.getIstance();
     
     private int x;
     private int y;
@@ -158,7 +166,7 @@ public final class ShopCreatorController {
     		}
     	
    
-    			
+    		garmentListView(ci.getShopList());	
     	
 
     }
@@ -277,6 +285,61 @@ public final class ShopCreatorController {
     	
     }
     
-    
+private void garmentListView(List<Garment> list){
 	
+		
+		
+		
+		
+		
+		VBox vBox = new VBox();
+		
+		vBox.setAlignment(Pos.TOP_LEFT);
+
+		
+		
+		
+		
+		
+		
+		for(Garment elem : list){
+			
+			
+			BorderPane borderPane = new BorderPane();
+			HBox hBox = new HBox();
+			JFXButton buttonModify = new JFXButton("Modify");
+			JFXButton buttonDelete = new JFXButton("Delete");
+			
+			ImageView image;
+			image = new ImageView(new Image(elem.getPhoto(),true));
+			image.setCache(true);
+			image.setFitHeight(150);
+			image.setFitWidth(150);
+			image.setPreserveRatio(true);
+			image.setSmooth(true);
+
+			Label label = new Label(elem.getName());
+			label.setGraphic(image);
+			label.setContentDisplay(ContentDisplay.BOTTOM);
+			
+			
+			borderPane.setCenter(label);
+			
+			
+			borderPane.setBottom(hBox);
+			hBox.getChildren().add(buttonModify);
+			hBox.getChildren().add(buttonDelete);
+			vBox.getChildren().add(borderPane);
+			//vBox.getChildren().add(hBox);
+			this.flp_list.getChildren().add(borderPane);
+			
+			borderPane.setAlignment(label, Pos.TOP_LEFT);
+			borderPane.setAlignment(hBox, Pos.TOP_LEFT);
+			
+			
+			
+			
+			
+		}
+	}
 }
