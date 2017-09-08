@@ -71,7 +71,7 @@ public final class FilterBarController {
     }
       
     @FXML
-    void toggleFilters(MouseEvent event) {
+    public void toggleFilters(MouseEvent event) {
     	Utils.playSound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
     	if(!flp_advancedfilters.isDisabled()){
     		flp_advancedfilters.setDisable(true);

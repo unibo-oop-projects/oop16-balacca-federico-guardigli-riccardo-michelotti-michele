@@ -7,6 +7,7 @@ import edu.cmu.sphinx.recognizer.Recognizer;
 import edu.cmu.sphinx.recognizer.Recognizer.State;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
+import javafx.scene.input.MouseEvent;
 import speech.controller.Controller;
 import utils.Constants;
 import utilities.TypeDress;
@@ -50,6 +51,7 @@ public class Model {
 	private static Model instance;
 	private boolean flag;
 	private ActionEvent event;
+	//private MouseEvent mouse_event;
 
 	//variables and constants for the RecognizePrice() method
 	private static final int MINIMUM_PRICE=0;
@@ -129,6 +131,15 @@ public class Model {
 		}
 				);
 	}
+	/*tentativo di attivare filters da solo, con l'apertura dello speech*/
+	/*void ActivateFilters(){
+		Platform.runLater(new Runnable(){
+			public void run(){
+				types.toggleFilters(mouse_event);
+			}
+			}
+		);
+	}*/
 
 	/**
 	 * Start of the recognition, with the view of the principal menu
@@ -138,7 +149,9 @@ public class Model {
 		jsgfRecognizer.startRecognition(true);	
 
 		Runnable task = () -> { 	while (flag) {
-
+			/*if(!types.isAdvfilterson()){
+				ActivateFilters();
+			}*/
 			//it resets all the previous filters
 			ResetFilters();
 			Search();
@@ -146,6 +159,7 @@ public class Model {
 			ClearOutput();
 
 			SetOutput("-----------------------------------------------------------\n");
+			SetOutput("Before using it remember to activate 'Filters'\n");
 			SetOutput("Choose menu item:\n");
 			SetOutput("-> Shopping\n");
 			SetOutput("-> Discount\n");
@@ -245,8 +259,6 @@ public class Model {
 		public String word(){
 			return this.word;
 		}
-		//TODO se le previsioni del tempo in tempo reale non vanno, rimettere quello di prima
-
 		/*MONDAY ("Any rain or drizzle will die out in the morning and sunny spells will develop in the afternoon", "monday"),
 		TUESDAY ("Rain will spread to the city overnight, heavy and persistent in places. Clouds will "
 				+ "increase as the day goes on", "tuesday"),
@@ -267,8 +279,8 @@ public class Model {
 		ClearOutput();
 
 		SetOutput("Choose menu item:\n");
-		SetOutput("shop window (say 'shop')\n");
-		SetOutput("[discounts] in new entries (say 'discounts')\n");
+		SetOutput("- shop window (items with no brand) (say 'shop')\n");
+		SetOutput("- [discounts] in new entries (say 'discounts')\n");
 		SetOutput("back (say 'back' if you want to exit)\n");
 		SetOutput("--------------------------------------------\n");
 
@@ -289,11 +301,11 @@ public class Model {
 			else if( utterance.equals("shop")){
 				ResetFilters();
 				//the previous menu of discount is cleared
-				SetOutput("The new entries:... End with 'back'\n");
+				SetOutput("The new entries with no brand:... End with 'back'\n");
 
 				System.out.println("The new entries:... End with 'back'");
-				//a vision of the entire shop-> any brand
-				Platform.runLater(new Runnable() {public void run() { types.setChb_filterbrand(Brand.ANY);}});
+				//a vision of the entire shop-> clothes with no brand
+				Platform.runLater(new Runnable() {public void run() { types.setChb_filterbrand(Brand.NO_BRAND);}});
 				Search();
 			}
 
@@ -530,10 +542,10 @@ public class Model {
 		SetOutput("This is a shopping account voice menu\n");
 		SetOutput("Hello! What would you want?\n");
 		SetOutput("-------------------------------\n");
-		SetOutput("JERSEY, TSHIRT, UNDERSHIRT, TROUSERS\n");
+		SetOutput("JERSEY, UNDERSHIRT, TROUSERS\n");
 		SetOutput("JEANS, SKIRT, UNDERWEAR\n");
-		SetOutput("JACKET, HAT, SCARF\n");
-		SetOutput("SHOES, BOOTS, SANDALS, FLIP_FLOP, DRESS\n");
+		SetOutput("JACKET, HAT, SCARF, DRESS\n");
+		SetOutput("SHOES, BOOTS, SANDALS, FLIP_FLOP\n");
 		SetOutput("-------------------------------\n");
 		SetOutput("EXAMPLE: Say 'trousers'\n");
 		SetOutput("-------------------------------------\n");
@@ -541,7 +553,7 @@ public class Model {
 		System.out.println("This is a shopping account voice menu");
 		System.out.println("Hello! What would you want?");
 		System.out.println("-------------------------------");
-		System.out.println("JERSEY, TSHIRT, UNDERSHIRT, TROUSERS,");
+		System.out.println("JERSEY, UNDERSHIRT, TROUSERS,");
 		System.out.println("JEANS, SKIRT, LONGSKIRT, UNDERWEAR");
 		System.out.println("JACKET, HAT, SCARF");
 		System.out.println("SHOES, BOOTS, SANDALS, FLIP_FLOP, DRESS");
@@ -658,7 +670,7 @@ public class Model {
 	}
 	/**
 	 * a method that implements a real weather forecast. You can say a day you are interested in for knowing the weather
-	 * Sometimes thursay and monday are hard to be recognized, maybe for my pronunciation
+	 * Sometimes thursay and sunday are hard to be recognized, maybe for my pronunciation
 	 */
 
 	private void recognizeWeather() {
@@ -726,7 +738,6 @@ public class Model {
 
 							}
 						}
-						//TODO se NON si riesce a fare le previsioni del tempo vere rimetti com'era prima
 						//SetOutput(weather.get(x)+ "\n");
 						//System.out.println(weather.get(x));
 					}
