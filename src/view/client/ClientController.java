@@ -136,6 +136,7 @@ public final class ClientController {
 		SpeechController sc = SpeechController.getIstance();
 		Utils.newWindow("/view/speech/Speech.fxml",sc);
 		try {
+			//calling the controller of the speech for starting the voice
 			Controller controller = Controller.getInstance();
 			controller.enableVoiceRecognition();
 		

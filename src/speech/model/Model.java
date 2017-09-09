@@ -267,10 +267,9 @@ public class Model {
 		FRIDAY (" Almost sunny with a mild temperature all day ", "friday"),
 		SATURDAY ("Sunny and hot every day ", "saturday"),
 		SUNDAY ("Sunny and hot every day ", "sunday");*/
-
 	}
 	/**
-	 * method for viewing a shop window with the trendiest clothes and their discounts
+	 * method for viewing a shop window with no brand clothes or discounts
 	 * @param recognizer
 	 * @return void
 	 */
@@ -325,7 +324,7 @@ public class Model {
 	/**
 	 * a method utility for recognizeShopping, where they discuss about the size
 	 * Sometimes is hard to recognize 'large' , maybe for the pronunciation
-	 * @param string that is a specific item I've choosen
+	 * @param string that is a specific item I've chosen
 	 * @return void
 	 */
 	private void recognizeSize(String string) {
@@ -486,7 +485,7 @@ public class Model {
 	}
 	/**
 	 * a method utility for recognizeShopping(), when they finish the dialog
-	 * @param string that is the specific item I've choosen
+	 * @param string that is the specific item I've chosen
 	 */
 
 	private void recognizeLike(String string){
@@ -612,6 +611,7 @@ public class Model {
 	/**
 	 * A method that implements a calculator that executes, with voices commands, simple operations
 	 * It could be useful for example if a customer wants to check if he/she has got enough money to buy what he/she has chosen
+	 * This sometimes has some difficulties to recognize the number you want, for the pronunciation
 	 */
 	private void recognizerCalculator() {
 		ClearOutput();
@@ -620,6 +620,7 @@ public class Model {
 		SetOutput("Example: say 'balance'\n");
 		SetOutput("Example: say 'withdraw zero point five'\n");
 		SetOutput("Example: say 'deposit one two three'\n");
+		SetOutput("->In this case 123 is to pronunciate one two three (the same for other numbers)\n");
 		SetOutput("Say 'back' to exit\n");
 		SetOutput("-------------------------------\n");
 

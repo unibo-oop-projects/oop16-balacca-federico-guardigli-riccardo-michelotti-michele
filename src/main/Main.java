@@ -22,7 +22,7 @@ public class Main extends Application {
 		
 		SerializerController.stampa();
 		try {
-			
+			//a thread for starting the SpeechRecognition
 			new Thread(new Runnable() {
 			     public void run() {
 						try {
