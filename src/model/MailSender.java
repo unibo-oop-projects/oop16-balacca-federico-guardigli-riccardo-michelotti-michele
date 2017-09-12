@@ -6,16 +6,18 @@ import java.util.*;
 
 public class MailSender {
 	 
-	public void inviaMail(String recipients[ ], String subject, String message , String from) throws MessagingException
+	public void inviaMail(String recipients[ ], String subject, String message , String from, String username, String password) throws MessagingException
 	{
 	  boolean debug = false;
 	 
 	  // Impostazioni SMTP
 	  Properties props = new Properties();
-	  props.put("mail.smtp.auth", "true");
-	  props.put("mail.smtp.starttls.enable", "true");
+	  props.put("mail.smtp.starttls.enable", true); // added this line
 	  props.put("mail.smtp.host", "smtp.gmail.com");
-	  props.put("mail.smtp.port", "465");
+	  props.put("mail.smtp.user", username);
+	  props.put("mail.smtp.password", password);
+	  props.put("mail.smtp.port", "587");
+	  props.put("mail.smtp.auth", true);
 	  
 	  // istanzio un oggetto Session
 	  Session session = Session.getDefaultInstance(props, null);
