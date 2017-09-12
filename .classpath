@@ -10,5 +10,7 @@
 	<classpathentry kind="lib" path="lib/sphinx.jar"/>
 	<classpathentry kind="lib" path="lib/weather_api.jar"/>
 	<classpathentry kind="lib" path="lib/slf4j.api-1.6.1.jar"/>
+	<classpathentry kind="lib" path="lib/activation.jar"/>
+	<classpathentry kind="lib" path="lib/mail.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
