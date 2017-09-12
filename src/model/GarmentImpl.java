@@ -10,6 +10,8 @@ import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
 
+// classe con metodi getter e setter per tutti i tipi di abbiagliamento disponibili
+
 public class GarmentImpl implements Garment, Serializable{
 	
 	private String name;

@@ -14,11 +14,11 @@ import utilities.TypeDress;
 
 public class ShopImpl implements Shop, Serializable{
 	
-	private Map<ShelfImpl,int[][]> map; //numero scaffale e posizione
+	private Map<ShelfImpl,int[][]> map; //numero scaffale e posizione bidimensionale
 	private Pane[][] dim;
-	private String shelfPath; // aggiungere path
-	private List<ShelfImpl> list = new ArrayList<>();
-	private List<Garment> itemViewList = new ArrayList<>();
+	private String shelfPath;
+	private List<ShelfImpl> list = new ArrayList<>(); //lista scaffali
+	private List<Garment> itemViewList = new ArrayList<>(); //lista vestiti
 	
 	public ShopImpl(Pane [][] dim) {
 		this.dim=dim;
@@ -64,7 +64,7 @@ public class ShopImpl implements Shop, Serializable{
 	
 	
 	
-	@Override
+	@Override //crea la directory per salvare i file .ser
 	public void createDirectory() {
 		// TODO Auto-generated method stub
 		File dir = new File("user.home/ShopAssistant");

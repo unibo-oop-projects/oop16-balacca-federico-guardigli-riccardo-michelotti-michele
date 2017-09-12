@@ -63,6 +63,7 @@ public class ShelfImpl implements Shelf, Serializable{
 		serializeShelfList.remove(n);
 	}
 	
+	// scrive su file .ser la lista degli scaffali
 	public void serializeListShelf() {
 		// TODO Auto-generated method stub
 		try {
@@ -73,6 +74,7 @@ public class ShelfImpl implements Shelf, Serializable{
 		}
 	}
 	
+	// legge file .ser contenente la lista degli scaffali
 	public List<ShelfImpl> deserializeListShelf() {
 		// TODO Auto-generated method stub
 		try {
