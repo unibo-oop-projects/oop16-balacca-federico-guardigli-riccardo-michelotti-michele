@@ -23,7 +23,7 @@ public class ShopImpl implements Shop, Serializable{
 	private static ShopImpl istance=null; //riferimento all' istanza
 
 	
-	public ShopImpl() {
+	private ShopImpl() {
 	
 	}
 	
