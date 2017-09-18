@@ -8,7 +8,7 @@ import edu.cmu.sphinx.recognizer.Recognizer.State;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.scene.input.MouseEvent;
-import speech.controller.Controller;
+import speech.controller.Speech_controller;
 import utils.Constants;
 import utilities.TypeDress;
 import view.client.ClientController;
@@ -45,10 +45,10 @@ import com.github.fedy2.weather.data.unit.DegreeUnit;
  * Use of the singleton: it provides a single controller
  */
 
-public class Model {
+public class Speech_model {
 	private Configuration configuration;
 	private LiveSpeechRecognizer jsgfRecognizer ;
-	private static Model instance;
+	private static Speech_model instance;
 	private boolean flag;
 	private ActionEvent event;
 	//private MouseEvent mouse_event;
@@ -75,9 +75,9 @@ public class Model {
 	 * @return instance
 	 * @throws IOException
 	 */
-	public static Model getInstance() throws IOException{
+	public static Speech_model getInstance() throws IOException{
 		if(instance==null){
-			instance=new Model();
+			instance=new Speech_model();
 		}
 		return instance;
 
@@ -87,7 +87,7 @@ public class Model {
 	 * private constructor Model(), where all configurations are launched before the start of speechRecognition
 	 * @throws IOException
 	 */
-	private Model() throws IOException{
+	private Speech_model() throws IOException{
 		configuration = new Configuration();
 		configuration.setAcousticModelPath(Constants.ACOUSTIC_MODEL);
 		configuration.setDictionaryPath(Constants.DICTIONARY_PATH);
@@ -132,7 +132,7 @@ public class Model {
 				);
 	}
 	/*tentativo di attivare filters da solo, con l'apertura dello speech*/
-	/*void ActivateFilters(){
+/*	void ActivateFilters(){
 		Platform.runLater(new Runnable(){
 			public void run(){
 				types.toggleFilters(mouse_event);
@@ -149,7 +149,7 @@ public class Model {
 		jsgfRecognizer.startRecognition(true);	
 
 		Runnable task = () -> { 	while (flag) {
-			/*if(!types.isAdvfilterson()){
+		/*	if(!types.isAdvfilterson()){
 				ActivateFilters();
 			}*/
 			//it resets all the previous filters

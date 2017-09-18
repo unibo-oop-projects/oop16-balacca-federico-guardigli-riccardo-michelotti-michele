@@ -2,7 +2,7 @@ package speech.controller;
 
 import java.io.IOException;
 
-import speech.model.Model;
+import speech.model.Speech_model;
 
 /**
  * 
@@ -10,14 +10,14 @@ import speech.model.Model;
  *
  */
 //controller with pattern SINGLETON
-public class Controller {
+public class Speech_controller {
 	//enable the voice recognition
 	public void enableVoiceRecognition(){
 		model.startRecognition();
 	}
-	private static Controller instance;
-	private Model model;
-	private Controller() throws IOException{
+	private static Speech_controller instance;
+	private Speech_model model;
+	private Speech_controller() throws IOException{
 
 	}
 	/**
@@ -25,14 +25,14 @@ public class Controller {
 	 * @return instance
 	 * @throws IOException
 	 */
-	public static Controller getInstance()  throws IOException{
+	public static Speech_controller getInstance()  throws IOException{
 		if(instance==null){
-			instance=new Controller();
+			instance=new Speech_controller();
 		}
 		return instance;
 	}
 
-	public void setModel(Model model){
+	public void setModel(Speech_model model){
 		this.model=model;
 	}
 }
