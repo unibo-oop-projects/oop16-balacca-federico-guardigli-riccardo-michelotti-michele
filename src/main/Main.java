@@ -1,7 +1,9 @@
 package main;
 	
+import java.io.File;
 import java.io.IOException;
 
+import controller.ControllerImpl;
 import controller.SerializerController;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -35,6 +37,8 @@ public class Main extends Application {
 						}
 			     }
 			}).start();
+			ControllerImpl ci = ControllerImpl.getIstance();
+			ci.loadShop();
 			ClientController cc = ClientController.getIstance();
 			final FXMLLoader loader = new FXMLLoader();
 		    loader.setController(cc);
@@ -58,6 +62,8 @@ public class Main extends Application {
 		}
 	}
 	public static void main(String[] args) {
+		
+		System.out.println(File.separator);
 		launch(args);
 	}
 }
