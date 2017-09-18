@@ -1,5 +1,6 @@
 package view.itemdetails;
 import java.io.IOException;
+import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -24,6 +25,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
@@ -85,6 +87,8 @@ public final class ItemdetailsController {
 
     private int mode = 0; //0 : add   1 : change
     
+    private boolean urlshit=false;
+    
     private ControllerImpl ci = ControllerImpl.getIstance();
     
 	private static ItemdetailsController istance=null; //riferimento all' istanza
@@ -105,6 +109,7 @@ public final class ItemdetailsController {
     	if(Admin) {
     		isAdmin();
     	}
+    	urlshit=false;
     	chb_type.getItems().setAll(TypeDress.values());
     	chb_size.getItems().setAll(DressSize.values());
     	chb_brand.getItems().setAll(Brand.values());
@@ -130,6 +135,9 @@ public final class ItemdetailsController {
                         chk_discount.isSelected(), Integer.parseInt(txt_shelf.toString()), chb_type.getValue(),
                         txt_url.toString(), chb_size.getValue());*/
             }
+            
+            Stage stage = (Stage) btn_form.getScene().getWindow();
+            stage.close();
         }
         else {
             Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Check the inputs!");
@@ -139,7 +147,23 @@ public final class ItemdetailsController {
     @FXML
     void updateImage(ActionEvent event) {
     	try{
-    		img_item.setImage(new Image(txt_url.getText()));
+    	    URL u = new URL(txt_url.getText());
+    	    HttpURLConnection huc =  (HttpURLConnection)  u.openConnection(); 
+    	    huc.setRequestMethod("GET");
+    	    huc.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows; U; Windows NT 6.0; en-US; rv:1.9.1.2) Gecko/20090729 Firefox/3.5.2 (.NET CLR 3.5.30729)");
+    	    huc.connect();
+    	    
+    	    System.out.println(huc.getResponseCode());
+    	    
+    	    if(huc.getResponseCode()==404 || huc.getResponseCode()==403 || huc.getResponseCode()==500)
+    	    {
+    		System.out.println("WTF");
+    		urlshit=true;
+    		
+    	    }
+    	    else {
+    	        img_item.setImage(new Image(txt_url.getText()));
+    	    }
     	}catch (Exception e) {
     	    Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Wrong url or resource not found!");
     		Utils.playSound("error.wav");
@@ -180,6 +204,11 @@ public final class ItemdetailsController {
                      }
                  }
              }
+             
+             if(urlshit){
+                 txt_url.setText("null.png");
+             }
+             
          }
          return flag;
      }
