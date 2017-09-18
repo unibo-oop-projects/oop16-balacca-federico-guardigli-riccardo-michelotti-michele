@@ -2,6 +2,7 @@ package main;
 	
 import java.io.IOException;
 
+import controller.SerializerController;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
@@ -18,8 +19,10 @@ import javafx.fxml.FXMLLoader;
 public class Main extends Application {
 	@Override
 	public void start(final Stage primaryStage) {
+		
+		SerializerController.stampa();
 		try {
-			
+			//a thread for starting the SpeechRecognition
 			new Thread(new Runnable() {
 			     public void run() {
 						try {

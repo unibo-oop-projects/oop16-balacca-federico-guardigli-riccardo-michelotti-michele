@@ -6,9 +6,12 @@ import edu.cmu.sphinx.api.LiveSpeechRecognizer;
 import edu.cmu.sphinx.recognizer.Recognizer;
 import edu.cmu.sphinx.recognizer.Recognizer.State;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.scene.input.MouseEvent;
 import speech.controller.Controller;
 import utils.Constants;
 import utilities.TypeDress;
+import view.client.ClientController;
 import view.filterbar.FilterBarController;
 import view.speech.SpeechController;
 import view.utils.Utils;
@@ -32,8 +35,6 @@ import com.github.fedy2.weather.data.Channel;
 import com.github.fedy2.weather.data.Forecast;
 import com.github.fedy2.weather.data.unit.DegreeUnit;
 
-//TODO I COMMENTI LI CANCELLO QUANDO IL COLLEGAMENTO � A POSTO!!
-//TODO quando è tutto a posto cancellare Sysout initili!!!!
 
 //PS: ho lasciato i Sysout per sicurezza, così almeno le stampe si vedono anche su console
 
@@ -49,13 +50,15 @@ public class Model {
 	private LiveSpeechRecognizer jsgfRecognizer ;
 	private static Model instance;
 	private boolean flag;
+	private ActionEvent event;
+	//private MouseEvent mouse_event;
 
 	//variables and constants for the RecognizePrice() method
 	private static final int MINIMUM_PRICE=0;
 	private static final int MAXIMUM_PRICE=100;
 	private static final int MIN_RANGE=20;
 	private static final int MAX_RANGE=80;
-	private static final int RANGE=5;
+	private static final int RANGE=10;
 	//initial values
 	double min=0;
 	double high=100;
@@ -64,6 +67,8 @@ public class Model {
 	SpeechController sc=SpeechController.getIstance();
 	//istance of the FilterBarController, for calling the setters and getters method that I need
 	FilterBarController types=FilterBarController.getIstance();
+	//istance of Client Controller
+	ClientController controller=ClientController.getIstance();
 
 	/**
 	 * method for creating the singleton at the first call
@@ -100,23 +105,41 @@ public class Model {
 	void ResetFilters(){
 		Platform.runLater(new Runnable() {
 			public void run() {
-				types.ResetFilters();
+				types.resetFilters();
 			}});
 	}
 
 	void SetOutput(String output){
 		Platform.runLater(new Runnable() {
 			public void run() {
-				sc.SetOutput(output);
+				sc.setOutput(output);
 			}});
 	}
 
 	void ClearOutput(){
 		Platform.runLater(new Runnable() {
 			public void run() {
-				sc.ClearOutput();
+				sc.clearOutput();
 			}});
 	}
+
+	void Search(){
+		Platform.runLater(new Runnable(){
+			public void run(){
+				controller.search(event);
+			}
+		}
+				);
+	}
+	/*tentativo di attivare filters da solo, con l'apertura dello speech*/
+	/*void ActivateFilters(){
+		Platform.runLater(new Runnable(){
+			public void run(){
+				types.toggleFilters(mouse_event);
+			}
+			}
+		);
+	}*/
 
 	/**
 	 * Start of the recognition, with the view of the principal menu
@@ -126,13 +149,17 @@ public class Model {
 		jsgfRecognizer.startRecognition(true);	
 
 		Runnable task = () -> { 	while (flag) {
-
+			/*if(!types.isAdvfilterson()){
+				ActivateFilters();
+			}*/
 			//it resets all the previous filters
 			ResetFilters();
+			Search();
 			//when it goes back to the principal menu the previous output is cancelled
 			ClearOutput();
 
 			SetOutput("-----------------------------------------------------------\n");
+			SetOutput("Before using it remember to activate 'Filters'\n");
 			SetOutput("Choose menu item:\n");
 			SetOutput("-> Shopping\n");
 			SetOutput("-> Discount\n");
@@ -232,8 +259,6 @@ public class Model {
 		public String word(){
 			return this.word;
 		}
-		//TODO se le previsioni del tempo in tempo reale non vanno, rimettere quello di prima
-
 		/*MONDAY ("Any rain or drizzle will die out in the morning and sunny spells will develop in the afternoon", "monday"),
 		TUESDAY ("Rain will spread to the city overnight, heavy and persistent in places. Clouds will "
 				+ "increase as the day goes on", "tuesday"),
@@ -242,10 +267,9 @@ public class Model {
 		FRIDAY (" Almost sunny with a mild temperature all day ", "friday"),
 		SATURDAY ("Sunny and hot every day ", "saturday"),
 		SUNDAY ("Sunny and hot every day ", "sunday");*/
-
 	}
 	/**
-	 * method for viewing a shop window with the trendiest clothes and their discounts
+	 * method for viewing a shop window with no brand clothes or discounts
 	 * @param recognizer
 	 * @return void
 	 */
@@ -254,8 +278,8 @@ public class Model {
 		ClearOutput();
 
 		SetOutput("Choose menu item:\n");
-		SetOutput("shop window (say 'shop')\n");
-		SetOutput("[discounts] in new entries (say 'discounts')\n");
+		SetOutput("- shop window (items with no brand) (say 'shop')\n");
+		SetOutput("- [discounts] in new entries (say 'discounts')\n");
 		SetOutput("back (say 'back' if you want to exit)\n");
 		SetOutput("--------------------------------------------\n");
 
@@ -276,11 +300,12 @@ public class Model {
 			else if( utterance.equals("shop")){
 				ResetFilters();
 				//the previous menu of discount is cleared
-				SetOutput("The new entries:... End with 'back'\n");
+				SetOutput("The new entries with no brand:... End with 'back'\n");
 
 				System.out.println("The new entries:... End with 'back'");
-				//a vision of the entire shop-> any brand
-				Platform.runLater(new Runnable() {public void run() { types.setChb_filterbrand(Brand.ANY);}});
+				//a vision of the entire shop-> clothes with no brand
+				Platform.runLater(new Runnable() {public void run() { types.setChb_filterbrand(Brand.NO_BRAND);}});
+				Search();
 			}
 
 			else if(utterance.equals("discounts")){
@@ -291,6 +316,7 @@ public class Model {
 				System.out.println("New entries in discount: ... End with 'back'");
 				//all items in discounts
 				Platform.runLater(new Runnable() {public void run() { types.setCkb_sale(true);  }});
+				Search();
 			}
 		}
 		jsgfRecognizer.stopRecognition();
@@ -298,7 +324,7 @@ public class Model {
 	/**
 	 * a method utility for recognizeShopping, where they discuss about the size
 	 * Sometimes is hard to recognize 'large' , maybe for the pronunciation
-	 * @param string that is a specific item I've choosen
+	 * @param string that is a specific item I've chosen
 	 * @return void
 	 */
 	private void recognizeSize(String string) {
@@ -345,6 +371,7 @@ public class Model {
 						SetOutput(utterance+"\n");
 
 						Platform.runLater(new Runnable() {public void run() { types.setChb_filtersize(DressSize.getEnum(utterance)); }});
+						Search();
 					}
 				});
 			}
@@ -389,8 +416,8 @@ public class Model {
 		SetOutput("say 'discount' (if you want to view clothes in discount of the same type)\n");
 		SetOutput("say 'yes' (if the item is ok and you want to continue talking with me about it\n "
 				+ "\t\tor if you want to return to the principal menu)\n");
-
 		SetOutput("--------------------------------------------------------------------------\n");
+
 		System.out.println("The price is ok?");
 		System.out.println("Choose menu item");
 		System.out.println("'cheaper' (if you want to view cheaper clothes of the same type)");
@@ -411,12 +438,13 @@ public class Model {
 				high=high-RANGE;
 				//it shows a range for cheaper
 				this.checkConditions();
+
 				System.out.println("Cheaper");
 				System.out.println("min is:" + min);
 				System.out.println("max is:" + high);
 
 				Platform.runLater(new Runnable() {public void run() { types.setSld_pricerange(min, high); }});
-
+				Search();
 			}else if(utterance.startsWith("more expensive")){
 
 				SetOutput("more expensive\n");
@@ -430,9 +458,10 @@ public class Model {
 				System.out.println("more expensive");
 				System.out.println("min is:" + min);
 				System.out.println("max is:" + high);
-				
-				
+
+
 				Platform.runLater(new Runnable() {public void run() { types.setSld_pricerange(min, high); }});
+				Search();
 
 			}else if(utterance.startsWith("discount")){
 
@@ -441,6 +470,7 @@ public class Model {
 				System.out.println("in discount");
 				//it shows discounts in the item you're interested in
 				Platform.runLater(new Runnable() {public void run() { types.setCkb_sale(true); }});
+				Search();
 			}else if(utterance.endsWith("yes")){
 				//the price is ok
 				ClearOutput();
@@ -455,7 +485,7 @@ public class Model {
 	}
 	/**
 	 * a method utility for recognizeShopping(), when they finish the dialog
-	 * @param string that is the specific item I've choosen
+	 * @param string that is the specific item I've chosen
 	 */
 
 	private void recognizeLike(String string){
@@ -493,6 +523,7 @@ public class Model {
 				//back to the principal menu
 				//reset of the previous filters
 				ResetFilters();
+				Search();
 				break;
 			}
 
@@ -510,10 +541,10 @@ public class Model {
 		SetOutput("This is a shopping account voice menu\n");
 		SetOutput("Hello! What would you want?\n");
 		SetOutput("-------------------------------\n");
-		SetOutput("JERSEY, TSHIRT, UNDERSHIRT, TROUSERS\n");
+		SetOutput("JERSEY, UNDERSHIRT, TROUSERS\n");
 		SetOutput("JEANS, SKIRT, UNDERWEAR\n");
-		SetOutput("JACKET, HAT, SCARF\n");
-		SetOutput("SHOES, BOOTS, SANDALS, FLIP_FLOP, DRESS\n");
+		SetOutput("JACKET, HAT, SCARF, DRESS\n");
+		SetOutput("SHOES, BOOTS, SANDALS, FLIP_FLOP\n");
 		SetOutput("-------------------------------\n");
 		SetOutput("EXAMPLE: Say 'trousers'\n");
 		SetOutput("-------------------------------------\n");
@@ -521,7 +552,7 @@ public class Model {
 		System.out.println("This is a shopping account voice menu");
 		System.out.println("Hello! What would you want?");
 		System.out.println("-------------------------------");
-		System.out.println("JERSEY, TSHIRT, UNDERSHIRT, TROUSERS,");
+		System.out.println("JERSEY, UNDERSHIRT, TROUSERS,");
 		System.out.println("JEANS, SKIRT, LONGSKIRT, UNDERWEAR");
 		System.out.println("JACKET, HAT, SCARF");
 		System.out.println("SHOES, BOOTS, SANDALS, FLIP_FLOP, DRESS");
@@ -552,6 +583,7 @@ public class Model {
 						System.out.println(TypeDress.getEnum(utterance));
 						//I pass to the view the item I've said
 						Platform.runLater(new Runnable() {public void run() { types.setChb_filtertype(TypeDress.getEnum(utterance)); }});
+						Search();
 						//the dialog continues
 						dialog(x);
 					}
@@ -579,6 +611,7 @@ public class Model {
 	/**
 	 * A method that implements a calculator that executes, with voices commands, simple operations
 	 * It could be useful for example if a customer wants to check if he/she has got enough money to buy what he/she has chosen
+	 * This sometimes has some difficulties to recognize the number you want, for the pronunciation
 	 */
 	private void recognizerCalculator() {
 		ClearOutput();
@@ -587,6 +620,7 @@ public class Model {
 		SetOutput("Example: say 'balance'\n");
 		SetOutput("Example: say 'withdraw zero point five'\n");
 		SetOutput("Example: say 'deposit one two three'\n");
+		SetOutput("->In this case 123 is to pronunciate one two three (the same for other numbers)\n");
 		SetOutput("Say 'back' to exit\n");
 		SetOutput("-------------------------------\n");
 
@@ -637,7 +671,7 @@ public class Model {
 	}
 	/**
 	 * a method that implements a real weather forecast. You can say a day you are interested in for knowing the weather
-	 * Sometimes thursay is hard to be recognized, maybe for my pronunciation
+	 * Sometimes thursay and sunday are hard to be recognized, maybe for my pronunciation
 	 */
 
 	private void recognizeWeather() {
@@ -705,7 +739,6 @@ public class Model {
 
 							}
 						}
-						//TODO se NON si riesce a fare le previsioni del tempo vere rimetti com'era prima
 						//SetOutput(weather.get(x)+ "\n");
 						//System.out.println(weather.get(x));
 					}

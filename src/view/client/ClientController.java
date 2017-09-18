@@ -100,33 +100,43 @@ public final class ClientController {
 
 	@FXML
 	void initialize() {
+		
+		ci.loadShop();
+		
 		btn_voice.setText("");
 		ImageView iconmic = new ImageView(new Image("mic.png",true));
 		iconmic.setFitHeight(32);
 		iconmic.setFitWidth(32);
 		btn_voice.setGraphic(iconmic);
 		setup_fxmls();
-		icon_test();
+	    List<Garment> lol = ci.getShopList();
+		populateView(lol);
 		if(Admin){
-			IsAdmin();
+			isAdmin();
 		}
-
 	}
 
 	@FXML
-	void Search(ActionEvent event) {
+	public void search(ActionEvent event) {
 	     garmentList = ci.multiSearch(fb.getChb_filtertype(), fb.getChb_filterbrand(),
-	            fb.getChb_filtersize(), fb.getCkb_sale());
+	            fb.getChb_filtersize(), fb.getCkb_sale(), fb.getSld_pricerange_Min(), fb.getSld_pricerange_Max());
+	     
+	     client_flowpane.getChildren().clear();
+	     
+	     populateView(garmentList);
+	     
+	     
 	    
 	}
 
 	@FXML
-	void StartVoice(MouseEvent event) {
-		Utils.PlaySound("SpeechOn.wav");	
+	void startVoice(MouseEvent event) {
+		Utils.playSound("SpeechOn.wav");	
 
 		SpeechController sc = SpeechController.getIstance();
-		Utils.NewWindow("/view/speech/Speech.fxml",sc);
+		Utils.newWindow("/view/speech/Speech.fxml",sc);
 		try {
+			//calling the controller of the speech for starting the voice
 			Controller controller = Controller.getInstance();
 			controller.enableVoiceRecognition();
 		
@@ -140,7 +150,7 @@ public final class ClientController {
 
 	void setup_fxmls(){
 
-		Utils.LoadSidebar(vbox_menu);
+		Utils.loadSidebar(vbox_menu);
 
 		BorderPane borderpane;
 		try {
@@ -154,7 +164,7 @@ public final class ClientController {
 		}  
 	}
 
-	void IsAdmin() {
+	void isAdmin() {
 		if(mode==0){
 			lbl_title.setText("ADMIN MODE (DELETE)");
 		}
@@ -163,21 +173,21 @@ public final class ClientController {
 		}
 	}
 
-	void icon_test(){
+	void populateView(List<Garment> list){
 		client_flowpane.setVgap(20);
 		client_flowpane.setHgap(20);
 
-		for(int i=0;i<40;i++)
+		for(Garment i : list)
 		{
 			ImageView icon1;
-			icon1 = new ImageView(new Image("null.png",true));
+			icon1 = new ImageView(new Image(i.getPhoto(),true));
 			icon1.setCache(true);
 			icon1.setFitHeight(150);
 			icon1.setFitWidth(150);
 			icon1.setPreserveRatio(true);
 			icon1.setSmooth(true);
 
-			Label label = new Label("NOME PRODOTTO\nPREZZO PRODOTTO");
+			Label label = new Label(i.getName()+"\n"+i.getPrice());
 			label.setGraphic(icon1);
 			label.setContentDisplay(ContentDisplay.TOP);
 
@@ -188,8 +198,16 @@ public final class ClientController {
 				public void handle(MouseEvent event) {
 					ItemdetailsController ic = ItemdetailsController.getIstance();
 					if(!Admin){
+						Utils.newWindow("/view/itemdetails/Itemdetails.fxml",ic);
 						ic.setAdmin(false);
-						Utils.NewWindow("/view/itemdetails/Itemdetails.fxml",ic);
+	                    ic.setImg_item(i.getPhoto().toString());
+                        ic.setTxt_name(i.getName());
+                        ic.setTxt_price(String.valueOf(i.getPrice()));
+                        ic.setChb_size(i.getSize());
+                        ic.setChb_brand(i.getBrand());
+                        ic.setChb_type(i.getTypeDress());
+                        ic.setTxt_shelf(String.valueOf(i.getShelfNum()));
+                        ic.setChk_discount(i.getDiscount());
 					}
 
 					if(Admin && mode==0){
@@ -207,7 +225,7 @@ public final class ClientController {
 					if(Admin && mode==1){
 						ic.setAdmin(true);
 						ic.setMode(1);
-						Utils.NewWindow("/view/itemdetails/Itemdetails.fxml",ic);
+						Utils.newWindow("/view/itemdetails/Itemdetails.fxml",ic);
 					}
 				}
 			});

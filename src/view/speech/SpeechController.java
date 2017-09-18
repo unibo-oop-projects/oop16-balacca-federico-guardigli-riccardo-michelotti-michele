@@ -22,11 +22,11 @@ public final class SpeechController {
     }
     
     
-    public void SetOutput(String output){
+    public void setOutput(String output){
     	txt_speech.appendText(output);
     }
     
-    public void ClearOutput(){
+    public void clearOutput(){
     	txt_speech.clear();
     }
 

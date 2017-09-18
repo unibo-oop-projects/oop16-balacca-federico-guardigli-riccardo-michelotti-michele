@@ -2,5 +2,5 @@ package utilities;
 
 public enum Brand {
 
-	ADIDAS, NIKE, ANY;
+	ADIDAS, NIKE, NO_BRAND, ANY;
 }
