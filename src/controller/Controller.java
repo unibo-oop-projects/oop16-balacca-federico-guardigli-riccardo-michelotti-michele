@@ -15,6 +15,7 @@ public interface Controller {
 	
 	
 	
+	public List<Garment> getGarmentList();
 	
 	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax);
 	

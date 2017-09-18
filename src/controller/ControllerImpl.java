@@ -49,6 +49,16 @@ public class ControllerImpl implements Controller{
 	        return istance;
 	    }	  
 
+	    
+	    
+		@Override
+		public List<Garment> getGarmentList() {
+			
+			return shop.getistofGarment();
+			
+		}
+
+	    
 	@Override
 	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax ) {
 		
@@ -79,6 +89,8 @@ public class ControllerImpl implements Controller{
 
 		   return SerializerController.loadShop(shop);
 	}
+
+
 	
 
 	
