@@ -121,9 +121,9 @@ public final class ItemdetailsController {
         if(checkInputs()) {
                 
             if(mode==0) {
-                ci.loadShop().insertNewGarment(txt_name.getText(),Double.parseDouble(txt_price.getText()),chb_brand.getValue(),
+                ci.createNewGarment(txt_name.getText(),Double.parseDouble(txt_price.getText()),chb_brand.getValue(),
                         chk_discount.isSelected(), Integer.parseInt(txt_shelf.getText()),chb_type.getValue(),
-                        txt_url.getText(),chb_size.getValue(),code);
+                        txt_url.getText(),chb_size.getValue());
             }
             if(mode==1) {
                /* ci.modifyGarment(num,txt_name.toString(), Double.parseDouble(txt_price.toString()), chb_brand.getValue(),
