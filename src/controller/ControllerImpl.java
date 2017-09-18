@@ -57,6 +57,15 @@ public class ControllerImpl implements Controller{
 			return shop.getistofGarment();
 			
 		}
+		
+		
+		
+		@Override
+		public void createNewGarment(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String URI, DressSize size) {
+			shop.insertNewGarment(name, price, brand, discount, shelfN, type, URI, size, icc.getCode());
+			this.saveShop();
+		}
+		
 
 	    
 	@Override
@@ -89,6 +98,9 @@ public class ControllerImpl implements Controller{
 
 		   return SerializerController.loadShop(shop);
 	}
+
+
+	
 
 
 	
