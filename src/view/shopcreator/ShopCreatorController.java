@@ -166,7 +166,7 @@ public final class ShopCreatorController {
     		}
     	
    
-    		garmentListView(ci.getShopList());	
+    		garmentListView(ci.getGarmentList());	
     	
 
     }

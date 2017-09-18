@@ -1,4 +1,5 @@
 package view.itemdetails;
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -80,6 +81,8 @@ public final class ItemdetailsController {
     
     private Boolean Admin=false;
     
+    private long code;
+
     private int mode = 0; //0 : add   1 : change
     
     private ControllerImpl ci = ControllerImpl.getIstance();
@@ -114,13 +117,13 @@ public final class ItemdetailsController {
     }
     
     @FXML
-    void sendForm(MouseEvent event) {
+    void sendForm(MouseEvent event) throws NumberFormatException, ClassNotFoundException, IOException {
         if(checkInputs()) {
                 
             if(mode==0) {
-                ci.createGarment(txt_name.getText(),Double.parseDouble(txt_price.getText()),chb_brand.getValue(),
+                ci.loadShop().insertNewGarment(txt_name.getText(),Double.parseDouble(txt_price.getText()),chb_brand.getValue(),
                         chk_discount.isSelected(), Integer.parseInt(txt_shelf.getText()),chb_type.getValue(),
-                        txt_url.getText(),chb_size.getValue());
+                        txt_url.getText(),chb_size.getValue(),code);
             }
             if(mode==1) {
                /* ci.modifyGarment(num,txt_name.toString(), Double.parseDouble(txt_price.toString()), chb_brand.getValue(),
@@ -179,6 +182,10 @@ public final class ItemdetailsController {
              }
          }
          return flag;
+     }
+     
+     public void setCode(long code) {
+         this.code = code;
      }
     
      public void setImg_item(String url) {

@@ -99,7 +99,7 @@ public final class ClientController {
 	}
 
 	@FXML
-	void initialize() {
+	void initialize() throws ClassNotFoundException, IOException {
 		
 		ci.loadShop();
 		
@@ -109,7 +109,7 @@ public final class ClientController {
 		iconmic.setFitWidth(32);
 		btn_voice.setGraphic(iconmic);
 		setup_fxmls();
-	    List<Garment> lol = ci.getShopList();
+		List<Garment> lol = ci.getGarmentList();
 		populateView(lol);
 		if(Admin){
 			isAdmin();
@@ -200,14 +200,15 @@ public final class ClientController {
 					if(!Admin){
 						Utils.newWindow("/view/itemdetails/Itemdetails.fxml",ic);
 						ic.setAdmin(false);
-	                    ic.setImg_item(i.getPhoto().toString());
-                        ic.setTxt_name(i.getName());
-                        ic.setTxt_price(String.valueOf(i.getPrice()));
-                        ic.setChb_size(i.getSize());
-                        ic.setChb_brand(i.getBrand());
-                        ic.setChb_type(i.getTypeDress());
-                        ic.setTxt_shelf(String.valueOf(i.getShelfNum()));
-                        ic.setChk_discount(i.getDiscount());
+                        	                ic.setCode(i.getCodeNum());
+						ic.setImg_item(i.getPhoto().toString());
+                                                ic.setTxt_name(i.getName());
+                                                ic.setTxt_price(String.valueOf(i.getPrice()));
+                                                ic.setChb_size(i.getSize());
+                                                ic.setChb_brand(i.getBrand());
+                                                ic.setChb_type(i.getTypeDress());
+                                                ic.setTxt_shelf(String.valueOf(i.getShelfNum()));
+                                                ic.setChk_discount(i.getDiscount());
 					}
 
 					if(Admin && mode==0){
