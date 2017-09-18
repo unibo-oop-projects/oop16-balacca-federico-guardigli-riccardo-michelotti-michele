@@ -1,5 +1,6 @@
 package controller;
 
+
 import java.io.IOException;
 import java.util.List;
 
@@ -27,7 +28,7 @@ public interface Controller {
 	
 	public List<Shelf> loadShelf() throws ClassNotFoundException, IOException;
 	
-	public void saveShop(Shop shop);
+	public void saveShop();
 	
 	public Shop loadShop() throws ClassNotFoundException, IOException;
 }
