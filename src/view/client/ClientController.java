@@ -101,8 +101,6 @@ public final class ClientController {
 	@FXML
 	void initialize() throws ClassNotFoundException, IOException {
 		
-		ci.loadShop();
-		
 		btn_voice.setText("");
 		ImageView iconmic = new ImageView(new Image("mic.png",true));
 		iconmic.setFitHeight(32);
