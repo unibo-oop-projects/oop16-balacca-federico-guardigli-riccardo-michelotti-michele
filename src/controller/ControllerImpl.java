@@ -35,10 +35,6 @@ public class ControllerImpl implements Controller{
 	private IdCodeCounterImpl icc = IdCodeCounterImpl.getIstance();
 	private ShopImpl shop = ShopImpl.getIstance();	
 	private static ControllerImpl istance=null; //riferimento all' istanza
-	private static final  String SHOP_PATH = "shop.ser";
-	private static final  String SHELF_PATH = "shelf.ser";
-	private static final  String GARMENT_PATH = "garment.ser";
-	private static final  String DIRECTORY = System.getProperties().getProperty("user.home") + "\\ShopAssistant";
 
 
 
@@ -71,38 +67,6 @@ public class ControllerImpl implements Controller{
 			
 	}
 	
-	@Override
-	public void saveGarment() {        
-        try {
-			SerializationUtil.serialize(shop.getistofGarment(), GARMENT_PATH);
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-	}
-	
-	@Override
-	public List<Garment> loadGarments() throws ClassNotFoundException, IOException {
-		 List<Garment> list;	
-		 return  list = (List<Garment>) SerializationUtil.deserialize(GARMENT_PATH);
-	}
-	
-	public void saveShelf() {
-		try {
-			SerializationUtil.serialize(shop.getListofShelfs(), SHELF_PATH);
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-	}
-	
-	public List<Shelf> loadShelf() throws ClassNotFoundException, IOException {
-		List<Shelf> list;
-		return list = (List<Shelf>) SerializationUtil.deserialize(SHELF_PATH);
-	}
-	
-	
 	
 	
 	public void saveShop() {
@@ -116,17 +80,6 @@ public class ControllerImpl implements Controller{
 		   return SerializerController.loadShop(shop);
 	}
 	
-	public static void inizializedDirectory(){
-		File dir = new File(DIRECTORY);
-		dir.mkdir();
-	}
-	
-	public static void stampa(){
-		System.out.println(DIRECTORY);
-	}	
-	
-	public String getDirectory(){	
-		return DIRECTORY;
-	}
+
 	
 }

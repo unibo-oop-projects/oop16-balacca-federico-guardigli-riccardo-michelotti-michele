@@ -18,15 +18,7 @@ public interface Controller {
 	
 	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax);
 	
-	public boolean loginMethod(final String username, final String password);	
-	
-	public void saveGarment();
-	
-	public List<Garment> loadGarments() throws ClassNotFoundException, IOException;
-	
-	public void saveShelf();
-	
-	public List<Shelf> loadShelf() throws ClassNotFoundException, IOException;
+	public boolean loginMethod(final String username, final String password);		
 	
 	public void saveShop();
 	
