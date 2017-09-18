@@ -1,7 +1,9 @@
 package controller;
 
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
@@ -18,6 +20,9 @@ import model.ShopImpl;
 import view.filterbar.FilterBarController;
 import view.itemdetails.ItemdetailsController;
 import model.SerializationUtil;
+import model.Shelf;
+import model.ShelfImpl;
+import model.Shop;
 
 public class ControllerImpl implements Controller{
 
@@ -25,27 +30,22 @@ public class ControllerImpl implements Controller{
 	//private static final  Pane [][]INIT_SHOP = new Pane[10][8]; 
 	//private static final  String SHOP_FILE_NAME = "fileshop.dat";
 	
-	
 	private FilterBarController fbc = FilterBarController.getIstance();
 	//private ItemdetailsController idc = ItemdetailsController.getIstance();
 	private SearchControllerImpl sci = SearchControllerImpl.getIstance();
 	private IdCodeCounterImpl icc = IdCodeCounterImpl.getIstance();
-	private List<Garment> itemViewList;
-	private ShopImpl shop = ShopImpl.getIstance();
-	//FileOutputStream fileShop;
-    
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	 private static ControllerImpl istance=null; //riferimento all' istanza
+	private ShopImpl shop = ShopImpl.getIstance();	
+	private static ControllerImpl istance=null; //riferimento all' istanza
+	private static final  String SHOP_PATH = "shop.ser";
+	private static final  String SHELF_PATH = "shelf.ser";
+	private static final  String GARMENT_PATH = "garment.ser";
+	private static final  String DIRECTORY = System.getProperties().getProperty("user.home") + "\\ShopAssistant";
+	//private FileOutputStream fileGarment;
+	//private FileOutputStream fileShelf;
+	//private FileOutputStream fileShop;
 
-	    private ControllerImpl() {}//costruttore
+
+	    public ControllerImpl() {}//costruttore
 
 	    public static ControllerImpl getIstance() {
 	        synchronized (ControllerImpl.class) {
@@ -54,23 +54,14 @@ public class ControllerImpl implements Controller{
 	            }
 	        }
 	        return istance;
-	    }
-	
-	
-	
-	    
-	public List<Garment> getShopList(){
-		
-		return shop.getGarmentList();
-	}    
-	    
+	    }	  
 
 	@Override
 	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax ) {
 		
-		refresh();
+		//refresh();
 		
-		return sci.search(shop.getGarmentList(), dress, brand, size, onSale, priceMin, priceMax);
+		return sci.search(shop.getistofGarment(), dress, brand, size, onSale, priceMin, priceMax);
 	
 	}
 	
@@ -82,11 +73,100 @@ public class ControllerImpl implements Controller{
   	    return true;	
 			
 	}
+	
+	@Override
+	public void saveGarment() {        
+        try {
+			SerializationUtil.serialize(shop.getistofGarment(), GARMENT_PATH);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+	}
+	
+	@Override
+	public List<Garment> loadGarments() throws ClassNotFoundException, IOException {
+		 List<Garment> list;	
+		 return  list = (List<Garment>) SerializationUtil.deserialize(GARMENT_PATH);
+	}
+	
+	public void saveShelf() {
+		try {
+			SerializationUtil.serialize(shop.getListofShelfs(), SHELF_PATH);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
+	public List<Shelf> loadShelf() throws ClassNotFoundException, IOException {
+		List<Shelf> list;
+		return list = (List<Shelf>) SerializationUtil.deserialize(SHELF_PATH);
+	}
+	
+	public void saveShop(Shop shop) {
+		try {
+			SerializationUtil.serialize(shop, SHOP_PATH);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	   
+	@Override
+	public Shop loadShop() throws ClassNotFoundException, IOException {
+		// TODO Auto-generated method stub
+		if(new File(DIRECTORY + "//" + SHOP_PATH).exists()){
+			  try {
+				   shop = (ShopImpl)SerializationUtil.deserialize(DIRECTORY + "//" + SHOP_PATH);
+			   } catch (ClassNotFoundException e) {
+				   e.printStackTrace();
+			   } catch (IOException e) {
+				e.printStackTrace();
+			   }
+		   } else {	   
+			   shop = new ShopImpl();
+		   }
+		   
+		   return shop;
+	}
+	
+	public static void inizializedDirectory(){
+		File dir = new File(DIRECTORY);
+		dir.mkdir();
+	}
+	
+	public static void stampa(){
+		System.out.println(DIRECTORY);
+	}	
+	
+	public String getDirectory(){	
+		return DIRECTORY;
+	}
+	
+	/*private void createGarmentFile() {
+	    try {
+	      fileGarment = new FileOutputStream(garmentPath);
+	    } catch (IOException e) {
+	      System.out.println("Errore: " + e);
+	      System.exit(1);
+	    }
+	}
+	
+	private void createShelfFile() {
+	    try {
+	      fileShelf = new FileOutputStream(shelfPath);
+	    } catch (IOException e) {
+	      System.out.println("Errore: " + e);
+	      System.exit(1);
+	    }
+	}*/
 
 	
-	public void openItemDetails(int num){
+	/*public void openItemDetails(int num){
 		
-	/*	for(Garment t : shop.getSellList()){
+	for(Garment t : shop.getistofGarment()){
 			
 			if(t == this.itemViewList.get(num)){
 				
@@ -103,72 +183,15 @@ public class ControllerImpl implements Controller{
 			
 			view.utils.Utils.NewWindow( "/view/itemdetails/Itemdetails.fxml",idc);
 			
-		}*/
+		}
 		//this.itemViewList = shop.getSellList().stream().filter(x-> x == this.itemViewList.get(num)).collect(Collectors.toList())
-	
-	}
-
-	@Override
-	public void createGarment(String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
 		
-		System.out.println("oggetti in negozio : " + shop.getGarmentList().size());
-		
-		shop.addToGarmentList(new GarmentImpl(name,price, brand, discount, shelfN, type, URI, size, this.icc.getCode()));
-		
-		
-		SerializerController.saveShop(shop);
-		
-		
-		System.out.println("oggetti in negozio : " + shop.getGarmentList().size());
-		System.out.println(shop.getGarmentList().get(0).getName());
-		System.out.println(shop.getGarmentList().get(0).getPhoto());
-		System.out.println(shop.getGarmentList().get(0).getPrice());
-		System.out.println(shop.getGarmentList().get(0).getShelfNum());
-		System.out.println(shop.getGarmentList().get(0).getBrand());
-		
-	}
-	
-	public void modifyGarment(final int num, String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size){
-		
-		
-		this.itemViewList.get(num).setName(name);
-		this.itemViewList.get(num).setPrice(price);
-		this.itemViewList.get(num).setBrand(brand);
-		this.itemViewList.get(num).setDiscount(discount);
-		this.itemViewList.get(num).setShelfNum(shelfN);
-		this.itemViewList.get(num).setType(type);
-		this.itemViewList.get(num).setPhoto(URI);
-		this.itemViewList.get(num).setSize(size);
-		
-	}
-
-	@Override
-	public void deleteGarment(final int num) {
-		
-		this.shop.DelToGarmentList(num);
-		
-	}
-	
-	
-	
-	public void loadShop(){	
-		
-		shop = SerializerController.loadShop( shop);
-		
-		System.out.println(this.shop.getGarmentList().size());
-		
-	}
-	
-	
-	
-	
-	
 	private List<Garment> refresh(){
 		
 		return this.itemViewList = shop.getGarmentList();
 	} 
 	
-	
+	*/
 		
 	
 	
@@ -177,20 +200,7 @@ public class ControllerImpl implements Controller{
 	
 	
 /*
-	@Override
-	public void loadShop() {
-		
-		try {
-			SerializationUtil.deserialize(SHOP_FILE_NAME);
-		} catch (ClassNotFoundException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-		
-	}
+	
 
 	@Override
 	public void SaveShop() {
@@ -208,14 +218,7 @@ public class ControllerImpl implements Controller{
 	
     
 	
-	private void createFile() {
-		    try {
-		      fileShop = new FileOutputStream(SHOP_FILE_NAME);
-		    } catch (IOException e) {
-		      System.out.println("Errore: " + e);
-		      System.exit(1);
-		    }
-	 } */
+	 */
 		
 }
 

@@ -1,8 +1,11 @@
 package controller;
 
+import java.io.IOException;
 import java.util.List;
 
 import model.Garment;
+import model.Shelf;
+import model.Shop;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
@@ -12,25 +15,19 @@ public interface Controller {
 	
 	
 	
-	List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax);
+	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax);
 	
-	boolean loginMethod(final String username, final String password);
+	public boolean loginMethod(final String username, final String password);	
 	
-    
-	void openItemDetails(int num);	
+	public void saveGarment();
 	
-	void createGarment(final String name, final double price, final Brand brand, final boolean discount, final Integer shelfN, final TypeDress type, final String URI, final DressSize size);
+	public List<Garment> loadGarments() throws ClassNotFoundException, IOException;
 	
-	void modifyGarment(final int num, final String name, final double price, final Brand brand, final boolean discount, 
-			           final Integer shelfN, final TypeDress type, final String URI, final DressSize size);
+	public void saveShelf();
 	
-	void deleteGarment( final int num);
+	public List<Shelf> loadShelf() throws ClassNotFoundException, IOException;
 	
-	/*void loadShop();
+	public void saveShop(Shop shop);
 	
-	void SaveShop();*/
-	
-	
-	
-
+	public Shop loadShop() throws ClassNotFoundException, IOException;
 }
