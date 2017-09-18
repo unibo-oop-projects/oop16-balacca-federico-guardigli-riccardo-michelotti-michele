@@ -12,7 +12,7 @@ public class MailSender {
 	 
 	  // Impostazioni SMTP
 	  Properties props = new Properties();
-	  props.put("mail.smtp.starttls.enable", true); // added this line
+	  props.put("mail.smtp.starttls.enable", true);
 	  props.put("mail.smtp.host", "smtp.gmail.com");
 	  props.put("mail.smtp.user", username);
 	  props.put("mail.smtp.password", password);
@@ -38,7 +38,7 @@ public class MailSender {
 	  }
 	  msg.setRecipients(Message.RecipientType.TO, addressTo);
 	 
-	  // Imposto il subject, il contenuto ed il content type (testo semplice)
+	  // Imposto il subject, il contenuto ed il content type
 	  msg.setSubject(subject);
 	  msg.setContent(message, "text/plain");
 	  
