@@ -54,7 +54,7 @@ public class ControllerImpl implements Controller{
 		@Override
 		public List<Garment> getGarmentList() {
 			
-			return shop.getistofGarment();
+			return this.shop.getistofGarment();
 			
 		}
 		
@@ -73,7 +73,7 @@ public class ControllerImpl implements Controller{
 		
 		//refresh();
 		
-		return sci.search(shop.getistofGarment(), dress, brand, size, onSale, priceMin, priceMax);
+		return sci.search(this.shop.getistofGarment(), dress, brand, size, onSale, priceMin, priceMax);
 	
 	}
 	
@@ -94,9 +94,9 @@ public class ControllerImpl implements Controller{
 	}
 	   
 	@Override
-	public Shop loadShop() throws ClassNotFoundException, IOException {
+	public void loadShop() throws ClassNotFoundException, IOException {
 
-		   return SerializerController.loadShop(shop);
+		   this.shop = SerializerController.loadShop(this.shop);
 	}
 
 

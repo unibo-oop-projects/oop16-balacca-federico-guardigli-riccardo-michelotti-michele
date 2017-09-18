@@ -25,5 +25,5 @@ public interface Controller {
 	
 	public void saveShop();
 	
-	public Shop loadShop() throws ClassNotFoundException, IOException;
+	public void loadShop() throws ClassNotFoundException, IOException;
 }
