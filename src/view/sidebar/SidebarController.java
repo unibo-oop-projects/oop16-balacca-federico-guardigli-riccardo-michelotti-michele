@@ -54,7 +54,6 @@ public class SidebarController {
     
     @FXML
     void openMenu(ActionEvent event) {
-    	cc.setAdmin(false);
     	view.utils.Utils.changeFxml(btn_about,"/view/client/Client.fxml",cc);
     }
 
