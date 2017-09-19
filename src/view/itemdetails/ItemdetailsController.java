@@ -161,7 +161,7 @@ public final class ItemdetailsController {
         		System.out.println("WTF");
         		urlshit=true;
         		img_item.setImage(new Image("null.png"));
-        		Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Wrong url or resource not found!");
+                Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Wrong url or resource not found!");
                 Utils.playSound("error.wav");
     		
     	    }
