@@ -1,12 +1,12 @@
 package speech.controller;
 
-import speech.model.Speech_model;
+import speech.model.SpeechModel;
 
-public interface Speech_controller {
+public interface SpeechController {
 	
 	//it calls the model and enables the recognition
 	void enableVoiceRecognition();
 	
-	void setModel(Speech_model model);
+	void setModel(SpeechModel model);
 
 }

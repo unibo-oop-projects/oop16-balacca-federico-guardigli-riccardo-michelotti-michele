@@ -41,7 +41,7 @@ import com.github.fedy2.weather.data.unit.DegreeUnit;
  * Use of the singleton: it provides a single controller
  */
 
-public class Speech_modelImpl implements Speech_model{	
+public class SpeechModelImpl implements SpeechModel{	
 	
 	/**
 	 * MACRO for the weather forecast
@@ -77,7 +77,7 @@ public class Speech_modelImpl implements Speech_model{
 	
 	private Configuration configuration;
 	private LiveSpeechRecognizer jsgfRecognizer ;
-	private static Speech_modelImpl instance;
+	private static SpeechModelImpl instance;
 	private boolean flag;
 	private ActionEvent event;
 	//private MouseEvent mouse_event;
@@ -104,9 +104,9 @@ public class Speech_modelImpl implements Speech_model{
 	 * @return instance
 	 * @throws IOException
 	 */
-	public static Speech_modelImpl getInstance() throws IOException{
+	public static SpeechModelImpl getInstance() throws IOException{
 		if(instance==null){
-			instance=new Speech_modelImpl();
+			instance=new SpeechModelImpl();
 		}
 		return instance;
 
@@ -116,7 +116,7 @@ public class Speech_modelImpl implements Speech_model{
 	 * private constructor Model(), where all configurations are launched before the start of speechRecognition
 	 * @throws IOException
 	 */
-	private Speech_modelImpl() throws IOException{
+	private SpeechModelImpl() throws IOException{
 		configuration = new Configuration();
 		configuration.setAcousticModelPath(Constants.ACOUSTIC_MODEL);
 		configuration.setDictionaryPath(Constants.DICTIONARY_PATH);

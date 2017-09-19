@@ -1,7 +1,7 @@
 package speech.model;
 
 
-public interface Speech_model {
+public interface SpeechModel {
 	
 	/**
 	 * Start of the recognition, with the view of the principal menu

@@ -28,7 +28,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 import model.Garment;
-import speech.controller.Speech_controllerImpl;
+import speech.controller.SpeechControllerImpl;
 import view.filterbar.FilterBarController;
 import view.itemdetails.ItemdetailsController;
 import view.speech.SpeechController;
@@ -125,7 +125,7 @@ public final class ClientController {
 		Utils.newWindow("/view/speech/Speech.fxml",sc);
 		try {
 			//calling the controller of the speech for starting the voice
-			Speech_controllerImpl controller = Speech_controllerImpl.getInstance();
+			SpeechControllerImpl controller = SpeechControllerImpl.getInstance();
 			controller.enableVoiceRecognition();
 		
 		
