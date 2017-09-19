@@ -21,6 +21,7 @@ public class ShopImpl implements Shop, Serializable{
 	private List<Shelf> list = new ArrayList<>();
 	private List<Garment> garmentList = new ArrayList<>();
 	private static ShopImpl istance=null; //riferimento all' istanza
+	private IdCodeCounterImpl code;
 
 	
 	private ShopImpl() {
@@ -93,6 +94,10 @@ public class ShopImpl implements Shop, Serializable{
 	}
 	public int getPositionY(ShelfImpl s){
 		return s.getPosYShelf();
+	}
+	
+	public IdCodeCounterImpl getCodeCounter() {
+		return this.code;
 	}
 	
 }

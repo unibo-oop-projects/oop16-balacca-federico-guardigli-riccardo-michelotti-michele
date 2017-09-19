@@ -1,32 +1,25 @@
 package model;
 
+import java.io.Serializable;
 
-
-public class IdCodeCounterImpl implements IdCodeCounter {
+public class IdCodeCounterImpl implements IdCodeCounter, Serializable {
 
 	
-	private long codeNum = 0;
+		private long codeNum;
 	
-	 private static IdCodeCounterImpl istance=null; //riferimento all' istanza
-
-	    private IdCodeCounterImpl() {}//costruttore
-
-	    public static IdCodeCounterImpl getIstance() {
-	        synchronized (IdCodeCounterImpl.class) {
-	            if(istance==null){
-	                    istance = new IdCodeCounterImpl();
-	            }
-	        }
-	        return istance;
-	    }
+	    public IdCodeCounterImpl() {
+			// TODO Auto-generated constructor stub
+	    		this.codeNum=0;
+		}
 
 		@Override
-		public long getCode() {
-			
+		public long getCode() {	
+			nextCode();
+			return this.codeNum;		
+		}
+		
+		public void nextCode() {
 			this.codeNum++;
-			
-			return this.codeNum;
-			
 		}
 	
 	    
