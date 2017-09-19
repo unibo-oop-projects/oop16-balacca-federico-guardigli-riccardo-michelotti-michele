@@ -320,6 +320,7 @@ private void garmentListView(List<Garment> list){
 				public void handle(MouseEvent event) {
 					
 					ci.deleteGarmentToShop(elem.getCodeNum());
+					
 				};
 			});
 		

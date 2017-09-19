@@ -55,6 +55,7 @@ public class ControllerImpl implements Controller{
 		@Override
 		public void deleteGarmentToShop(long code) {
 			GarmentMenager.DeleteGarment(code, this.shop);
+			this.saveShop();
 			
 		}
 		
