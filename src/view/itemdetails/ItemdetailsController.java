@@ -137,7 +137,7 @@ public final class ItemdetailsController {
             }
             
             Stage stage = (Stage) btn_form.getScene().getWindow();
-            stage.close();
+            stage.hide();
         }
         else {
             Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Check the inputs!");

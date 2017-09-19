@@ -45,30 +45,11 @@ public final class Utils {
 	public final static void newWindow(String FxmlFile,Object controller){
 		try {
 			
-			if(FxmlFile.contains("Speech")){
-				if(IsSpeechOpen){
-					return;
-				}
-				else{
-					IsSpeechOpen=true;
-					
-				}
-			}
-			
-			if(FxmlFile.contains("Item")){
-				if(IsItemOpen ){
-					return;
-				}
-				else{
-					IsItemOpen=true;
-				}
-			}
-			
-			final FXMLLoader loader = new FXMLLoader();
-		    loader.setController(controller);
-		    loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
-            final Parent root1 = (Parent) loader.load();
             final Stage stage = new Stage();
+            final FXMLLoader loader = new FXMLLoader();
+            loader.setController(controller);
+            loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
+            final Parent root1 = (Parent) loader.load();
             stage.setScene(new Scene(root1));  
             stage.resizableProperty().setValue(Boolean.FALSE);
             stage.show();
@@ -76,20 +57,13 @@ public final class Utils {
             stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
                 public void handle(WindowEvent we) {
                     if(FxmlFile.contains("Speech")){
-                    	//per gestire l'uscita
-                    	Recognizer.State stato=State.DEALLOCATED;
-                    	IsSpeechOpen=false; 
-                    	
-                    	Utils.playSound("SpeechOff.wav");
-                    	
-                    }
-                    
-                    if(FxmlFile.contains("Item")){
-                    	IsItemOpen=false;
+                        //per gestire l'uscita
+                        Recognizer.State stato=State.DEALLOCATED;
+                        Utils.playSound("SpeechOff.wav");   
                     }
                 }
-            });        
-		} catch (IOException e) {
+            }); 
+            } catch (IOException e) {
 			e.printStackTrace();
 		}
 	}
