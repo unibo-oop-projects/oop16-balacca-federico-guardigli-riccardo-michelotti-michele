@@ -1,20 +1,12 @@
 package model;
 
-import java.io.File;
-import java.nio.file.*;
-import java.io.IOException;
 import java.io.Serializable;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
-import java.util.Map;
 
-import javafx.scene.layout.Pane;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
-import view.shopcreator.MyPane;
-import view.shopcreator.ShopCreatorController;
 
 public class ShopImpl implements Shop, Serializable{
 		

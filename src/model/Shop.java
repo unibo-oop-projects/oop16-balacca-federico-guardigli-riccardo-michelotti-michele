@@ -6,7 +6,6 @@ import java.util.List;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
-import view.shopcreator.MyPane;
 
 public interface Shop {
 	
