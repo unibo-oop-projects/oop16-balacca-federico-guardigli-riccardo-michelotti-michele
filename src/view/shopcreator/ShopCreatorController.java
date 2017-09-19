@@ -198,8 +198,21 @@ public final class ShopCreatorController {
 				public void handle(MouseEvent event) {
 					
 					ci.deleteGarmentToShop(elem.getCodeNum());
-					//flp_list.getChildren().clear();
-					//initialize();
+					
+				};
+				
+			});
+			
+			buttonModify.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
+				
+				@Override
+				public void handle(MouseEvent event) {
+					
+					ItemdetailsController itc = ItemdetailsController.getIstance();
+			    	
+			    	itc.setAdmin(true);
+			    	itc.setMode(1);
+			    	view.utils.Utils.newWindow( "/view/itemdetails/Itemdetails.fxml",itc);
 					
 				};
 				

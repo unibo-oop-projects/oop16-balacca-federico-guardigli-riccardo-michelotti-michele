@@ -69,6 +69,12 @@ public class ControllerImpl implements Controller{
 		}
 		
 		
+		public void modifyGarmentToshop(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String uri, DressSize size, long code){
+			
+			shop.modifyGarment(GarmentManager.searchGarmentToShop(code, shop), name, price, brand, discount, shelfN, type, uri, size);
+		}
+		
+		
 
 	    
 	@Override
