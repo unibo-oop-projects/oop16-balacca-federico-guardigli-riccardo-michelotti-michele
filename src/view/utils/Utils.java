@@ -18,7 +18,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.media.AudioClip;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
-import speech.model.Speech_model;
+import speech.model.Speech_modelImpl;
 
 public final class Utils {
     

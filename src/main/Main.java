@@ -11,7 +11,9 @@ import javafx.event.EventHandler;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import speech.controller.Speech_controller;
+import speech.controller.Speech_controllerImpl;
 import speech.model.Speech_model;
+import speech.model.Speech_modelImpl;
 import view.client.ClientController;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -28,8 +30,8 @@ public class Main extends Application {
 			new Thread(new Runnable() {
 			     public void run() {
 						try {
-							final Speech_model model = Speech_model.getInstance();
-							final Speech_controller controller= Speech_controller.getInstance();
+							final Speech_model model = Speech_modelImpl.getInstance();
+							final Speech_controller controller= Speech_controllerImpl.getInstance();
 							controller.setModel(model);
 						} catch (IOException e) {
 							// TODO Auto-generated catch block
