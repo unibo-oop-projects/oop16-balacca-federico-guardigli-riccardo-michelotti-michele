@@ -261,7 +261,7 @@ public class Speech_modelImpl implements Speech_model{
 
 	/**
 	 * method for viewing a shop window with no brand clothes or discounts
-	 * @param recognizer
+	 * 
 	 * @return void
 	 */
 	public void recognizeDiscount() {
