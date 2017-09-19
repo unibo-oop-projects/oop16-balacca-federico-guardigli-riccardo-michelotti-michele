@@ -75,10 +75,6 @@ public final class ClientController {
 
 	@FXML
 	private JFXButton btn_voice;
-
-	private Boolean Admin=false;
-
-	private int mode=0; // 0=delete 1=modify
 	
 	List<Garment> garmentList;
 	
@@ -109,9 +105,6 @@ public final class ClientController {
 		setup_fxmls();
 		List<Garment> lol = ci.getGarmentList();
 		populateView(lol);
-		if(Admin){
-			isAdmin();
-		}
 	}
 
 	@FXML
@@ -122,9 +115,6 @@ public final class ClientController {
 	     client_flowpane.getChildren().clear();
 	     
 	     populateView(garmentList);
-	     
-	     
-	    
 	}
 
 	@FXML
@@ -162,15 +152,6 @@ public final class ClientController {
 		}  
 	}
 
-	void isAdmin() {
-		if(mode==0){
-			lbl_title.setText("ADMIN MODE (DELETE)");
-		}
-		if(mode==1){
-			lbl_title.setText("ADMIN MODE (MODIFY)");
-		}
-	}
-
 	void populateView(List<Garment> list){
 		client_flowpane.setVgap(20);
 		client_flowpane.setHgap(20);
@@ -195,49 +176,20 @@ public final class ClientController {
 				@Override
 				public void handle(MouseEvent event) {
 					ItemdetailsController ic = ItemdetailsController.getIstance();
-					if(!Admin){
-						Utils.newWindow("/view/itemdetails/Itemdetails.fxml",ic);
-						ic.setAdmin(false);
-                        	                ic.setCode(i.getCodeNum());
-						ic.setImg_item(i.getPhoto().toString());
-                                                ic.setTxt_name(i.getName());
-                                                ic.setTxt_price(String.valueOf(i.getPrice()));
-                                                ic.setChb_size(i.getSize());
-                                                ic.setChb_brand(i.getBrand());
-                                                ic.setChb_type(i.getTypeDress());
-                                                ic.setTxt_shelf(String.valueOf(i.getShelfNum()));
-                                                ic.setChk_discount(i.getDiscount());
-					}
-
-					if(Admin && mode==0){
-						Alert alert = new Alert(AlertType.CONFIRMATION);
-						alert.setTitle("DELETE ITEM");
-						alert.setHeaderText("You are about to delete NOME PRODOTTO");
-						alert.setContentText("Are you ok with this?");
-
-						Optional<ButtonType> result = alert.showAndWait();
-						if (result.get() == ButtonType.OK){
-							//delete
-						}
-					}
-
-					if(Admin && mode==1){
-						ic.setAdmin(true);
-						ic.setMode(1);
-						Utils.newWindow("/view/itemdetails/Itemdetails.fxml",ic);
+    			    ic.setAdmin(false);
+    				Utils.newWindow("/view/itemdetails/Itemdetails.fxml",ic);
+    				ic.setCode(i.getCodeNum());
+    				ic.setImg_item(i.getPhoto().toString());
+                    ic.setTxt_name(i.getName());
+                    ic.setTxt_price(String.valueOf(i.getPrice()));
+                    ic.setChb_size(i.getSize());
+                    ic.setChb_brand(i.getBrand());
+                    ic.setChb_type(i.getTypeDress());
+                    ic.setTxt_shelf(String.valueOf(i.getShelfNum()));
+                    ic.setChk_discount(i.getDiscount());
 					}
 				}
-			});
+			);
 		}
 	}
-
-	public void setMode(int mode) {
-		this.mode = mode;
-	}
-
-
-	public void setAdmin(Boolean admin) {
-		Admin = admin;
-	}
-
 }

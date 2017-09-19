@@ -23,10 +23,7 @@ import speech.model.Speech_model;
 public final class Utils {
     
     private Utils() {}
-	
-	private static boolean IsSpeechOpen = false;
-	private static boolean IsItemOpen = false;
-	
+    
 	public final static void changeFxml(Node node,String FxmlFile,Object controller){
 		try {
 		    final Stage stage=(Stage) node.getScene().getWindow();
