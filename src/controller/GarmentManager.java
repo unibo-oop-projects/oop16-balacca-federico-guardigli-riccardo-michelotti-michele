@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.Collection;
+import java.util.Iterator;
 import java.util.List;
 
 import model.Garment;
@@ -26,16 +28,23 @@ public class GarmentManager {
 	
 	static void DeleteGarment(long code, ShopImpl shop){
 		
-		for(Garment garment : shop.getistofGarment()){
+		for (Iterator<Garment> iterator = shop.getistofGarment().iterator(); iterator.hasNext(); ) {
+		    Garment garment = iterator.next();
+		    if (garment.getCodeNum() == code) {
+		        iterator.remove();
+		    }
+		
+		/*for(Garment garment : shop.getistofGarment()){
 			
 			if(garment.getCodeNum() == code){
 				
 				shop.deleteGarment(shop.getistofGarment().indexOf(garment));
 				
 			}
-		}	
-	}
+		}	*/
 	
+		}
+	}
 	
 
 }
