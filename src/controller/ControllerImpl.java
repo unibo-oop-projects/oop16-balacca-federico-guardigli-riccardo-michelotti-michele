@@ -4,6 +4,7 @@ package controller;
 import java.io.IOException;
 import java.util.List;
 import model.Garment;
+import model.Login;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
@@ -49,7 +50,7 @@ public class ControllerImpl implements Controller{
 		@Override
 		public void createNewGarment(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String uri, DressSize size) {
 			
-			GarmentMenager.addGarmentToShop(name, price, brand, discount, shelfN, type, uri, size, this.shop);
+			GarmentManager.addGarmentToShop(name, price, brand, discount, shelfN, type, uri, size, this.shop);
 			this.saveShop();
 			ShopCreatorController shopCreator = ShopCreatorController.getIstance();
 			shopCreator.garmentListView(shop.getistofGarment());
@@ -58,7 +59,7 @@ public class ControllerImpl implements Controller{
 		
 		@Override
 		public void deleteGarmentToShop(long code) {
-			GarmentMenager.DeleteGarment(code, this.shop);
+			GarmentManager.DeleteGarment(code, this.shop);
 			this.saveShop();
 			ShopCreatorController shopCreator = ShopCreatorController.getIstance();
 		    
@@ -84,7 +85,8 @@ public class ControllerImpl implements Controller{
 	@Override
 	public boolean loginMethod(String username, String password) {
 		
-  	    return true;	
+		Login login = Login.getIstance();
+  	    return login.match(username, password);	
 			
 	}
 	
@@ -101,13 +103,4 @@ public class ControllerImpl implements Controller{
 		   this.shop = SerializerController.loadShop(this.shop);
 	}
 
-
-
-
-	
-
-
-	
-
-	
 }
