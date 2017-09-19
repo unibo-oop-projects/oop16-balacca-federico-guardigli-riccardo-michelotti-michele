@@ -149,16 +149,20 @@ public final class ItemdetailsController {
     	try{
     	    URL u = new URL(txt_url.getText());
     	    HttpURLConnection huc =  (HttpURLConnection)  u.openConnection(); 
-    	    huc.setRequestMethod("GET");
+    	    huc.setRequestMethod("HEAD");
     	    huc.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows; U; Windows NT 6.0; en-US; rv:1.9.1.2) Gecko/20090729 Firefox/3.5.2 (.NET CLR 3.5.30729)");
     	    huc.connect();
     	    
-    	    System.out.println(huc.getResponseCode());
+    	    System.out.println(huc.getResponseCode()+ huc.getHeaderField("Content-Type"));
     	    
-    	    if(huc.getResponseCode()==404 || huc.getResponseCode()==403 || huc.getResponseCode()==500)
+    	    if(huc.getResponseCode()==404 || huc.getResponseCode()==403 
+    	            || huc.getResponseCode()==500 || (!huc.getHeaderField("Content-Type").contains("image")) )
     	    {
-    		System.out.println("WTF");
-    		urlshit=true;
+        		System.out.println("WTF");
+        		urlshit=true;
+        		img_item.setImage(new Image("null.png"));
+        		Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Wrong url or resource not found!");
+                Utils.playSound("error.wav");
     		
     	    }
     	    else {
