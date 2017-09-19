@@ -22,7 +22,19 @@ public class GarmentManager {
 	
 	
 	
-	void modifyGarmentToShop(){}
+	static int searchGarmentToShop(long code, ShopImpl shop){
+		
+		for(Garment garment : shop.getistofGarment()){ 
+		    
+		    if (garment.getCodeNum() == code) {
+		    	
+		        return shop.getistofGarment().indexOf(garment);
+		    }
+		}
+		
+		return 0;
+		
+	}
 	
 	
 	
