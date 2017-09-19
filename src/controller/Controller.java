@@ -19,6 +19,9 @@ public interface Controller {
 	
 	public void createNewGarment(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type, String URI, DressSize size);
 	
+	
+	public void deleteGarmentToShop(long code);
+	
 	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax);
 	
 	public boolean loginMethod(final String username, final String password);		

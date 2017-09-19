@@ -1,35 +1,20 @@
 package controller;
 
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
-
-import javafx.scene.layout.Pane;
 import model.Garment;
-import model.GarmentImpl;
-import model.IdCodeCounterImpl;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
-import utilities.SearchImpl;
 import model.ShopImpl;
-import view.filterbar.FilterBarController;
-import view.itemdetails.ItemdetailsController;
-import model.SerializationUtil;
-import model.Shelf;
-import model.ShelfImpl;
-import model.Shop;
+
 
 public class ControllerImpl implements Controller{
 
 
 	
-	private FilterBarController fbc = FilterBarController.getIstance();
+	
 	
 	private SearchControllerImpl sci = SearchControllerImpl.getIstance();
 	private ShopImpl shop = ShopImpl.getIstance();	
@@ -60,10 +45,19 @@ public class ControllerImpl implements Controller{
 		
 		
 		@Override
-		public void createNewGarment(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String URI, DressSize size) {
-			shop.insertNewGarment(name, price, brand, discount, shelfN, type, URI, size, shop.getCodeCounter().getCode());
+		public void createNewGarment(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String uri, DressSize size) {
+			
+			GarmentMenager.addGarmentToShop(name, price, brand, discount, shelfN, type, uri, size, this.shop);
 			this.saveShop();
+			
 		}
+		
+		@Override
+		public void deleteGarmentToShop(long code) {
+			GarmentMenager.DeleteGarment(code, this.shop);
+			
+		}
+		
 		
 
 	    
@@ -97,6 +91,8 @@ public class ControllerImpl implements Controller{
 
 		   this.shop = SerializerController.loadShop(this.shop);
 	}
+
+
 
 
 	

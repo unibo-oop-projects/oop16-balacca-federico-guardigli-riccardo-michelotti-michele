@@ -319,7 +319,7 @@ private void garmentListView(List<Garment> list){
 				@Override
 				public void handle(MouseEvent event) {
 					
-					System.out.println(elem.getCodeNum());
+					ci.deleteGarmentToShop(elem.getCodeNum());
 				};
 			});
 		
