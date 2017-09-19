@@ -32,7 +32,6 @@ public class ControllerImpl implements Controller{
 	private FilterBarController fbc = FilterBarController.getIstance();
 	
 	private SearchControllerImpl sci = SearchControllerImpl.getIstance();
-	private IdCodeCounterImpl icc = IdCodeCounterImpl.getIstance();
 	private ShopImpl shop = ShopImpl.getIstance();	
 	private static ControllerImpl istance=null; //riferimento all' istanza
 
@@ -62,7 +61,7 @@ public class ControllerImpl implements Controller{
 		
 		@Override
 		public void createNewGarment(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String URI, DressSize size) {
-			shop.insertNewGarment(name, price, brand, discount, shelfN, type, URI, size, icc.getCode());
+			shop.insertNewGarment(name, price, brand, discount, shelfN, type, URI, size, shop.getCodeCounter().getCode());
 			this.saveShop();
 		}
 		
