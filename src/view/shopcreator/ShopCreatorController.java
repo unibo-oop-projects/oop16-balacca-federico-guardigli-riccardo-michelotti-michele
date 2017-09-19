@@ -172,6 +172,66 @@ public final class ShopCreatorController {
     	
 
     }
+    
+    
+    public void garmentListView(List<Garment> list){
+    	
+    	clearFlb_list();
+		
+		VBox vBox = new VBox();
+		
+		vBox.setAlignment(Pos.TOP_LEFT);
+
+		
+		for(Garment elem : list){
+					
+			BorderPane borderPane = new BorderPane();
+			HBox hBox = new HBox();
+			List<JFXButton> deletebutton = new ArrayList<>();
+			JFXButton buttonModify = new JFXButton("Modify");
+			JFXButton buttonDelete = new JFXButton("Delete");
+			deletebutton.add(new JFXButton("Delete"));
+			
+			buttonDelete.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
+				
+				@Override
+				public void handle(MouseEvent event) {
+					
+					ci.deleteGarmentToShop(elem.getCodeNum());
+					//flp_list.getChildren().clear();
+					//initialize();
+					
+				};
+				
+			});
+		
+			
+			ImageView image;
+			image = new ImageView(new Image(elem.getPhoto(),true));
+			image.setCache(true);
+			image.setFitHeight(150);
+			image.setFitWidth(150);
+			image.setPreserveRatio(true);
+			image.setSmooth(true);
+
+			Label label = new Label(elem.getName());
+			label.setGraphic(image);
+			label.setContentDisplay(ContentDisplay.BOTTOM);
+			
+			
+			borderPane.setCenter(label);
+			
+			
+			borderPane.setBottom(hBox);
+			hBox.getChildren().add(buttonModify);
+			hBox.getChildren().add(buttonDelete);
+			vBox.getChildren().add(borderPane);
+			//vBox.getChildren().add(hBox);
+			this.flp_list.getChildren().add(borderPane);		
+	
+		}
+	}
+
 
     @FXML
     public void activeEditor(MouseEvent event) {
@@ -274,6 +334,11 @@ public final class ShopCreatorController {
     }
     
     
+    private void clearFlb_list(){
+    	
+    	this.flp_list.getChildren().clear();
+    }
+    
     private void setCoord(){
     	
     	this.x = Integer.parseInt(this.txt_xcoord.getText())-1;
@@ -287,80 +352,4 @@ public final class ShopCreatorController {
     	
     }
     
-private void garmentListView(List<Garment> list){
-	
-		
-		
-		
-		
-		
-		VBox vBox = new VBox();
-		
-		vBox.setAlignment(Pos.TOP_LEFT);
-
-		
-		
-		
-		
-		
-		
-		for(Garment elem : list){
-			
-			
-			BorderPane borderPane = new BorderPane();
-			HBox hBox = new HBox();
-			List<JFXButton> deletebutton = new ArrayList<>();
-			JFXButton buttonModify = new JFXButton("Modify");
-			JFXButton buttonDelete = new JFXButton("Delete");
-			deletebutton.add(new JFXButton("Delete"));
-			
-			buttonDelete.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
-				
-				@Override
-				public void handle(MouseEvent event) {
-					
-					ci.deleteGarmentToShop(elem.getCodeNum());
-					
-				};
-			});
-		
-			
-			
-			
-			
-			
-			ImageView image;
-			image = new ImageView(new Image(elem.getPhoto(),true));
-			image.setCache(true);
-			image.setFitHeight(150);
-			image.setFitWidth(150);
-			image.setPreserveRatio(true);
-			image.setSmooth(true);
-
-			Label label = new Label(elem.getName());
-			label.setGraphic(image);
-			label.setContentDisplay(ContentDisplay.BOTTOM);
-			
-			
-			borderPane.setCenter(label);
-			
-			
-			borderPane.setBottom(hBox);
-			hBox.getChildren().add(buttonModify);
-			hBox.getChildren().add(buttonDelete);
-			vBox.getChildren().add(borderPane);
-			//vBox.getChildren().add(hBox);
-			this.flp_list.getChildren().add(borderPane);
-			
-		//	borderPane.setAlignment(label, Pos.TOP_LEFT);
-	    //	borderPane.setAlignment(hBox, Pos.TOP_LEFT);
-			
-			
-			
-			
-			
-			
-			
-		}
-	}
 }

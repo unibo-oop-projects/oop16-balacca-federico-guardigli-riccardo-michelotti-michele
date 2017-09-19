@@ -7,6 +7,7 @@ import model.Garment;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
+import view.shopcreator.ShopCreatorController;
 import model.ShopImpl;
 
 
@@ -18,6 +19,7 @@ public class ControllerImpl implements Controller{
 	
 	private SearchControllerImpl sci = SearchControllerImpl.getIstance();
 	private ShopImpl shop = ShopImpl.getIstance();	
+	
 	private static ControllerImpl istance=null; //riferimento all' istanza
 
 
@@ -49,6 +51,8 @@ public class ControllerImpl implements Controller{
 			
 			GarmentMenager.addGarmentToShop(name, price, brand, discount, shelfN, type, uri, size, this.shop);
 			this.saveShop();
+			ShopCreatorController shopCreator = ShopCreatorController.getIstance();
+			shopCreator.garmentListView(shop.getistofGarment());
 			
 		}
 		
@@ -56,6 +60,10 @@ public class ControllerImpl implements Controller{
 		public void deleteGarmentToShop(long code) {
 			GarmentMenager.DeleteGarment(code, this.shop);
 			this.saveShop();
+			ShopCreatorController shopCreator = ShopCreatorController.getIstance();
+		    
+			shopCreator.garmentListView(shop.getistofGarment());
+			
 			
 		}
 		
