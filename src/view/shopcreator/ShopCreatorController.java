@@ -1,5 +1,6 @@
 package view.shopcreator;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -8,6 +9,7 @@ import com.jfoenix.controls.JFXToggleButton;
 
 import controller.ControllerImpl;
 import controller.SerializerController;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.ChoiceBox;
@@ -307,8 +309,24 @@ private void garmentListView(List<Garment> list){
 			
 			BorderPane borderPane = new BorderPane();
 			HBox hBox = new HBox();
+			List<JFXButton> deletebutton = new ArrayList<>();
 			JFXButton buttonModify = new JFXButton("Modify");
 			JFXButton buttonDelete = new JFXButton("Delete");
+			deletebutton.add(new JFXButton("Delete"));
+			
+			buttonDelete.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
+				
+				@Override
+				public void handle(MouseEvent event) {
+					
+					System.out.println(elem.getCodeNum());
+				};
+			});
+		
+			
+			
+			
+			
 			
 			ImageView image;
 			image = new ImageView(new Image(elem.getPhoto(),true));
@@ -333,8 +351,10 @@ private void garmentListView(List<Garment> list){
 			//vBox.getChildren().add(hBox);
 			this.flp_list.getChildren().add(borderPane);
 			
-			borderPane.setAlignment(label, Pos.TOP_LEFT);
-			borderPane.setAlignment(hBox, Pos.TOP_LEFT);
+		//	borderPane.setAlignment(label, Pos.TOP_LEFT);
+	    //	borderPane.setAlignment(hBox, Pos.TOP_LEFT);
+			
+			
 			
 			
 			
