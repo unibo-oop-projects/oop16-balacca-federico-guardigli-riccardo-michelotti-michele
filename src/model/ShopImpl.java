@@ -17,7 +17,7 @@ public class ShopImpl implements Shop, Serializable{
 
 	
 	private ShopImpl() {
-	
+		code=new IdCodeCounterImpl();
 	}
 	
 
