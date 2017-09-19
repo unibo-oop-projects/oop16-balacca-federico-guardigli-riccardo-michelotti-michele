@@ -10,14 +10,14 @@ import speech.model.SpeechModel;
  *
  */
 //controller with pattern SINGLETON
-public class SpeechControllerImpl implements SpeechController {
+public class Speech_ControllerImpl implements Speech_Controller {
 	//enable the voice recognition
 	public void enableVoiceRecognition(){
 		model.startRecognition();
 	}
-	private static SpeechControllerImpl instance;
+	private static Speech_ControllerImpl instance;
 	private SpeechModel model;
-	private SpeechControllerImpl() throws IOException{
+	private Speech_ControllerImpl() throws IOException{
 
 	}
 	/**
@@ -25,9 +25,9 @@ public class SpeechControllerImpl implements SpeechController {
 	 * @return instance
 	 * @throws IOException
 	 */
-	public static SpeechControllerImpl getInstance()  throws IOException{
+	public static Speech_ControllerImpl getInstance()  throws IOException{
 		if(instance==null){
-			instance=new SpeechControllerImpl();
+			instance=new Speech_ControllerImpl();
 		}
 		return instance;
 	}

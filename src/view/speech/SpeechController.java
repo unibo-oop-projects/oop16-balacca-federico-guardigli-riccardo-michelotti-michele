@@ -29,5 +29,4 @@ public final class SpeechController {
     public void clearOutput(){
     	txt_speech.clear();
     }
-
 }
