@@ -2,8 +2,8 @@ package model;
 
 public class Login {
 	
-	private static final String adminUsr = "admin";
-	private static final String adminPwd = "password";
+	private final String ADMINUSR = "admin";
+	private final String ADMINPWD = "password";
 	private static Login istance=null;
 	
 	private Login() {
@@ -20,7 +20,7 @@ public class Login {
     }
 	
 	public boolean match(String usr, String pwd) {
-		if(this.adminUsr==usr && this.adminPwd==pwd) {
+		if(this.ADMINUSR==usr && this.ADMINPWD==pwd) {
 			return true;
 		}
 		return false;

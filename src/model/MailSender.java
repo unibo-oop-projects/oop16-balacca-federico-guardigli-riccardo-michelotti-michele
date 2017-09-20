@@ -10,7 +10,6 @@ public class MailSender {
 	{
 	  boolean debug = false;
 	 
-	  // Impostazioni SMTP
 	  Properties props = new Properties();
 	  props.put("mail.smtp.starttls.enable", true);
 	  props.put("mail.smtp.host", "smtp.gmail.com");
@@ -19,18 +18,15 @@ public class MailSender {
 	  props.put("mail.smtp.port", "587");
 	  props.put("mail.smtp.auth", true);
 	  
-	  // istanzio un oggetto Session
+
 	  Session session = Session.getDefaultInstance(props, null);
 	  session.setDebug(debug);
 	 
-	  // creo l'oggetto Message partendo da Session
 	  Message msg = new MimeMessage(session);
 	 
-	  // Definisco mittente
 	  InternetAddress addressFrom = new InternetAddress(from);
 	  msg.setFrom(addressFrom);
 	 
-	  // Destinatari
 	  InternetAddress[] addressTo = new InternetAddress[recipients.length]; 
 	  for (int i = 0; i < recipients.length; i++)
 	  {
@@ -38,11 +34,9 @@ public class MailSender {
 	  }
 	  msg.setRecipients(Message.RecipientType.TO, addressTo);
 	 
-	  // Imposto il subject, il contenuto ed il content type
 	  msg.setSubject(subject);
 	  msg.setContent(message, "text/plain");
 	  
-	  // Spedisco
 	  Transport.send(msg);
 	}
 
