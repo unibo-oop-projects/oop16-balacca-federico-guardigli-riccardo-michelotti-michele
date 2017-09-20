@@ -10,6 +10,8 @@ import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXTextField;
 
 import controller.ControllerImpl;
+import controller.MapControllerImpl;
+import controller.SerializerController;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -24,11 +26,15 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import model.ShopImpl;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
+import view.shopcreator.ShopMapImpl;
 import view.utils.Utils;
 
 public final class ItemdetailsController {
@@ -50,6 +56,9 @@ public final class ItemdetailsController {
     
     @FXML
     private Label lbl_url;
+    
+    @FXML
+    private GridPane grd_shop;
 
     @FXML
     private JFXTextField txt_url;
@@ -91,7 +100,14 @@ public final class ItemdetailsController {
     
     private ControllerImpl ci = ControllerImpl.getIstance();
     
+    ShopMapImpl map = ShopMapImpl.getIstance();
+    ShopImpl shop = ShopImpl.getIstance();
+    MapControllerImpl manager = MapControllerImpl.getIstance();
+    Pane[][] gridPane = new Pane[10][8];
+    
+    
 	private static ItemdetailsController istance=null; //riferimento all' istanza
+	
 
     private ItemdetailsController() {}//costruttore
 
@@ -106,6 +122,9 @@ public final class ItemdetailsController {
 
     @FXML
     void initialize() {
+    	
+    	this.map = SerializerController.loadShopMap(map);
+    	manager.loadMap(this.gridPane, this.grd_shop,this.map);
     	if(Admin) {
     		isAdmin();
     	}

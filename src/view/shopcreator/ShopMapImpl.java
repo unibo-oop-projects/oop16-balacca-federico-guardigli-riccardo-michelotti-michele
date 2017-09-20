@@ -6,6 +6,10 @@ import utilities.ShopElement;
 
 public class ShopMapImpl implements ShopMap, Serializable {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	double[][] agleMap;
 	ShopElement[][] map;
 	private static ShopMapImpl istance=null;
