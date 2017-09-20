@@ -54,4 +54,9 @@ public  class SearchImpl {
 		return list.stream().filter(x -> x.getPrice() >= min).filter(x-> x.getPrice() <= max).collect(Collectors.toList());
 	}
 
+	public static List<Garment> searchByShelf(final List<Garment> list, final int num){
+		
+		return list.stream().filter(x-> x.getShelfNum() == num).collect(Collectors.toList());
+		
+	}
 }

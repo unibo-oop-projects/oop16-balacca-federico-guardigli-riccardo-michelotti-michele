@@ -122,7 +122,7 @@
                   </Label>
                   <HBox prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <ChoiceBox prefWidth="150.0">
+                        <ChoiceBox fx:id="chb_shelfs" prefWidth="150.0">
                            <HBox.margin>
                               <Insets left="10.0" />
                            </HBox.margin>

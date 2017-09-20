@@ -8,6 +8,7 @@ import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXToggleButton;
 
 import controller.ControllerImpl;
+import controller.MapManager;
 import controller.SerializerController;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -26,6 +27,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import model.Garment;
+import model.ShopImpl;
 import view.itemdetails.ItemdetailsController;
 import view.utils.Utils;
 import utilities.ShopElement;
@@ -46,6 +48,10 @@ public final class ShopCreatorController {
 
     @FXML
     private JFXButton btn_saveshop;
+    
+
+    @FXML
+    private ChoiceBox<String> chb_shelfs;
 
     @FXML
     private FlowPane flp_list;
@@ -79,6 +85,8 @@ public final class ShopCreatorController {
     
     ShopMapImpl map = ShopMapImpl.getIstance();
     ControllerImpl ci = ControllerImpl.getIstance();
+    ShopImpl shop = ShopImpl.getIstance();
+    MapManager manager = MapManager.getIstance();
     
     private int x;
     private int y;
@@ -104,79 +112,10 @@ public final class ShopCreatorController {
     	
     	Utils.loadSidebar(vbox_menu);
     	this.csb_element.getItems().addAll(ShopElement.values());
-    	
-    	map = SerializerController.loadShopMap(map);
-    	System.out.println(map);
-    		
-    		
-    		for(int i = 0; i < 10; i++ ){
-    			for(int j = 0; j < 8; j++){
-            	
-        		    Pane pane = new Pane();
-        		    
-    				switch(map.getElementFromMap(i, j) ){
-    				
-    				case  SHELF:
-    					
-    					this.grd_shop.add(pane, i, j);
-    					this.gridPane[i][j] = pane;
-    					this.gridPane[i][j].getChildren().add(new ImageView(new Image("shelf.png")));
-    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
-    					this.gridPane[i][j].setVisible(true);
-    					break;
-    					
-    				case YOU_ARE_HERE:
-    					
-    					this.grd_shop.add(pane, i, j);
-    					this.gridPane[i][j] = pane;
-    					this.gridPane[i][j].getChildren().add(new ImageView(new Image("URHere.png")));
-    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
-    					this.gridPane[i][j].setVisible(true);
-    					break;
-    					
-    				case DOOR:
-    					
-    					this.grd_shop.add(pane, i, j);
-    					this.gridPane[i][j] = pane;
-    					this.gridPane[i][j].getChildren().add(new ImageView(new Image("door.png")));
-    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
-    					this.gridPane[i][j].setVisible(true);
-    					break;
-    					
-    				case PC:
-    					
-    					this.grd_shop.add(pane, i, j);
-    					this.gridPane[i][j] = pane;
-    					this.gridPane[i][j].getChildren().add(new ImageView(new Image("pc.png")));
-    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
-    					this.gridPane[i][j].setVisible(true);
-    					break;
-    					
-    				case CASH:
-    				
-    					this.grd_shop.add(pane, i, j);
-    					this.gridPane[i][j] = pane;
-    					this.gridPane[i][j].getChildren().add(new ImageView(new Image("casse_pagamenti_2.jpg")));
-    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
-    					this.gridPane[i][j].setVisible(true);
-    					break;
-    				
-    				default:
-    					
-    					this.grd_shop.add(pane, i, j);
-    					this.gridPane[i][j] = pane;
-    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
-    					this.gridPane[i][j].setVisible(false);
-    					
-    				}
-    				
-    					
-    				
-    			}
-    		}
-    	
-   
-    		garmentListView(ci.getGarmentList());	
+    	chbSHelfSet();
+    	deserializeMap();
+    	manager.loadMap(gridPane, grd_shop, map);    	   
+    	garmentListView(ci.getGarmentList());	
     	
 
     }
@@ -268,19 +207,23 @@ public final class ShopCreatorController {
 
     }
     
+    
+    public void deserializeMap(){
+    	
+    	this.map = SerializerController.loadShopMap(map);
+    }
+    
     @FXML
     public void saveMapShop(MouseEvent event) {
-            
-    	
+                	
     	SerializerController.saveShopMap(map);
-    	System.out.println(map);
+    	
     }
 
     @FXML
     public void insertGarment(MouseEvent event) {
 
     	ItemdetailsController itc = ItemdetailsController.getIstance();
-    	
     	itc.setAdmin(true);
     	itc.setMode(0);
     	view.utils.Utils.newWindow( "/view/itemdetails/Itemdetails.fxml",itc);
@@ -291,40 +234,8 @@ public final class ShopCreatorController {
     @FXML
     public void insertElement(MouseEvent event) {
     	
-        
     	setCoord();
-    	this.gridPane[x][y].getChildren().clear();
-    	
-    	
-    	if(this.csb_element.getValue() == ShopElement.SHELF){
-    	
-    		map.setElementOnMap(x, y, ShopElement.SHELF);
-    	this.gridPane[x][y].getChildren().add(new ImageView(new Image("shelf.png")));
-    	
-    	}else if(this.csb_element.getValue() == ShopElement.YOU_ARE_HERE){
-    		
-    		map.setElementOnMap(x, y, ShopElement.YOU_ARE_HERE);
-    		this.gridPane[x][y].getChildren().add(new ImageView(new Image("URHere.png")));
-    	
-    	}else if(this.csb_element.getValue() == ShopElement.DOOR){
-    		
-    		map.setElementOnMap(x, y, ShopElement.DOOR);
-    		this.gridPane[x][y].getChildren().add(new ImageView(new Image("door.png")));
-    		
-    	}else if(this.csb_element.getValue() == ShopElement.PC){
-    		
-    		map.setElementOnMap(x, y, ShopElement.PC);
-    		this.gridPane[x][y].getChildren().add(new ImageView(new Image("pc.png")));
-    		
-    	}else if(this.csb_element.getValue() == ShopElement.CASH){
-    		
-    		map.setElementOnMap(x, y, ShopElement.CASH);
-    		this.gridPane[x][y].getChildren().add(new ImageView(new Image("casse_pagamenti_2.jpg")));
-    		
-    	}else {
-        	
-        }
-        
+    	manager.addNewElement(x, y, csb_element.getValue(), gridPane, map);
     	this.setAngleOfElement(x, y);
     	this.gridPane[x][y].setVisible(true);
 
@@ -334,8 +245,7 @@ public final class ShopCreatorController {
     
     @FXML
     public void RotateElement(MouseEvent event) {
-    	
-    	
+    	    	
     	setCoord();
     	this.map.getShopMap()[x][y].modifyAngle();
     	this.setAngleOfElement(x, y);
@@ -377,4 +287,23 @@ public final class ShopCreatorController {
     	
     }
     
+    private void insertShelfNum(String num){
+    	
+    	this.chb_shelfs.getItems().add(num);
+    }
+    
+    private void chbSHelfSet(){
+    	
+    	for(int i = 0; i > shop.getListofShelfs().size();i++){
+    		
+    		insertShelfNum(Integer.toString(i));
+    	}
+    	
+    }
+    
 }
+
+
+
+
+
