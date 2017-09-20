@@ -85,7 +85,6 @@ public final class FilterBarController {
     }
     
     public void enableFilters(){
-    	//if(flp_advancedfilters.isDisabled()){
     	    tgl_filters.setSelected(true);
     		flp_advancedfilters.setDisable(false);
     	}

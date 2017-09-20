@@ -180,10 +180,7 @@ public class SpeechModelImpl implements SpeechModel{
 		jsgfRecognizer.startRecognition(true);	
 
 		Runnable task = () -> { 	while (flag) {
-				/*if(!types.isAdvfilterson()){
-				ActivateFilters();
-			}*/
-			//the button of tooglefilters is enables after the call of the speech
+			//the button of tooglefilters is enabled after the call of the speech
 			ActivateFilters();
 			//it resets all the previous filters
 			ResetFilters();
