@@ -56,9 +56,6 @@ public final class Utils {
 						//per gestire l'uscita
 						Recognizer.State stato=State.DEALLOCATED;
 						Utils.playSound("SpeechOff.wav");   
-						/*if(stato.equals(State.RECOGNIZING) || stato.equals(State.ALLOCATED) || stato.equals(State.ALLOCATING)){
-							stato=State.DEALLOCATED;
-						}*/
 					}
 				}
 			}); 
