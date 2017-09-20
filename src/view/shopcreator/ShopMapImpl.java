@@ -6,18 +6,21 @@ import utilities.ShopElement;
 
 public class ShopMapImpl implements ShopMap, Serializable {
 
-	
+	double[][] agleMap;
 	ShopElement[][] map;
 	private static ShopMapImpl istance=null;
 	
 	private ShopMapImpl() {
 		
 		this.map = new ShopElement[10][8];
+		this.agleMap = new double[10][8];
 		
 		for(int i = 0; i < 10; i++ ){
 			for(int j = 0; j < 8; j++){
         	
 			this.map[i][j] = ShopElement.NONE;
+			this.agleMap[i][j] = 0;
+			
 			}
 		}	
 		
@@ -50,7 +53,29 @@ public class ShopMapImpl implements ShopMap, Serializable {
 	@Override
 	public ShopElement getElementFromMap(int x, int y) {
 		
-		return map[x][y];
+		return this.map[x][y];
+	}
+
+
+	@Override
+	public double[][] getAngleMap() {
+		
+		return this.agleMap;
+	
+	}
+
+	@Override
+	public double getAngleElement(int x, int y) {
+		
+		return this.agleMap[x][y];
+	}
+
+
+	@Override
+	public void setAngleElement(int x, int y, double angle) {
+		
+		this.agleMap[x][y] = angle;
+		
 	}
 
 }

@@ -32,6 +32,8 @@ import utilities.ShopElement;
 
 
 public final class ShopCreatorController {
+	
+	private final static int ANGLE_ZERO = 0;
 
     @FXML
     private GridPane grd_shop;
@@ -119,6 +121,7 @@ public final class ShopCreatorController {
     					this.grd_shop.add(pane, i, j);
     					this.gridPane[i][j] = pane;
     					this.gridPane[i][j].getChildren().add(new ImageView(new Image("shelf.png")));
+    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
     					this.gridPane[i][j].setVisible(true);
     					break;
     					
@@ -127,6 +130,7 @@ public final class ShopCreatorController {
     					this.grd_shop.add(pane, i, j);
     					this.gridPane[i][j] = pane;
     					this.gridPane[i][j].getChildren().add(new ImageView(new Image("URHere.png")));
+    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
     					this.gridPane[i][j].setVisible(true);
     					break;
     					
@@ -135,6 +139,7 @@ public final class ShopCreatorController {
     					this.grd_shop.add(pane, i, j);
     					this.gridPane[i][j] = pane;
     					this.gridPane[i][j].getChildren().add(new ImageView(new Image("door.png")));
+    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
     					this.gridPane[i][j].setVisible(true);
     					break;
     					
@@ -143,6 +148,7 @@ public final class ShopCreatorController {
     					this.grd_shop.add(pane, i, j);
     					this.gridPane[i][j] = pane;
     					this.gridPane[i][j].getChildren().add(new ImageView(new Image("pc.png")));
+    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
     					this.gridPane[i][j].setVisible(true);
     					break;
     					
@@ -151,6 +157,7 @@ public final class ShopCreatorController {
     					this.grd_shop.add(pane, i, j);
     					this.gridPane[i][j] = pane;
     					this.gridPane[i][j].getChildren().add(new ImageView(new Image("casse_pagamenti_2.jpg")));
+    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
     					this.gridPane[i][j].setVisible(true);
     					break;
     				
@@ -158,6 +165,7 @@ public final class ShopCreatorController {
     					
     					this.grd_shop.add(pane, i, j);
     					this.gridPane[i][j] = pane;
+    					this.gridPane[i][j].setRotate(this.map.getAngleElement(i, j));
     					this.gridPane[i][j].setVisible(false);
     					
     				}
@@ -285,6 +293,7 @@ public final class ShopCreatorController {
     	
         
     	setCoord();
+    	this.gridPane[x][y].getChildren().clear();
     	
     	
     	if(this.csb_element.getValue() == ShopElement.SHELF){
@@ -343,6 +352,7 @@ public final class ShopCreatorController {
     	this.gridPane[x][y].getChildren().clear();
     	this.gridPane[x][y].setVisible(false);
     	map.setElementOnMap(x, y, ShopElement.NONE);
+    	map.setAngleElement(x, y, ANGLE_ZERO);
     	
     }
     
@@ -362,6 +372,8 @@ public final class ShopCreatorController {
     private void setAngleOfElement(int x, int y){
     	
     	this.gridPane[x][y].setRotate(this.map.getShopMap()[x][y].getAngle());
+    	this.map.setAngleElement(x, y, this.map.getShopMap()[x][y].getAngle());
+    	
     	
     }
     

@@ -17,5 +17,10 @@ public enum ShopElement {
 			this.angle = 0;
 		}
 	}
-
+	
+	public void setAngle(double angle){
+		
+		this.angle = angle;
+	}
+	
 }
