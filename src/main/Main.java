@@ -51,6 +51,7 @@ public class Main extends Application {
 			primaryStage.setMinWidth(810);
 			primaryStage.setMinHeight(610);
 			primaryStage.setTitle("ShopAssistant");
+			primaryStage.resizableProperty().setValue(Boolean.FALSE);
 			Thread.sleep(3000);
 			primaryStage.show();
 			

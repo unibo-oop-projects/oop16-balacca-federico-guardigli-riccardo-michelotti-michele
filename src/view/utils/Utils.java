@@ -46,8 +46,8 @@ public final class Utils {
 			loader.setController(controller);
 			loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
 			final Parent root1 = (Parent) loader.load();
-			stage.setScene(new Scene(root1));  
-			stage.resizableProperty().setValue(Boolean.FALSE);
+			stage.setScene(new Scene(root1));
+	        stage.resizableProperty().setValue(Boolean.FALSE);
 			stage.show();
 
 			stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
