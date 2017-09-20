@@ -5,20 +5,19 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import utilities.ShopElement;
-import view.shopcreator.ShopCreatorController;
 import view.shopcreator.ShopMapImpl;
 
 public class MapManager {
 	
-	//ShopMapImpl map = ShopMapImpl.getIstance();
-	
-	
-    private static MapManager istance=null; //riferimento all' istanza
+	private final static int ANGLE_ZERO = 0;
+	private static MapManager istance=null; //riferimento all' istanza
 
+	
     private MapManager() {
     	
     }//costruttore
 
+    
     public static MapManager getIstance() {
         synchronized (MapManager.class) {
             if(istance==null){
@@ -100,7 +99,9 @@ public class MapManager {
 		
 	}
 
+	
 	public void  addNewElement(int x, int y, ShopElement elem, Pane[][] gridPane, ShopMapImpl map){
+
 		
 		gridPane[x][y].getChildren().clear();
     	
@@ -136,4 +137,24 @@ public class MapManager {
         }
 		
 	}
+
+
+    public void setAngleOfElement(int x, int y, Pane[][] gridPane, ShopMapImpl map){
+    	
+    	gridPane[x][y].setRotate(map.getShopMap()[x][y].getAngle());
+    	map.setAngleElement(x, y, map.getShopMap()[x][y].getAngle());
+    	
+    	
+    }
+
+
+    public void deleteElementOnMap(int x, int y, Pane[][] gridPane, ShopMapImpl map){
+    	
+    	gridPane[x][y].getChildren().clear();
+    	gridPane[x][y].setVisible(false);
+    	map.setElementOnMap(x, y, ShopElement.NONE);
+    	map.setAngleElement(x, y, ANGLE_ZERO);
+    	
+    }
+
 }

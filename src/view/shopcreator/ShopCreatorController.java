@@ -35,7 +35,7 @@ import utilities.ShopElement;
 
 public final class ShopCreatorController {
 	
-	private final static int ANGLE_ZERO = 0;
+	
 
     @FXML
     private GridPane grd_shop;
@@ -236,7 +236,7 @@ public final class ShopCreatorController {
     	
     	setCoord();
     	manager.addNewElement(x, y, csb_element.getValue(), gridPane, map);
-    	this.setAngleOfElement(x, y);
+    	this.manager.setAngleOfElement(x, y, gridPane, map);
     	this.gridPane[x][y].setVisible(true);
 
     } 
@@ -248,7 +248,7 @@ public final class ShopCreatorController {
     	    	
     	setCoord();
     	this.map.getShopMap()[x][y].modifyAngle();
-    	this.setAngleOfElement(x, y);
+    	this.manager.setAngleOfElement(x, y, gridPane, map);
     	
 
     }
@@ -259,10 +259,7 @@ public final class ShopCreatorController {
     	
     	setCoord();
 
-    	this.gridPane[x][y].getChildren().clear();
-    	this.gridPane[x][y].setVisible(false);
-    	map.setElementOnMap(x, y, ShopElement.NONE);
-    	map.setAngleElement(x, y, ANGLE_ZERO);
+    	this.manager.deleteElementOnMap(x, y, gridPane, map);
     	
     }
     
@@ -279,13 +276,6 @@ public final class ShopCreatorController {
     }
     
     
-    private void setAngleOfElement(int x, int y){
-    	
-    	this.gridPane[x][y].setRotate(this.map.getShopMap()[x][y].getAngle());
-    	this.map.setAngleElement(x, y, this.map.getShopMap()[x][y].getAngle());
-    	
-    	
-    }
     
     private void insertShelfNum(String num){
     	
