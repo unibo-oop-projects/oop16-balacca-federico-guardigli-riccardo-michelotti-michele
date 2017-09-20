@@ -129,7 +129,6 @@ public final class ClientController {
 			Speech_Controller controller = Speech_ControllerImpl.getInstance();
 			controller.enableVoiceRecognition();
 		
-		
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

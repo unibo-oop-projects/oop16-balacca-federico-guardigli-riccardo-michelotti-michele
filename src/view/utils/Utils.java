@@ -20,73 +20,77 @@ import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 
 public final class Utils {
-    
-    private Utils() {}
-    
+
+	private Utils() {}
+
 	public final static void changeFxml(Node node,String FxmlFile,Object controller){
 		try {
-		    final Stage stage=(Stage) node.getScene().getWindow();
-		    final FXMLLoader loader = new FXMLLoader();
-		    loader.setController(controller);
-		    loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
-		    final Parent root = (Parent) loader.load();
-		    final Scene scene = new Scene(root);
-		    stage.setScene(scene);
-		    stage.show();
+			final Stage stage=(Stage) node.getScene().getWindow();
+			final FXMLLoader loader = new FXMLLoader();
+			loader.setController(controller);
+			loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
+			final Parent root = (Parent) loader.load();
+			final Scene scene = new Scene(root);
+			stage.setScene(scene);
+			stage.show();
 		} catch (IOException e) {
 			e.printStackTrace();
 		}
-    }
-	
+	}
+
 	public final static void newWindow(String FxmlFile,Object controller){
 		try {
-			
-            final Stage stage = new Stage();
-            final FXMLLoader loader = new FXMLLoader();
-            loader.setController(controller);
-            loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
-            final Parent root1 = (Parent) loader.load();
-            stage.setScene(new Scene(root1));  
-            stage.resizableProperty().setValue(Boolean.FALSE);
-            stage.show();
-            
-            stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
-                public void handle(WindowEvent we) {
-                    if(FxmlFile.contains("Speech")){
-                        //per gestire l'uscita
-                        Recognizer.State stato=State.DEALLOCATED;
-                        Utils.playSound("SpeechOff.wav");   
-                    }
-                }
-            }); 
-            } catch (IOException e) {
+
+			final Stage stage = new Stage();
+			final FXMLLoader loader = new FXMLLoader();
+			loader.setController(controller);
+			loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
+			final Parent root1 = (Parent) loader.load();
+			stage.setScene(new Scene(root1));  
+			stage.resizableProperty().setValue(Boolean.FALSE);
+			stage.show();
+
+			stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
+				public void handle(WindowEvent we) {
+					if(FxmlFile.contains("Speech")){
+						//per gestire l'uscita
+						Recognizer.State stato=State.DEALLOCATED;
+						Utils.playSound("SpeechOff.wav");   
+						/*if(stato.equals(State.RECOGNIZING) || stato.equals(State.ALLOCATED) || stato.equals(State.ALLOCATING)){
+							stato=State.DEALLOCATED;
+						}*/
+					}
+				}
+			}); 
+		} catch (IOException e) {
 			e.printStackTrace();
 		}
 	}
-	
+
+
 	public final static void loadSidebar(Node menu){
-        VBox box;
-        try {
-            box = FXMLLoader.load(Utils.class.getResource("/view/menu/Menu.fxml"));
-            ((Pane) menu).getChildren().setAll(box);
-        } catch (IOException e1) {
-            e1.printStackTrace();
-        }
+		VBox box;
+		try {
+			box = FXMLLoader.load(Utils.class.getResource("/view/menu/Menu.fxml"));
+			((Pane) menu).getChildren().setAll(box);
+		} catch (IOException e1) {
+			e1.printStackTrace();
+		}
 	}
-	
+
 	public final static void playSound(String file){
 		final AudioClip audio = new AudioClip(Utils.class.getResource("/"+file).toString());
 		audio.play();
 	}
-	
+
 	public final static void alert(AlertType type,String title, String header, String context) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(header);
-        alert.setContentText(context);
-        alert.show();
+		Alert alert = new Alert(type);
+		alert.setTitle(title);
+		alert.setHeaderText(header);
+		alert.setContentText(context);
+		alert.show();
 	}
-	
+
 	public final static void blurNodes(Node node, GaussianBlur blur) {
 		node.setEffect(blur);
 		if(node instanceof Parent) {

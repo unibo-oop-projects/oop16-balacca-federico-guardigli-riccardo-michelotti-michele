@@ -42,7 +42,7 @@ import com.github.fedy2.weather.data.unit.DegreeUnit;
  */
 
 public class SpeechModelImpl implements SpeechModel{	
-	
+
 	/**
 	 * MACRO for the weather forecast
 	 * a support for the method recognizeWeather()
@@ -74,7 +74,7 @@ public class SpeechModelImpl implements SpeechModel{
 			return this.word;
 		}
 	}
-	
+
 	private Configuration configuration;
 	private LiveSpeechRecognizer jsgfRecognizer ;
 	private static SpeechModelImpl instance;
@@ -104,7 +104,7 @@ public class SpeechModelImpl implements SpeechModel{
 	 * @return instance
 	 * @throws IOException
 	 */
-	public static SpeechModelImpl getInstance() throws IOException{
+	public static SpeechModel getInstance() throws IOException{
 		if(instance==null){
 			instance=new SpeechModelImpl();
 		}

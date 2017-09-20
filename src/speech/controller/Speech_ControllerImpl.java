@@ -15,7 +15,7 @@ public class Speech_ControllerImpl implements Speech_Controller {
 	public void enableVoiceRecognition(){
 		model.startRecognition();
 	}
-	private static Speech_ControllerImpl instance;
+	private static Speech_Controller instance;
 	private SpeechModel model;
 	private Speech_ControllerImpl() throws IOException{
 
@@ -25,7 +25,7 @@ public class Speech_ControllerImpl implements Speech_Controller {
 	 * @return instance
 	 * @throws IOException
 	 */
-	public static Speech_ControllerImpl getInstance()  throws IOException{
+	public static Speech_Controller getInstance()  throws IOException{
 		if(instance==null){
 			instance=new Speech_ControllerImpl();
 		}
