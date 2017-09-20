@@ -2,11 +2,11 @@ package model;
 
 import java.io.Serializable;
 
-public class shelfCodeCounterImpl implements shelfCodeCounter, Serializable{
+public class ShelfCodeCounterImpl implements ShelfCodeCounter, Serializable{
 
 	private int codeNum;
 	
-    public shelfCodeCounterImpl() {
+    public ShelfCodeCounterImpl() {
 		// TODO Auto-generated constructor stub
     		this.codeNum=0;
 	}

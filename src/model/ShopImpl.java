@@ -10,16 +10,20 @@ import utilities.TypeDress;
 
 public class ShopImpl implements Shop, Serializable{
 		
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private List<Shelf> list = new ArrayList<>();
 	private List<Garment> garmentList = new ArrayList<>();
 	private static ShopImpl istance=null; //riferimento all' istanza
 	private IdCodeCounterImpl dressCode;
-	private shelfCodeCounterImpl shelfCode;
+	private ShelfCodeCounterImpl shelfCode;
 
 	
 	private ShopImpl() {
 		dressCode=new IdCodeCounterImpl();
-		this.shelfCode=new shelfCodeCounterImpl();
+		this.shelfCode=new ShelfCodeCounterImpl();
 	}
 	
 
@@ -95,7 +99,7 @@ public class ShopImpl implements Shop, Serializable{
 		return this.dressCode;
 	}
 	
-	public shelfCodeCounterImpl getShelfCodeCounter() {
+	public ShelfCodeCounterImpl getShelfCodeCounter() {
 		return this.shelfCode;
 	}
 	

@@ -1,6 +1,6 @@
 package model;
 
-public interface shelfCodeCounter {
+public interface ShelfCodeCounter {
 
 	 int getCode();
 
