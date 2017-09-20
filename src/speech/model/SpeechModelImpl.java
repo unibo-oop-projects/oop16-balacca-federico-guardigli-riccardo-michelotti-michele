@@ -82,7 +82,7 @@ public class SpeechModelImpl implements SpeechModel{
 	private static SpeechModelImpl instance;
 	private boolean flag;
 	private ActionEvent event;
-	private MouseEvent mouse_event;
+
 
 	//variables and constants for the RecognizePrice() method
 	private static final int MINIMUM_PRICE=0;
@@ -213,7 +213,7 @@ public class SpeechModelImpl implements SpeechModel{
 				//Recognizer.State status=State.READY;
 				SetOutput("Speech Recognition exited");
 				stopRecognition();
-				//it is important to change state for closing the speechWindow
+				
 				Recognizer.State status=State.DEALLOCATED;
 				if(status==State.RECOGNIZING){
 					status=State.DEALLOCATED;

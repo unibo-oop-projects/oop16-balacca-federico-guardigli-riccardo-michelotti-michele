@@ -49,7 +49,7 @@ public final class Utils {
 			stage.setScene(new Scene(root1));
 	        stage.resizableProperty().setValue(Boolean.FALSE);
 			stage.show();
-
+			//stage.setOnCloseRequest((event) -> event.consume());
 			stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
 				public void handle(WindowEvent we) {
 					if(FxmlFile.contains("Speech")){
