@@ -7,6 +7,7 @@ import edu.cmu.sphinx.recognizer.Recognizer;
 import edu.cmu.sphinx.recognizer.Recognizer.State;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
+import javafx.scene.input.MouseEvent;
 import utils.Constants;
 import utilities.TypeDress;
 import view.client.ClientController;
@@ -14,6 +15,7 @@ import view.filterbar.FilterBarController;
 import view.speech.SpeechController;
 import utilities.Brand;
 import utilities.DressSize;
+
 
 import java.io.IOException;
 import java.text.DateFormat;
@@ -80,7 +82,7 @@ public class SpeechModelImpl implements SpeechModel{
 	private static SpeechModelImpl instance;
 	private boolean flag;
 	private ActionEvent event;
-	//private MouseEvent mouse_event;
+	private MouseEvent mouse_event;
 
 	//variables and constants for the RecognizePrice() method
 	private static final int MINIMUM_PRICE=0;
@@ -160,15 +162,15 @@ public class SpeechModelImpl implements SpeechModel{
 		}
 				);
 	}
-	/*tentativo di attivare filters da solo, con l'apertura dello speech*/
-	/*	void ActivateFilters(){
+
+	void ActivateFilters(){
 		Platform.runLater(new Runnable(){
 			public void run(){
-				types.toggleFilters(mouse_event);
+				types.enableFilters();
 			}
-			}
-		);
-	}*/
+		}
+				);
+	}
 
 	/**
 	 * Start of the recognition, with the view of the principal menu
@@ -178,17 +180,19 @@ public class SpeechModelImpl implements SpeechModel{
 		jsgfRecognizer.startRecognition(true);	
 
 		Runnable task = () -> { 	while (flag) {
-			/*	if(!types.isAdvfilterson()){
+				/*if(!types.isAdvfilterson()){
 				ActivateFilters();
 			}*/
+			//the button of tooglefilters is enables after the call of the speech
+			ActivateFilters();
 			//it resets all the previous filters
 			ResetFilters();
+
 			Search();
 			//when it goes back to the principal menu the previous output is cancelled
 			ClearOutput();
 
 			SetOutput("-----------------------------------------------------------\n");
-			SetOutput("Before using it remember to activate 'Filters'\n");
 			SetOutput("Choose menu item:\n");
 			SetOutput("-> Shopping\n");
 			SetOutput("-> Discount\n");

@@ -71,7 +71,7 @@ public final class FilterBarController {
     }
       
     @FXML
-    public void toggleFilters(MouseEvent event) {
+    public void toggleFilters() {
     	Utils.playSound("click"+ThreadLocalRandom.current().nextInt(1, 3 + 1)+".wav");
     	if(!flp_advancedfilters.isDisabled()){
     		flp_advancedfilters.setDisable(true);
@@ -83,6 +83,12 @@ public final class FilterBarController {
     		
     	}
     }
+    
+    public void enableFilters(){
+    	//if(flp_advancedfilters.isDisabled()){
+    	    tgl_filters.setSelected(true);
+    		flp_advancedfilters.setDisable(false);
+    	}
     
     public void resetFilters() {
     	ckb_sale.setSelected(false);

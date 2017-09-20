@@ -14,6 +14,7 @@ public class Speech_ControllerImpl implements Speech_Controller {
 	//enable the voice recognition
 	public void enableVoiceRecognition(){
 		model.startRecognition();
+		
 	}
 	private static Speech_Controller instance;
 	private SpeechModel model;
