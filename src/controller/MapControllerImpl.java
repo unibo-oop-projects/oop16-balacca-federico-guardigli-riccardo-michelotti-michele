@@ -7,21 +7,21 @@ import javafx.scene.layout.Pane;
 import utilities.ShopElement;
 import view.shopcreator.ShopMapImpl;
 
-public class MapManager {
+public class MapControllerImpl implements MapController {
 	
 	private final static int ANGLE_ZERO = 0;
-	private static MapManager istance=null; //riferimento all' istanza
+	private static MapControllerImpl istance=null; //riferimento all' istanza
 
 	
-    private MapManager() {
+    private MapControllerImpl() {
     	
     }//costruttore
 
     
-    public static MapManager getIstance() {
-        synchronized (MapManager.class) {
+    public static MapControllerImpl getIstance() {
+        synchronized (MapControllerImpl.class) {
             if(istance==null){
-                    istance = new MapManager();
+                    istance = new MapControllerImpl();
             }
         }
         return istance;

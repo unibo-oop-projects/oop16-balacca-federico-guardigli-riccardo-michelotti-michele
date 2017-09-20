@@ -8,20 +8,19 @@ import model.Login;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
+import view.shopcreator.UsrGListImpl;
 import view.shopcreator.ShopCreatorController;
 import model.ShopImpl;
 
 
+
+
 public class ControllerImpl implements Controller{
 
-
 	
-	
-	
-	private SearchControllerImpl sci = SearchControllerImpl.getIstance();
-	private ShopImpl shop = ShopImpl.getIstance();	
-	
-	private static ControllerImpl istance=null; //riferimento all' istanza
+		private SearchControllerImpl sci = SearchControllerImpl.getIstance();
+		private ShopImpl shop = ShopImpl.getIstance();	
+		private static ControllerImpl istance=null; //riferimento all' istanza
 
 
 
@@ -45,25 +44,26 @@ public class ControllerImpl implements Controller{
 			
 		}
 		
-		
-		
+				
 		@Override
 		public void createNewGarment(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String uri, DressSize size) {
 			
 			GarmentManager.addGarmentToShop(name, price, brand, discount, shelfN, type, uri, size, this.shop);
 			this.saveShop();
 			ShopCreatorController shopCreator = ShopCreatorController.getIstance();
-			shopCreator.garmentListView(shop.getistofGarment());
+			UsrGListImpl flowPane = UsrGListImpl.getIstance();
+			flowPane.garmentListView(shop.getistofGarment(), shopCreator.getFlp_list());
 			
 		}
+		
 		
 		@Override
 		public void deleteGarmentToShop(long code) {
 			GarmentManager.DeleteGarment(code, this.shop);
 			this.saveShop();
 			ShopCreatorController shopCreator = ShopCreatorController.getIstance();
-		    
-			shopCreator.garmentListView(shop.getistofGarment());
+			UsrGListImpl flowPane = UsrGListImpl.getIstance();
+			flowPane.garmentListView(shop.getistofGarment(), shopCreator.getFlp_list());
 			
 			
 		}
@@ -73,12 +73,10 @@ public class ControllerImpl implements Controller{
 			
 			shop.modifyGarment(GarmentManager.searchGarmentToShop(code, shop), name, price, brand, discount, shelfN, type, uri, size);
 		}
-		
-		
-
+				
 	    
 	@Override
-	public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax ) {
+		public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax ) {
 		
 		//refresh();
 		
@@ -87,9 +85,8 @@ public class ControllerImpl implements Controller{
 	}
 	
 
-
 	@Override
-	public boolean loginMethod(String username, String password) {
+		public boolean loginMethod(String username, String password) {
 		
 		Login login = Login.getIstance();
   	    return login.match(username, password);	
@@ -97,16 +94,17 @@ public class ControllerImpl implements Controller{
 	}
 	
 	
-	
-	public void saveShop() {
+		public void saveShop() {
 		
 		SerializerController.saveShop(shop);
-	}
+		}
 	   
+	
 	@Override
-	public void loadShop() throws ClassNotFoundException, IOException {
+		public void loadShop() throws ClassNotFoundException, IOException {
 
 		   this.shop = SerializerController.loadShop(this.shop);
 	}
 
+	
 }
