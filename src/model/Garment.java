@@ -8,25 +8,24 @@ import utilities.TypeDress;
 
 public interface Garment {
 	
-	public String getName();
-	public double getPrice();
-	public Brand getBrand();
-	public Boolean getDiscount(); //getSconto
-	public void setDiscount(Boolean b);
-	public void setPrice(Double fPrice);
-	public void setShelfNum(Integer nShelf);
-	public int getShelfNum();
-	public TypeDress getTypeDress();
-	public void setPhoto(String path);
-	public String getPhoto();
-	//public void newGarment(String name, Double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size);
-	//public void serializeListGarment();
-	//public List<GarmentImpl> deserializeListGarment();
-	public long getCodeNum();
-	public DressSize getSize();
-	public void setName(String name);
-	public void setBrand(Brand brand);
-	public void setSize(DressSize size);
-	public void setType(TypeDress dress);
+	String getName();
+	double getPrice();
+	Brand getBrand();
+	Boolean getDiscount(); //getSconto
+	int getShelfNum();
+	TypeDress getTypeDress();
+	String getPhoto();
+	DressSize getSize();
+	long getCodeNum();
+	
+	void setDiscount(Boolean b);
+	void setPrice(Double fPrice);
+	void setShelfNum(Integer nShelf);
+	void setPhoto(String path);
+	
+	void setName(String name);
+	void setBrand(Brand brand);
+	void setSize(DressSize size);
+	void setType(TypeDress dress);
 
 }

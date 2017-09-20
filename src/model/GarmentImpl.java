@@ -20,9 +20,7 @@ public class GarmentImpl implements Garment, Serializable{
 	private TypeDress type;
 	private 	DressSize size;
 	private String URI;
-	private String garmentPath;
 	private long codeNum;
-	private List<Garment> list;
 	
 	public GarmentImpl(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type, String URI, DressSize size, long codeNum) {
 		// TODO Auto-generated constructor stub

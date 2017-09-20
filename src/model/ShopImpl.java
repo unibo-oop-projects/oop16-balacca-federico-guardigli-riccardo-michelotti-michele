@@ -13,11 +13,13 @@ public class ShopImpl implements Shop, Serializable{
 	private List<Shelf> list = new ArrayList<>();
 	private List<Garment> garmentList = new ArrayList<>();
 	private static ShopImpl istance=null; //riferimento all' istanza
-	private IdCodeCounterImpl code;
+	private IdCodeCounterImpl dressCode;
+	private shelfCodeCounterImpl shelfCode;
 
 	
 	private ShopImpl() {
-		code=new IdCodeCounterImpl();
+		dressCode=new IdCodeCounterImpl();
+		this.shelfCode=new shelfCodeCounterImpl();
 	}
 	
 
@@ -55,7 +57,8 @@ public class ShopImpl implements Shop, Serializable{
     }
     
     public void addNewShelf(int n, int pX, int pY) {
-    		Shelf s = new ShelfImpl(n, pX, pY);
+    		this.shelfCode.nextCode();
+    		Shelf s = new ShelfImpl(this.shelfCode.getCode(), pX, pY);
     		this.list.add(s);
     }
     
@@ -89,7 +92,11 @@ public class ShopImpl implements Shop, Serializable{
 	}
 	
 	public IdCodeCounterImpl getCodeCounter() {
-		return this.code;
+		return this.dressCode;
+	}
+	
+	public shelfCodeCounterImpl getShelfCodeCounter() {
+		return this.shelfCode;
 	}
 	
 }

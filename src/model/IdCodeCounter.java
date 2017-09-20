@@ -4,4 +4,6 @@ public interface IdCodeCounter {
 	
 	 long getCode();
 
+	void nextCode();
+
 }
