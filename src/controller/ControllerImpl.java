@@ -69,10 +69,7 @@ public class ControllerImpl implements Controller{
 		public void createNewGarment(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String uri, DressSize size) {
 			
 				GarmentManager.addGarmentToShop(name, price, brand, discount, shelfN, type, uri, size, this.shop);
-				this.saveShop();
-				ShopCreatorController shopCreator = ShopCreatorController.getIstance();
-				UsrGListImpl flowPane = UsrGListImpl.getIstance();
-				flowPane.garmentListView(shop.getistofGarment(), shopCreator.getFlp_list());
+				refreshViewAndSave();
 			
 		}
 		
@@ -80,18 +77,16 @@ public class ControllerImpl implements Controller{
 		@Override
 		public void deleteGarmentToShop(long code) {
 			
-				GarmentManager.DeleteGarment(code, this.shop);
-				this.saveShop();
-				ShopCreatorController shopCreator = ShopCreatorController.getIstance();
-				UsrGListImpl flowPane = UsrGListImpl.getIstance();
-				flowPane.garmentListView(shop.getistofGarment(), shopCreator.getFlp_list());
+				GarmentManager.deleteGarmentToShop(code, this.shop);
+				refreshViewAndSave();
 					
 		}
 		
 		
 		public void modifyGarmentToshop(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String uri, DressSize size, long code){
 			
-				shop.modifyGarment(GarmentManager.searchGarmentToShop(code, shop), name, price, brand, discount, shelfN, type, uri, size);
+				GarmentManager.modifyGarmentToShop(this.shop, name, price, brand, discount, shelfN, type, uri, size, code);
+				refreshViewAndSave();
 		}
 				
 	    
@@ -114,7 +109,7 @@ public class ControllerImpl implements Controller{
 	
 		public void saveShop() {
 		
-				SerializerController.saveShop(shop);
+				SerializerController.saveShop(this.shop);
 		
 		}
 	   
@@ -125,6 +120,15 @@ public class ControllerImpl implements Controller{
 			this.shop = SerializerController.loadShop(this.shop);
 	
 	    }
+		
+		private void refreshViewAndSave(){
+			
+			this.saveShop();
+			ShopCreatorController shopCreator = ShopCreatorController.getIstance();
+			UsrGListImpl flowPane = UsrGListImpl.getIstance();
+			flowPane.garmentListView(this.shop.getistofGarment(), shopCreator.getFlp_list());
+			
+		}
 
 	
 }

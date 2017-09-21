@@ -45,15 +45,20 @@ public class ShopImpl implements Shop, Serializable{
     		garmentList.remove(num);
     }
     
-    public void modifyGarment(final int num, String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size) {
-    		this.garmentList.get(num).setName(name);
-		this.garmentList.get(num).setPrice(price);
-		this.garmentList.get(num).setBrand(brand);
-		this.garmentList.get(num).setDiscount(discount);
-		this.garmentList.get(num).setShelfNum(shelfN);
-		this.garmentList.get(num).setType(type);
-		this.garmentList.get(num).setPhoto(URI);
-		this.garmentList.get(num).setSize(size);
+    public void modifyGarment(String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size, long code) {
+    		for(Garment elem : this.garmentList){
+    			if(elem.getCodeNum() == code){
+    				elem.setName(name);
+    				elem.setPrice(price);
+    				elem.setBrand(brand);
+    				elem.setDiscount(discount);
+    				elem.setShelfNum(shelfN);
+    				elem.setType(type);
+    				elem.setPhoto(URI);
+    				elem.setSize(size);
+    			}
+    			
+    		}
     }
     
     public List<Garment> getistofGarment(){

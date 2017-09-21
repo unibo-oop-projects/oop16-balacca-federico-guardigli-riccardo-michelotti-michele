@@ -93,7 +93,7 @@ public class UsrGListImpl implements UsrGList{
 				image.setPreserveRatio(true);
 				image.setSmooth(true);
 
-				Label label = new Label(elem.getName());
+				Label label = new Label(elem.getName()+"\nIdCode: " + elem.getCodeNum());
 				label.setGraphic(image);
 				label.setContentDisplay(ContentDisplay.BOTTOM);
 				

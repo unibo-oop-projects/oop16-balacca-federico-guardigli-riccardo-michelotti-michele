@@ -12,7 +12,7 @@ public interface Shop {
 		
     void deleteGarment(final int num);
     
-    void modifyGarment(final int num, String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size);
+    void modifyGarment (String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size, long code);
     
     List<Garment> getistofGarment();
     

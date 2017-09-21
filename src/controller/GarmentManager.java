@@ -20,23 +20,26 @@ public class GarmentManager {
 		
 		
 		
-		static int searchGarmentToShop(long code, ShopImpl shop){
+		static void modifyGarmentToShop(ShopImpl shop, String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String uri, DressSize size, long code){
 			
-				for(Garment garment : shop.getistofGarment()){ 
-			    
-						if (garment.getCodeNum() == code) {
-			    	
-								return shop.getistofGarment().indexOf(garment);
-						}
-				}
-				
-				return 0;
-			
+			shop.modifyGarment(name, price, brand, discount, shelfN, type, uri, size, code);
+    		/*for(Garment elem : shop.getistofGarment()){
+    			if(elem.getCodeNum() == code){
+    				elem.setName(name);
+    				elem.setPrice(price);
+    				elem.setBrand(brand);
+    				elem.setDiscount(discount);
+    				elem.setShelfNum(shelfN);
+    				elem.setType(type);
+    				elem.setPhoto(uri);
+    				elem.setSize(size);
+    			}
+    		}*/
 		}
 		
 		
 		
-		static void DeleteGarment(long code, ShopImpl shop){
+		static void deleteGarmentToShop(long code, ShopImpl shop){
 			
 				for (Iterator<Garment> iterator = shop.getistofGarment().iterator(); iterator.hasNext(); ) {
 			    
