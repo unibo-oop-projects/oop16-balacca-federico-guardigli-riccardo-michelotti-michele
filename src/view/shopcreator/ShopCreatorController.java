@@ -28,6 +28,7 @@ import utilities.ShopElement;
 public final class ShopCreatorController {
 	
 	
+	private final static String ALL_SHELF = "ALL";
     @FXML
     private GridPane grd_shop;
     @FXML
@@ -98,7 +99,7 @@ public final class ShopCreatorController {
     	deserializeMap();
     	manager.loadMap(gridPane, grd_shop, map);    	   
     	flowPane.garmentListView(ci.getGarmentList(), flp_list);	
-    	System.out.println(shop.getListofShelfs().size());
+    	
 
     }
     
@@ -175,15 +176,29 @@ public final class ShopCreatorController {
     
     @FXML
     void searchToShelf(MouseEvent event) {
-     
-    	int nShelf = Integer.parseInt(this.chb_shelfs.getValue());
-    	flowPane.garmentListView(SearchImpl.searchByShelf(ci.getGarmentList(), nShelf), flp_list);
-    	for(Shelf shelf : ci.getShelfList()){
-    		if(shelf.getNShelf() == nShelf){
-    			this.shelfXCoord.clear();
-    			this.shelfYCoord.clear();
-    			this.shelfXCoord.setText(Integer.toString(shelf.getPosXShelf()+1));
-    			this.shelfYCoord.setText(Integer.toString(shelf.getPosYShelf()+1));
+    	
+		this.shelfXCoord.clear();
+		this.shelfYCoord.clear();
+    	
+    	if(this.chb_shelfs.getValue() == ALL_SHELF){
+    		
+    		this.manager.loadMap(gridPane, grd_shop, map);
+    		flowPane.garmentListView(ci.getGarmentList(), flp_list);
+    		
+    	}else{
+    		
+	    	int nShelf = Integer.parseInt(this.chb_shelfs.getValue());
+	    	this.manager.loadMap(gridPane, grd_shop, map);
+	    	this.manager.drawTargetShelf(nShelf, gridPane);
+	    	flowPane.garmentListView(SearchImpl.searchByShelf(ci.getGarmentList(), nShelf), flp_list);
+	    	
+	    	for(Shelf shelf : ci.getShelfList()){
+	    		
+	    		if(shelf.getNShelf() == nShelf){
+
+	    			this.shelfXCoord.setText(Integer.toString(shelf.getPosXShelf()+1));
+	    			this.shelfYCoord.setText(Integer.toString(shelf.getPosYShelf()+1));
+	    		}
     		}
     	}
     }
@@ -211,6 +226,7 @@ public final class ShopCreatorController {
     private void chbShelfSet(){
     	
     	this.chb_shelfs.getItems().clear();
+    	insertShelfNum(this.ALL_SHELF);
     	for(Shelf shelf : ci.getShelfList()){
     		
     		insertShelfNum(Integer.toString(shelf.getNShelf()));

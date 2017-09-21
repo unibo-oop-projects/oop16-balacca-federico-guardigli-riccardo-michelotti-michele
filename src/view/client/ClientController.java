@@ -187,6 +187,7 @@ public final class ClientController {
                     ic.setChb_type(i.getTypeDress());
                     ic.setTxt_shelf(String.valueOf(i.getShelfNum()));
                     ic.setChk_discount(i.getDiscount());
+                    ic.setTargetShelf(i.getShelfNum());
 					}
 				}
 			);

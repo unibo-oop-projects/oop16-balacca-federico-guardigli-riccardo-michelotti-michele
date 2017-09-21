@@ -125,6 +125,7 @@ public final class ItemdetailsController {
     	
     	this.map = SerializerController.loadShopMap(map);
     	manager.loadMap(this.gridPane, this.grd_shop,this.map);
+    	
     	if(Admin) {
     		isAdmin();
     	}
@@ -193,6 +194,11 @@ public final class ItemdetailsController {
 		}
     }
 
+    
+    public void setTargetShelf(int num){
+    	
+    	manager.drawTargetShelf(num, gridPane);
+    }
     
      private void isAdmin(){
     	lbl_url.setOpacity(1);
