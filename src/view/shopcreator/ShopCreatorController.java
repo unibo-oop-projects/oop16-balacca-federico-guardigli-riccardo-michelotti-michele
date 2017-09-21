@@ -1,5 +1,6 @@
 package view.shopcreator;
 
+import java.io.IOException;
 import java.util.concurrent.ThreadLocalRandom;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXToggleButton;
@@ -14,9 +15,11 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import model.Shelf;
 import model.ShopImpl;
 import view.itemdetails.ItemdetailsController;
 import view.utils.Utils;
+import utilities.SearchImpl;
 import utilities.ShopElement;
 
 
@@ -32,7 +35,7 @@ public final class ShopCreatorController {
     @FXML
     private JFXToggleButton tgl_editor;
     @FXML
-    private JFXButton btn_saveshop;    
+    private JFXButton btn_search;
     @FXML
     private ChoiceBox<String> chb_shelfs;
     @FXML
@@ -48,7 +51,11 @@ public final class ShopCreatorController {
     @FXML
     private JFXButton btn_rotate;
     @FXML
-    private JFXButton btn_delete;    
+    private JFXButton btn_delete;  
+    @FXML
+    private TextField shelfXCoord;
+    @FXML
+    private TextField shelfYCoord;
     @FXML
     private VBox vbx_modifier;   
     @FXML
@@ -87,11 +94,11 @@ public final class ShopCreatorController {
     	
     	Utils.loadSidebar(vbox_menu);
     	this.csb_element.getItems().addAll(ShopElement.values());
-    	chbSHelfSet();
+    	chbShelfSet();
     	deserializeMap();
     	manager.loadMap(gridPane, grd_shop, map);    	   
     	flowPane.garmentListView(ci.getGarmentList(), flp_list);	
-    	
+    	System.out.println(shop.getListofShelfs().size());
 
     }
     
@@ -117,12 +124,7 @@ public final class ShopCreatorController {
     }
     
     
-    @FXML
-    public void saveMapShop(MouseEvent event) {
-                	
-    	SerializerController.saveShopMap(map);
-    	
-    }
+
 
     
     @FXML
@@ -137,13 +139,17 @@ public final class ShopCreatorController {
     
 
     @FXML
-    public void insertElement(MouseEvent event) {
+    public void insertElement(MouseEvent event) throws ClassNotFoundException, IOException {
     	
     	setCoord();
     	manager.addNewElement(x, y, csb_element.getValue(), gridPane, map);
     	this.manager.setAngleOfElement(x, y, gridPane, map);
     	this.gridPane[x][y].setVisible(true);
-
+    	if(map.getElementFromMap(x, y) == ShopElement.SHELF){
+    		chbShelfSet();
+    	}
+    	saveMapShop(); 
+    	ci.saveShop();
     } 
         
     
@@ -153,7 +159,7 @@ public final class ShopCreatorController {
     	setCoord();
     	this.map.getShopMap()[x][y].modifyAngle();
     	this.manager.setAngleOfElement(x, y, gridPane, map);
-    	
+    	saveMapShop();
 
     }
     
@@ -163,7 +169,23 @@ public final class ShopCreatorController {
     	
     	setCoord();
     	this.manager.deleteElementOnMap(x, y, gridPane, map);
-    	
+    	saveMapShop();
+    }
+    
+    
+    @FXML
+    void searchToShelf(MouseEvent event) {
+     
+    	int nShelf = Integer.parseInt(this.chb_shelfs.getValue());
+    	flowPane.garmentListView(SearchImpl.searchByShelf(ci.getGarmentList(), nShelf), flp_list);
+    	for(Shelf shelf : ci.getShelfList()){
+    		if(shelf.getNShelf() == nShelf){
+    			this.shelfXCoord.clear();
+    			this.shelfYCoord.clear();
+    			this.shelfXCoord.setText(Integer.toString(shelf.getPosXShelf()+1));
+    			this.shelfYCoord.setText(Integer.toString(shelf.getPosYShelf()+1));
+    		}
+    	}
     }
     
     
@@ -186,14 +208,23 @@ public final class ShopCreatorController {
     }
     
     
-    private void chbSHelfSet(){
+    private void chbShelfSet(){
     	
-    	for(int i = 0; i > shop.getListofShelfs().size();i++){
+    	this.chb_shelfs.getItems().clear();
+    	for(Shelf shelf : ci.getShelfList()){
     		
-    		insertShelfNum(Integer.toString(i));
+    		insertShelfNum(Integer.toString(shelf.getNShelf()));
     	}
     	
     }
+    
+    
+    private void saveMapShop() {
+    	
+    	SerializerController.saveShopMap(map);
+    	
+    }
+    
     
 }
 

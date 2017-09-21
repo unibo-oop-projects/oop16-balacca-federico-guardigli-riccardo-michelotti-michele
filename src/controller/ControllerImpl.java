@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.List;
 import model.Garment;
 import model.Login;
+import model.Shelf;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
@@ -35,6 +36,17 @@ public class ControllerImpl implements Controller{
 	        return istance;
 	    }	  
 
+	    public List<Shelf> getShelfList(){
+	    	
+	    	return this.shop.getListofShelfs();
+	    }
+	    
+	    
+	    public void createNewShelf(int x, int y){
+	    	
+	    	this.shop.addNewShelf(x, y);
+	    	
+	    }
 	    
 	    
 		@Override

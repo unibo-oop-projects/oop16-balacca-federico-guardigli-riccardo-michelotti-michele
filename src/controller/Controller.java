@@ -3,10 +3,8 @@ package controller;
 
 import java.io.IOException;
 import java.util.List;
-
 import model.Garment;
 import model.Shelf;
-import model.Shop;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
@@ -14,6 +12,9 @@ import utilities.TypeDress;
 public interface Controller {
 	
 	
+	public List<Shelf> getShelfList();
+	
+	 public void createNewShelf(int x, int y);
 	
 	public List<Garment> getGarmentList();
 	

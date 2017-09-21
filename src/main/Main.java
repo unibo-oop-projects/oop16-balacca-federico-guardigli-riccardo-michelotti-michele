@@ -41,6 +41,8 @@ public class Main extends Application {
 			}).start();
 			ControllerImpl ci = ControllerImpl.getIstance();
 			ci.loadShop();
+			System.out.println(ci.getGarmentList().size());
+			System.out.println(ci.getShelfList().size());
 			ClientController cc = ClientController.getIstance();
 			final FXMLLoader loader = new FXMLLoader();
 		    loader.setController(cc);

@@ -11,7 +11,7 @@ public class MapControllerImpl implements MapController {
 	
 	private final static int ANGLE_ZERO = 0;
 	private static MapControllerImpl istance=null; //riferimento all' istanza
-
+	private ControllerImpl ci = ControllerImpl.getIstance();
 	
     private MapControllerImpl() {
     	
@@ -110,6 +110,7 @@ public class MapControllerImpl implements MapController {
     	
     		map.setElementOnMap(x, y, ShopElement.SHELF);
     	gridPane[x][y].getChildren().add(new ImageView(new Image("shelf.png")));
+    	ci.createNewShelf(x, y);
     	
     	
     	}else if(elem == ShopElement.YOU_ARE_HERE){

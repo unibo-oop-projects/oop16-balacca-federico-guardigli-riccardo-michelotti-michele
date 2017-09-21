@@ -16,7 +16,7 @@ public interface Shop {
     
     List<Garment> getistofGarment();
     
-    void addNewShelf(int n, int pX, int pY);
+    void addNewShelf(int pX, int pY);
     
     void deleteShelf(final int num);
     

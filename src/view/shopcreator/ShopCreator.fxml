@@ -96,20 +96,20 @@
                               </JFXButton>
                            </children>
                         </HBox>
-                        <JFXButton fx:id="btn_saveshop" onMouseClicked="#saveMapShop" prefWidth="90.0" text="Save Shop">
-                           <font>
-                              <Font name="System Bold" size="14.0" />
-                           </font>
-                           <VBox.margin>
-                              <Insets bottom="40.0" />
-                           </VBox.margin>
-                        </JFXButton>
                      </children>
                      <VBox.margin>
                         <Insets left="10.0" />
                      </VBox.margin>
                   </VBox>
-                  <Label text="Shelf select">
+                  <JFXButton fx:id="btn_insertgarment" onMouseClicked="#insertGarment" prefHeight="30.0" prefWidth="136.0" text="Insert Garment">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="20.0" />
+                     </VBox.margin>
+                  </JFXButton>
+                  <Label prefHeight="20.0" prefWidth="205.0" text="Shelf select       x         y">
                      <font>
                         <Font size="14.0" />
                      </font>
@@ -122,17 +122,27 @@
                   </Label>
                   <HBox prefHeight="100.0" prefWidth="200.0">
                      <children>
-                        <ChoiceBox fx:id="chb_shelfs" prefWidth="150.0">
+                        <ChoiceBox fx:id="chb_shelfs" prefWidth="60.0">
                            <HBox.margin>
-                              <Insets left="10.0" />
+                              <Insets left="15.0" />
                            </HBox.margin>
                         </ChoiceBox>
-                        <JFXButton fx:id="btn_insertgarment" onMouseClicked="#insertGarment" text="Insert Garment">
+                        <TextField fx:id="shelfXCoord" editable="false" prefWidth="40.0">
+                           <HBox.margin>
+                              <Insets left="15.0" />
+                           </HBox.margin>
+                        </TextField>
+                        <TextField fx:id="shelfYCoord" editable="false" prefWidth="40.0">
+                           <HBox.margin>
+                              <Insets left="5.0" />
+                           </HBox.margin>
+                        </TextField>
+                        <JFXButton fx:id="btn_search" onMouseClicked="#searchToShelf" text="Search..">
                            <font>
                               <Font name="System Bold" size="12.0" />
                            </font>
                            <HBox.margin>
-                              <Insets left="60.0" />
+                              <Insets left="35.0" />
                            </HBox.margin>
                         </JFXButton>
                      </children>

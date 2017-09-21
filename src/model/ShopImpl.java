@@ -60,8 +60,8 @@ public class ShopImpl implements Shop, Serializable{
     		return this.garmentList;
     }
     
-    public void addNewShelf(int n, int pX, int pY) {
-    		this.shelfCode.nextCode();
+    public void addNewShelf(int pX, int pY) {
+    		
     		Shelf s = new ShelfImpl(this.shelfCode.getCode(), pX, pY);
     		this.list.add(s);
     }

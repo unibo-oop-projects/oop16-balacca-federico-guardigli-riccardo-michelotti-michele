@@ -110,7 +110,8 @@ public class UsrGListImpl implements UsrGList{
 			}
 	}
 	 
-
+    
+  
 	private void clearFlb_list(FlowPane flp_list){
 	    	
 	    	flp_list.getChildren().clear();
