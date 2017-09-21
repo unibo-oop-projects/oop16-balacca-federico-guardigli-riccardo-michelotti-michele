@@ -151,9 +151,9 @@ public final class ItemdetailsController {
                         txt_url.getText(),chb_size.getValue());
             }
             if(mode==1) {
-               ci.modifyGarmentToshop(txt_name.toString(), Double.parseDouble(txt_price.toString()), chb_brand.getValue(),
-                        chk_discount.isSelected(), Integer.parseInt(txt_shelf.toString()), chb_type.getValue(),
-                        txt_url.toString(), chb_size.getValue(),code);
+               ci.modifyGarmentToshop(txt_name.getText(), Double.parseDouble(txt_price.getText()), chb_brand.getValue(),
+                        chk_discount.isSelected(), Integer.parseInt(txt_shelf.getText()), chb_type.getValue(),
+                        txt_url.getText(), chb_size.getValue(),code);
             }
             
             Stage stage = (Stage) btn_form.getScene().getWindow();

@@ -17,6 +17,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import model.Garment;
 import view.itemdetails.ItemdetailsController;
+import view.utils.Utils;
 
 
 
@@ -78,6 +79,7 @@ public class UsrGListImpl implements UsrGList{
 				    	
 				    	itc.setAdmin(true);
 				    	itc.setMode(1);
+				    	itc.setCode(elem.getCodeNum());
 				    	view.utils.Utils.newWindow( "/view/itemdetails/Itemdetails.fxml",itc);
 						
 					};
@@ -96,6 +98,28 @@ public class UsrGListImpl implements UsrGList{
 				Label label = new Label(elem.getName()+"\nIdCode: " + elem.getCodeNum());
 				label.setGraphic(image);
 				label.setContentDisplay(ContentDisplay.BOTTOM);
+				
+				
+				label.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
+					@Override
+					public void handle(MouseEvent event) {
+						ItemdetailsController ic = ItemdetailsController.getIstance();
+	    			    ic.setAdmin(false);
+	    				Utils.newWindow("/view/itemdetails/Itemdetails.fxml",ic);
+	    				ic.setCode(elem.getCodeNum());
+	    				ic.setImg_item(elem.getPhoto().toString());
+	                    ic.setTxt_name(elem.getName());
+	                    ic.setTxt_price(String.valueOf(elem.getPrice()));
+	                    ic.setChb_size(elem.getSize());
+	                    ic.setChb_brand(elem.getBrand());
+	                    ic.setChb_type(elem.getTypeDress());
+	                    ic.setTxt_shelf(String.valueOf(elem.getShelfNum()));
+	                    ic.setChk_discount(elem.getDiscount());
+	                    ic.setTargetShelf(elem.getShelfNum());
+						}
+					
+					}
+				);
 				
 				
 				borderPane.setCenter(label);

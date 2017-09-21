@@ -59,6 +59,7 @@ public final class LoginController {
     
     @FXML
     void login(MouseEvent event) {
+    	
         if(ci.loginMethod(txt_username.getText(), txt_password.getText())) {
             view.utils.Utils.changeFxml(btn_login, "/view/shopcreator/ShopCreator.fxml",scc);
         }
