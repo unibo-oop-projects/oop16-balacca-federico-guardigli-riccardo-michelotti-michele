@@ -16,13 +16,13 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
             <BorderPane BorderPane.alignment="CENTER">
                <top>
-                  <Label fx:id="lbl_title" text="Item detail" BorderPane.alignment="CENTER">
+                  <Label fx:id="lbl_title" text="Item info" BorderPane.alignment="CENTER">
                      <font>
                         <Font size="24.0" />
                      </font>
@@ -31,7 +31,6 @@
                <center>
                   <FlowPane alignment="CENTER" hgap="10.0" BorderPane.alignment="CENTER">
                      <children>
-                        <ImageView fx:id="img_item" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
                         <GridPane fx:id="grd_shop" alignment="CENTER" prefHeight="312.0" prefWidth="400.0" style="-fx-background-color: #fff; -fx-border-width: 3; -fx-border-color: #000;">
                            <columnConstraints>
                               <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -56,6 +55,7 @@
                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                            </rowConstraints>
                         </GridPane>
+                        <ImageView fx:id="img_item" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
                      </children>
                      <padding>
                         <Insets top="10.0" />
