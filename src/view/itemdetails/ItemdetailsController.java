@@ -92,7 +92,7 @@ public final class ItemdetailsController {
     
     private Boolean Admin=false;
     
-    private long code;
+    private int code;
 
     private int mode = 0; //0 : add   1 : change
     
@@ -151,9 +151,9 @@ public final class ItemdetailsController {
                         txt_url.getText(),chb_size.getValue());
             }
             if(mode==1) {
-               /* ci.modifyGarment(num,txt_name.toString(), Double.parseDouble(txt_price.toString()), chb_brand.getValue(),
+               ci.modifyGarmentToshop(txt_name.toString(), Double.parseDouble(txt_price.toString()), chb_brand.getValue(),
                         chk_discount.isSelected(), Integer.parseInt(txt_shelf.toString()), chb_type.getValue(),
-                        txt_url.toString(), chb_size.getValue());*/
+                        txt_url.toString(), chb_size.getValue(),code);
             }
             
             Stage stage = (Stage) btn_form.getScene().getWindow();
@@ -241,11 +241,7 @@ public final class ItemdetailsController {
          }
          return flag;
      }
-     
-     public void setCode(long code) {
-         this.code = code;
-     }
-    
+         
      public void setImg_item(String url) {
          img_item.setImage(new Image(url));
      }
@@ -289,5 +285,9 @@ public final class ItemdetailsController {
     public void setMode(int val) {
 		mode = val;
 	}
+    
+    public void setCode(long val) {
+        code = (int) val;
+    }
 
 }
