@@ -1,6 +1,5 @@
 package controller;
 
-import java.util.stream.Collectors;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -68,7 +67,6 @@ public class MapControllerImpl implements MapController {
 		
 	}
 
-
 	
 	public void drawTargetShelf(int num, Pane[][] gridPane){
 		
@@ -79,6 +77,7 @@ public class MapControllerImpl implements MapController {
 		
 		
 	}
+	
 	
 	public ShelfImpl searchTargetShelf(int num){
 	
@@ -114,6 +113,7 @@ public class MapControllerImpl implements MapController {
     	map.setAngleElement(x, y, ANGLE_ZERO);
     	
     }
+    
     
     private void addElement(int x, int y, Pane[][] gridPane, ShopElement elem){
     	
