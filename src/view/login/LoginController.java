@@ -4,11 +4,16 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXPasswordField;
+import com.jfoenix.controls.JFXTextField;
 
+import controller.ControllerImpl;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
 import view.shopcreator.ShopCreatorController;
+import view.utils.Utils;
 
 public final class LoginController {
 
@@ -20,6 +25,12 @@ public final class LoginController {
     
     @FXML
     private JFXButton btn_login;
+    
+    @FXML
+    private JFXTextField txt_username;
+
+    @FXML
+    private JFXPasswordField txt_password;
     
     @FXML
     private VBox vbox_menu;
@@ -39,6 +50,7 @@ public final class LoginController {
     
 
     ShopCreatorController scc = ShopCreatorController.getIstance();
+    ControllerImpl ci = ControllerImpl.getIstance();
     
     @FXML
     void initialize() {
@@ -47,7 +59,12 @@ public final class LoginController {
     
     @FXML
     void login(MouseEvent event) {
-    	view.utils.Utils.changeFxml(btn_login, "/view/shopcreator/ShopCreator.fxml",scc);
+        if(ci.loginMethod(txt_username.getText(), txt_password.getText())) {
+            view.utils.Utils.changeFxml(btn_login, "/view/shopcreator/ShopCreator.fxml",scc);
+        }
+        else {
+            Utils.alert(AlertType.WARNING, "WRONG INPUTS", "Attention", "Check your inputs");
+        }
 
     }
 }

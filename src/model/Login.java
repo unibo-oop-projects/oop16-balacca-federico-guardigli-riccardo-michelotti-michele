@@ -20,7 +20,7 @@ public class Login {
     }
 	
 	public boolean match(String usr, String pwd) {
-		if(this.ADMINUSR==usr && this.ADMINPWD==pwd) {
+		if(this.ADMINUSR.equals(usr) && this.ADMINPWD.equals(pwd)) {
 			return true;
 		}
 		return false;
