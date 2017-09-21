@@ -21,30 +21,38 @@ public class ControllerImpl implements Controller{
 	
 		private SearchControllerImpl sci = SearchControllerImpl.getIstance();
 		private ShopImpl shop = ShopImpl.getIstance();	
-		private static ControllerImpl istance=null; //riferimento all' istanza
+		private static ControllerImpl istance=null; 
 
 
 
-	    public ControllerImpl() {}//costruttore
+	    private ControllerImpl() {}
 
+	    
+	    
 	    public static ControllerImpl getIstance() {
-	        synchronized (ControllerImpl.class) {
-	            if(istance==null){
-	                    istance = new ControllerImpl();
-	            }
-	        }
-	        return istance;
+	    	
+	    		synchronized (ControllerImpl.class) {
+	            
+	    				if(istance==null){
+	            	
+	    						istance = new ControllerImpl();
+	    				}
+	    		}
+	    		
+	    		return istance;
 	    }	  
 
+	    
 	    public List<Shelf> getShelfList(){
 	    	
-	    	return this.shop.getListofShelfs();
+	    		return this.shop.getListofShelfs();
+	    	
 	    }
 	    
 	    
 	    public void createNewShelf(int x, int y){
 	    	
-	    	this.shop.addNewShelf(x, y);
+	    		this.shop.addNewShelf(x, y);
 	    	
 	    }
 	    
@@ -52,7 +60,7 @@ public class ControllerImpl implements Controller{
 		@Override
 		public List<Garment> getGarmentList() {
 			
-			return this.shop.getistofGarment();
+				return this.shop.getistofGarment();
 			
 		}
 		
@@ -60,63 +68,63 @@ public class ControllerImpl implements Controller{
 		@Override
 		public void createNewGarment(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String uri, DressSize size) {
 			
-			GarmentManager.addGarmentToShop(name, price, brand, discount, shelfN, type, uri, size, this.shop);
-			this.saveShop();
-			ShopCreatorController shopCreator = ShopCreatorController.getIstance();
-			UsrGListImpl flowPane = UsrGListImpl.getIstance();
-			flowPane.garmentListView(shop.getistofGarment(), shopCreator.getFlp_list());
+				GarmentManager.addGarmentToShop(name, price, brand, discount, shelfN, type, uri, size, this.shop);
+				this.saveShop();
+				ShopCreatorController shopCreator = ShopCreatorController.getIstance();
+				UsrGListImpl flowPane = UsrGListImpl.getIstance();
+				flowPane.garmentListView(shop.getistofGarment(), shopCreator.getFlp_list());
 			
 		}
 		
 		
 		@Override
 		public void deleteGarmentToShop(long code) {
-			GarmentManager.DeleteGarment(code, this.shop);
-			this.saveShop();
-			ShopCreatorController shopCreator = ShopCreatorController.getIstance();
-			UsrGListImpl flowPane = UsrGListImpl.getIstance();
-			flowPane.garmentListView(shop.getistofGarment(), shopCreator.getFlp_list());
 			
-			
+				GarmentManager.DeleteGarment(code, this.shop);
+				this.saveShop();
+				ShopCreatorController shopCreator = ShopCreatorController.getIstance();
+				UsrGListImpl flowPane = UsrGListImpl.getIstance();
+				flowPane.garmentListView(shop.getistofGarment(), shopCreator.getFlp_list());
+					
 		}
 		
 		
 		public void modifyGarmentToshop(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String uri, DressSize size, long code){
 			
-			shop.modifyGarment(GarmentManager.searchGarmentToShop(code, shop), name, price, brand, discount, shelfN, type, uri, size);
+				shop.modifyGarment(GarmentManager.searchGarmentToShop(code, shop), name, price, brand, discount, shelfN, type, uri, size);
 		}
 				
 	    
-	@Override
+		@Override
 		public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax ) {
 		
-		//refresh();
-		
-		return sci.search(this.shop.getistofGarment(), dress, brand, size, onSale, priceMin, priceMax);
+				return sci.search(this.shop.getistofGarment(), dress, brand, size, onSale, priceMin, priceMax);
 	
-	}
+		}
 	
 
-	@Override
+		@Override
 		public boolean loginMethod(String username, String password) {
 		
-		Login login = Login.getIstance();
-  	    return login.match(username, password);	
+				Login login = Login.getIstance();
+		  	    return login.match(username, password);	
 			
-	}
+		}
 	
 	
 		public void saveShop() {
 		
-		SerializerController.saveShop(shop);
+				SerializerController.saveShop(shop);
+		
 		}
 	   
 	
-	@Override
+		@Override
 		public void loadShop() throws ClassNotFoundException, IOException {
 
-		   this.shop = SerializerController.loadShop(this.shop);
-	}
+			this.shop = SerializerController.loadShop(this.shop);
+	
+	    }
 
 	
 }

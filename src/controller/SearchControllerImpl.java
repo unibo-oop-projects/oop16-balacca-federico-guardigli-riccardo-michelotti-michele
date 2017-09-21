@@ -11,63 +11,67 @@ import view.filterbar.FilterBarController;
 
 public class SearchControllerImpl implements SearchController {
 	
-	private List<Garment> itemViewList;
-	private FilterBarController fbc = FilterBarController.getIstance();
-	
-	
-	 private static SearchControllerImpl istance=null; //riferimento all' istanza
+		private List<Garment> itemViewList;
+		private FilterBarController fbc = FilterBarController.getIstance();
+		
+		private static SearchControllerImpl istance=null; 
 
-	    private SearchControllerImpl() {}//costruttore
+		
+		
+	    private SearchControllerImpl() {}
 
+	    
 	    public static SearchControllerImpl getIstance() {
-	        synchronized (SearchControllerImpl.class) {
-	            if(istance==null){
-	                    istance = new SearchControllerImpl();
-	            }
-	        }
-	        return istance;
+	    	
+	        	synchronized (SearchControllerImpl.class) {
+	        			
+	        			if(istance==null){
+	        				
+	        					istance = new SearchControllerImpl();
+	        			
+	        			}
+	        	}
+	        	
+	        	return istance;
+	        	
 	    }
 	    
 	
-  public List<Garment> search(List<Garment> list, TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax ) {
+	    public List<Garment> search(List<Garment> list, TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax ) {
 		
 		
-		this.itemViewList = list;
+	    		this.itemViewList = list;
 		
-		if(dress != TypeDress.ANY){
+	    		if(dress != TypeDress.ANY){
 			
-			this.itemViewList = SearchImpl.searchByType(itemViewList, dress);
+	    				this.itemViewList = SearchImpl.searchByType(itemViewList, dress);
 			
-		}
+	    		}
 		
-		if(fbc.isAdvfilterson()){
+	    		if(fbc.isAdvfilterson()){
 			
 			
-			this.itemViewList = SearchImpl.searchByPrice(itemViewList, priceMin, priceMax);
+	    				this.itemViewList = SearchImpl.searchByPrice(itemViewList, priceMin, priceMax);
 		
-		    if( brand != Brand.ANY){
+	    				if( brand != Brand.ANY){
 			
-			    this.itemViewList = SearchImpl.searchByBrand(itemViewList, brand);
+	    						this.itemViewList = SearchImpl.searchByBrand(itemViewList, brand);
 			
-		    }
+	    				}
 		
-		    if ( size != DressSize.ANY){
+	    				if ( size != DressSize.ANY){
 			
-		    	this.itemViewList = SearchImpl.searchBySize(itemViewList, size);
+	    						this.itemViewList = SearchImpl.searchBySize(itemViewList, size);
 			
-		    }
+	    				}
 		
-		    if (onSale == true){
+	    				if (onSale == true){
 			
-		    	this.itemViewList = SearchImpl.searchByDiscount(itemViewList);
-		    }
-		    
-		    
+	    						this.itemViewList = SearchImpl.searchByDiscount(itemViewList);
+	    						
+	    				}	
+	    		}
 		
-		}
-		
-		return this.itemViewList;
-	}
-	
-
+	    		return this.itemViewList;
+	    }
 }
