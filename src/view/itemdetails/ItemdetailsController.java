@@ -34,6 +34,7 @@ import model.ShopImpl;
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
+import view.email.EmailController;
 import view.shopcreator.ShopMapImpl;
 import view.utils.Utils;
 
@@ -86,6 +87,9 @@ public final class ItemdetailsController {
     
     @FXML
     private JFXButton btn_form;
+    
+    @FXML
+    private JFXButton btn_form1;
 
     @FXML
     private VBox vbox_menu;
@@ -163,6 +167,14 @@ public final class ItemdetailsController {
             Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Check the inputs!");
         }
     }
+    
+    @FXML
+    void OpenMail(MouseEvent event) {
+        EmailController ec = EmailController.getIstance();
+        Utils.newWindow("/view/email/Email.fxml",ec);
+        ec.setProd(txt_name.getText());
+
+    }
 
     @FXML
     void updateImage(ActionEvent event) {
@@ -206,6 +218,8 @@ public final class ItemdetailsController {
     	chk_discount.setDisable(false);
         btn_form.setOpacity(1);
         btn_form.setDisable(false);
+        btn_form1.setOpacity(1);
+        btn_form1.setDisable(false);
     	
     	for (Node node : vbox_content.getChildren()) {
             if (node instanceof JFXTextField) {

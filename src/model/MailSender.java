@@ -19,7 +19,12 @@ public class MailSender {
 	  props.put("mail.smtp.auth", true);
 	  
 
-	  Session session = Session.getDefaultInstance(props, null);
+	  Session session = Session.getDefaultInstance(props,
+	          new Authenticator() {
+                protected PasswordAuthentication  getPasswordAuthentication() {
+                    return new PasswordAuthentication(
+                                username+"@gmail.com", password);
+                }});
 	  session.setDebug(debug);
 	 
 	  Message msg = new MimeMessage(session);

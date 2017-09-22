@@ -3,8 +3,12 @@ package controller;
 
 import java.io.IOException;
 import java.util.List;
+
+import javax.mail.MessagingException;
+
 import model.Garment;
 import model.Login;
+import model.MailSender;
 import model.Shelf;
 import utilities.Brand;
 import utilities.DressSize;
@@ -111,6 +115,17 @@ public class ControllerImpl implements Controller{
 		  	    return login.match(username, password);	
 			
 		}
+		
+        public void SendMail(String recipients[ ], String subject, String message , String from, String username, String password) {
+        
+            MailSender mail = new MailSender();
+            try {
+                mail.inviaMail(recipients, subject, message, from, username, password);
+            } catch (MessagingException e) {
+                e.printStackTrace();
+            }
+            
+        }
 	
 	
 		public void saveShop() {

@@ -159,14 +159,23 @@
             </FlowPane>
          </center>
          <bottom>
-            <JFXButton fx:id="btn_form" buttonType="FLAT" disable="true" onMouseClicked="#sendForm" opacity="0.0" ripplerFill="LIME" style="-fx-background-color: #f1f1f1;" text="OK" BorderPane.alignment="CENTER">
-               <font>
-                  <Font size="18.0" />
-               </font>
+            <FlowPane alignment="CENTER" columnHalignment="CENTER" BorderPane.alignment="CENTER">
                <BorderPane.margin>
                   <Insets top="10.0" />
                </BorderPane.margin>
-            </JFXButton>
+               <children>
+                  <JFXButton fx:id="btn_form" buttonType="FLAT" disable="true" onMouseClicked="#sendForm" opacity="0.0" ripplerFill="LIME" style="-fx-background-color: #f1f1f1;" text="OK">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+                  <JFXButton fx:id="btn_form1" buttonType="FLAT" disable="true" layoutX="10.0" layoutY="10.0" onMouseClicked="#OpenMail" opacity="0.0" ripplerFill="LIME" style="-fx-background-color: #f1f1f1;" text="Out of stock?">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </JFXButton>
+               </children>
+            </FlowPane>
          </bottom>
       </BorderPane>
       <VBox fx:id="vbox_menu" pickOnBounds="false" AnchorPane.leftAnchor="5.0" AnchorPane.topAnchor="20.0" />
