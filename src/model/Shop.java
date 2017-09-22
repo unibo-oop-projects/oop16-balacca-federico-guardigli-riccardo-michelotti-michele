@@ -18,7 +18,7 @@ public interface Shop {
     
     void addNewShelf(int pX, int pY);
     
-    void deleteShelf(final int num);
+    void deleteShelf(final int x, final int y);
     
     void modifyShelf(final int num, int nX, int nY, int n);
     

@@ -2,6 +2,7 @@ package model;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import utilities.Brand;
@@ -71,8 +72,21 @@ public class ShopImpl implements Shop, Serializable{
     		this.list.add(s);
     }
     
-    public void deleteShelf(final int num) {
-    		this.list.remove(num);
+    public void deleteShelf(final int x, final int y) {
+    		
+    	
+    	
+    	for (Iterator<Shelf> iterator = this.list.iterator(); iterator.hasNext(); ) {
+		    
+			Shelf shelf = iterator.next();
+			
+			if (shelf.getPosXShelf() == x && shelf.getPosYShelf() == y) {
+       
+					iterator.remove();
+    
+			}			
+    	}
+    		
     }
     
     public void modifyShelf(final int num, int nX, int nY, int n) {

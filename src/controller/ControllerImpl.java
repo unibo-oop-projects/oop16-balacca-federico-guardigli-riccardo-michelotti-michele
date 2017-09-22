@@ -56,6 +56,12 @@ public class ControllerImpl implements Controller{
 	    	
 	    }
 	    
+	    public void deleteShelf(int x, int y){
+	    	
+	    	this.shop.deleteShelf(x, y);
+	    	
+	    }
+	    
 	    
 		@Override
 		public List<Garment> getGarmentList() {

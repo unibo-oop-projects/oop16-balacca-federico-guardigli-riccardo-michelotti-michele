@@ -10,6 +10,7 @@ import controller.SerializerController;
 import javafx.fxml.FXML;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
@@ -142,25 +143,30 @@ public final class ShopCreatorController {
     @FXML
     public void insertElement(MouseEvent event) throws ClassNotFoundException, IOException {
     	
-    	setCoord();
-    	manager.addNewElement(x, y, csb_element.getValue(), gridPane, map);
-    	this.manager.setAngleOfElement(x, y, gridPane, map);
-    	this.gridPane[x][y].setVisible(true);
-    	if(map.getElementFromMap(x, y) == ShopElement.SHELF){
-    		chbShelfSet();
+    	if(setCoord()){
+    	
+    		this.manager.addNewElement(x, y, csb_element.getValue(), gridPane, map);
+    		this.manager.setAngleOfElement(x, y, gridPane, map);
+    		this.gridPane[x][y].setVisible(true);
+    		
+    		if(map.getElementFromMap(x, y) == ShopElement.SHELF){
+    			chbShelfSet();
+    		}
+    		
+    		saveMapShop(); 
+    		ci.saveShop();
     	}
-    	saveMapShop(); 
-    	ci.saveShop();
     } 
         
     
     @FXML
     public void RotateElement(MouseEvent event) {
     	    	
-    	setCoord();
-    	this.map.getShopMap()[x][y].modifyAngle();
-    	this.manager.setAngleOfElement(x, y, gridPane, map);
-    	saveMapShop();
+    	if(setCoord()){
+	    	this.map.getShopMap()[x][y].modifyAngle();
+	    	this.manager.setAngleOfElement(x, y, gridPane, map);
+	    	saveMapShop();
+    	}
 
     }
     
@@ -168,9 +174,16 @@ public final class ShopCreatorController {
     @FXML
     public void deleteElement(MouseEvent event) {
     	
-    	setCoord();
-    	this.manager.deleteElementOnMap(x, y, gridPane, map);
-    	saveMapShop();
+    	if(setCoord()){
+    		
+    		this.manager.deleteElementOnMap(x, y, gridPane, map);
+    		chbShelfSet();
+    		clearMap();
+    		manager.loadMap(gridPane, grd_shop, map);
+    		
+    		saveMapShop();
+    		ci.saveShop();
+    	}    	
     }
     
     
@@ -182,12 +195,14 @@ public final class ShopCreatorController {
     	
     	if(this.chb_shelfs.getValue() == ALL_SHELF){
     		
+    		clearMap();
     		this.manager.loadMap(gridPane, grd_shop, map);
     		flowPane.garmentListView(ci.getGarmentList(), flp_list);
     		
     	}else{
     		
 	    	int nShelf = Integer.parseInt(this.chb_shelfs.getValue());
+	    	clearMap();
 	    	this.manager.loadMap(gridPane, grd_shop, map);
 	    	this.manager.drawTargetShelf(nShelf, gridPane);
 	    	flowPane.garmentListView(SearchImpl.searchByShelf(ci.getGarmentList(), nShelf), flp_list);
@@ -210,10 +225,56 @@ public final class ShopCreatorController {
    }
     
     
-    private void setCoord(){
+    private boolean setCoord(){
     	
-    	this.x = Integer.parseInt(this.txt_xcoord.getText())-1;
-    	this.y = Integer.parseInt(this.txt_ycoord.getText())-1;
+    	try{
+    		
+    	    this.x = Integer.parseInt(this.txt_xcoord.getText())-1;
+    	    
+    	}catch(Exception e){
+    		
+    		Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Value of X is not Number!");
+    		return false;
+    	    
+    	  }
+    	
+    	if(this.x < 0){
+    		
+    		Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Value of X is too Smaller!");
+    		return false;
+    	}
+    	
+    	if( this.x > 9){
+    		
+    		Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Value of X is too Greater!");
+    		return false;
+    	}
+    	
+    	
+    	try{
+    		
+    	    this.y = Integer.parseInt(this.txt_ycoord.getText())-1;
+    	    
+    	}catch(Exception e){
+    		
+    		Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Value of Y is not Number!");
+    		return false;
+    	    
+    	  }
+    	
+    	if(this.y < 0){
+    		
+    		Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Value of Y is too Smaller!");
+    		return false;
+    	}
+    	
+    	if( this.y > 7){
+    		
+    		Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Value of Y is too Greater!");
+    		return false;
+    	}
+    	
+    	return true;
     }
        
     
@@ -226,7 +287,7 @@ public final class ShopCreatorController {
     private void chbShelfSet(){
     	
     	this.chb_shelfs.getItems().clear();
-    	insertShelfNum(this.ALL_SHELF);
+    	insertShelfNum(ALL_SHELF);
     	for(Shelf shelf : ci.getShelfList()){
     		
     		insertShelfNum(Integer.toString(shelf.getNShelf()));
@@ -239,8 +300,13 @@ public final class ShopCreatorController {
     	
     	SerializerController.saveShopMap(map);
     	
-    }
+    }    
     
+    
+    private void clearMap(){
+    	
+    	this.grd_shop.getChildren().clear();
+    }
     
 }
 

@@ -114,7 +114,14 @@ public class MapControllerImpl implements MapController {
 	
 	
 	    public void deleteElementOnMap(int x, int y, Pane[][] gridPane, ShopMapImpl map){
+	    	    
 	    	
+	    		if(map.getElementFromMap(x, y) == ShopElement.SHELF){
+	    			
+	    			ci.deleteShelf(x, y);
+	    		
+	    		}
+	    		
 		    	gridPane[x][y].getChildren().clear();
 		    	gridPane[x][y].setVisible(false);
 		    	map.setElementOnMap(x, y, ShopElement.NONE);

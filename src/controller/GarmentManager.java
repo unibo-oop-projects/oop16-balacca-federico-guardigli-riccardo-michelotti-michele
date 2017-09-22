@@ -23,18 +23,7 @@ public class GarmentManager {
 		static void modifyGarmentToShop(ShopImpl shop, String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type,String uri, DressSize size, long code){
 			
 			shop.modifyGarment(name, price, brand, discount, shelfN, type, uri, size, code);
-    		/*for(Garment elem : shop.getistofGarment()){
-    			if(elem.getCodeNum() == code){
-    				elem.setName(name);
-    				elem.setPrice(price);
-    				elem.setBrand(brand);
-    				elem.setDiscount(discount);
-    				elem.setShelfNum(shelfN);
-    				elem.setType(type);
-    				elem.setPhoto(uri);
-    				elem.setSize(size);
-    			}
-    		}*/
+   
 		}
 		
 		
