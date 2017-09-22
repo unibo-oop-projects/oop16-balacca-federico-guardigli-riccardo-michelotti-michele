@@ -178,8 +178,7 @@ public final class ShopCreatorController {
     		
     		this.manager.deleteElementOnMap(x, y, gridPane, map);
     		chbShelfSet();
-    		clearMap();
-    		manager.loadMap(gridPane, grd_shop, map);
+    		refreshMap();
     		
     		saveMapShop();
     		ci.saveShop();
@@ -195,15 +194,14 @@ public final class ShopCreatorController {
     	
     	if(this.chb_shelfs.getValue() == ALL_SHELF){
     		
-    		clearMap();
-    		this.manager.loadMap(gridPane, grd_shop, map);
+    		refreshMap();
     		flowPane.garmentListView(ci.getGarmentList(), flp_list);
     		
     	}else{
     		
 	    	int nShelf = Integer.parseInt(this.chb_shelfs.getValue());
-	    	clearMap();
-	    	this.manager.loadMap(gridPane, grd_shop, map);
+	    	refreshMap();
+	    	
 	    	this.manager.drawTargetShelf(nShelf, gridPane);
 	    	flowPane.garmentListView(SearchImpl.searchByShelf(ci.getGarmentList(), nShelf), flp_list);
 	    	
@@ -303,9 +301,10 @@ public final class ShopCreatorController {
     }    
     
     
-    private void clearMap(){
+    private void refreshMap(){
     	
     	this.grd_shop.getChildren().clear();
+    	this.manager.loadMap(gridPane, grd_shop, map);
     }
     
 }
