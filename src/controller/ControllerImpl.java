@@ -120,7 +120,7 @@ public class ControllerImpl implements Controller{
         
             MailSender mail = new MailSender();
             try {
-                mail.inviaMail(recipients, subject, message, from, username, password);
+                mail.sendMail(recipients, subject, message, from, username, password);
             } catch (MessagingException e) {
                 e.printStackTrace();
             }

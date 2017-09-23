@@ -4,8 +4,11 @@ import java.io.Serializable;
 
 public class ShelfImpl implements Shelf, Serializable{
 	
-    private static final long serialVersionUID = 3128127662140126605L;
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private int progressiveNum;
 	private int posX;
 	private int posY;
@@ -17,7 +20,7 @@ public class ShelfImpl implements Shelf, Serializable{
 	}
 
 	@Override
-	public Integer getNShelf() {
+	public int getNShelf() {
 		// TODO Auto-generated method stub
 		return progressiveNum;
 	}
