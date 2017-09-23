@@ -55,10 +55,15 @@ public final class Utils {
 					if(FxmlFile.contains("Speech")){
 						//per gestire l'uscita
 						Recognizer.State stato=State.DEALLOCATED;
-						Utils.playSound("SpeechOff.wav");   
+						Utils.playSound("SpeechOff.wav");  
+						//Recognizer.this.getState();
+						//con SetState() public
+						//Recognizer.this.setState(Recognizer.State.DEALLOCATED);
 					}
 				}
 			}); 
+		/*	Recognizer recognizer=Recognizer.this;
+			recognizer.getState();*/
 		} catch (IOException e) {
 			e.printStackTrace();
 		}

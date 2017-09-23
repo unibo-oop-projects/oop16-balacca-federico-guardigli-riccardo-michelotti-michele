@@ -2,6 +2,7 @@ package speech.model;
 
 
 import edu.cmu.sphinx.api.Configuration;
+
 import edu.cmu.sphinx.api.LiveSpeechRecognizer;
 import edu.cmu.sphinx.recognizer.Recognizer;
 import edu.cmu.sphinx.recognizer.Recognizer.State;
@@ -33,6 +34,8 @@ import com.github.fedy2.weather.data.Channel;
 import com.github.fedy2.weather.data.Forecast;
 import com.github.fedy2.weather.data.unit.DegreeUnit;
 
+
+ //use of the jsgf grammar, contained in config_speech
 
 //PS: ho lasciato i Sysout per sicurezza, così almeno le stampe si vedono anche su console
 
@@ -214,11 +217,11 @@ public class SpeechModelImpl implements SpeechModel{
 				SetOutput("Speech Recognition exited");
 				stopRecognition();
 				
-				Recognizer.State status=State.DEALLOCATED;
+				/*Recognizer.State status=State.DEALLOCATED;
 				if(status==State.RECOGNIZING){
 					status=State.DEALLOCATED;
 				}
-				System.out.println(status);
+				System.out.println(status);*/
 				break;
 			}
 
