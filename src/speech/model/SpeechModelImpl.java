@@ -82,7 +82,7 @@ public class SpeechModelImpl implements SpeechModel{
 
 	private Configuration configuration;
 	private LiveSpeechRecognizer jsgfRecognizer ;
-	private static SpeechModelImpl instance;
+	private static SpeechModel instance;
 	private boolean flag;
 	private ActionEvent event;
 

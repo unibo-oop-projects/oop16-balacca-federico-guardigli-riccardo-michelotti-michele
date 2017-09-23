@@ -8,6 +8,7 @@ public interface Speech_Controller {
 	void enableVoiceRecognition();
 	
 	void setModel(SpeechModel model);
+	
 
 
 }
