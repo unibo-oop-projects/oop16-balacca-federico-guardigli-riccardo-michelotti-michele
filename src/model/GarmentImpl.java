@@ -1,17 +1,16 @@
 package model;
 
-import java.io.IOException;
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-
 import utilities.Brand;
 import utilities.DressSize;
 import utilities.TypeDress;
 
 public class GarmentImpl implements Garment, Serializable{
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private String name;
 	private double price;
 	private Brand brand;
@@ -84,12 +83,12 @@ public class GarmentImpl implements Garment, Serializable{
 	}
 	
 	public long getCodeNum(){
-		
+		// TODO Auto-generated method stub
 		return this.codeNum;
 	}
 
 	public void setName(String name){
-		
+		// TODO Auto-generated method stub
 		this.name = name;
 	}
 	
@@ -100,6 +99,7 @@ public class GarmentImpl implements Garment, Serializable{
 	}
 	
 	public void setType(TypeDress dress){
+		// TODO Auto-generated method stub
 		this.type = dress;
 	}
 	
@@ -110,10 +110,12 @@ public class GarmentImpl implements Garment, Serializable{
 	}
 	
 	public void setBrand(Brand brand){
+		// TODO Auto-generated method stub
 		this.brand = brand;
 	}
 	
 	public void setSize(DressSize size){
+		// TODO Auto-generated method stub
 		this.size = size;
 	}
 	

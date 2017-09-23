@@ -5,8 +5,23 @@ import javax.mail.internet.*;
 import java.util.*;
 
 public class MailSender {
+	
+	/**
+	 * this generic class is used to send a mail to a specif recipient using google smtp server
+	 */
+	
+	/**
+	 * this method send a mail when a product is out of stock
+	 * @param recipients
+	 * @param subject
+	 * @param message
+	 * @param from
+	 * @param username
+	 * @param password
+	 * @throws MessagingException
+	 */
 	 
-	public void inviaMail(String recipients[ ], String subject, String message , String from, String username, String password) throws MessagingException
+	public void sendMail(String recipients[ ], String subject, String message , String from, String username, String password) throws MessagingException
 	{
 	  boolean debug = false;
 	 

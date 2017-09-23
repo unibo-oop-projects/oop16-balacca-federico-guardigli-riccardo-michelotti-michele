@@ -20,7 +20,6 @@ public class ShopImpl implements Shop, Serializable{
 	private static ShopImpl istance=null; //riferimento all' istanza
 	private IdCodeCounterImpl dressCode;
 	private ShelfCodeCounterImpl shelfCode;
-
 	
 	private ShopImpl() {
 		dressCode=new IdCodeCounterImpl();
@@ -37,17 +36,23 @@ public class ShopImpl implements Shop, Serializable{
         return istance;
     }
 	
+	@Override
     public void insertNewGarment(String name, double price, Brand brand, boolean discount, int shelfN, TypeDress type, String URI, DressSize size, long codeNum) {
-    		Garment g = new GarmentImpl(name, price, brand, discount, shelfN, type, URI, size, codeNum);
+		// TODO Auto-generated method stub
+		Garment g = new GarmentImpl(name, price, brand, discount, shelfN, type, URI, size, codeNum);
     		this.garmentList.add(g);
     }
     
+	@Override
     public void deleteGarment(final int num) {
+		// TODO Auto-generated method stub
     		garmentList.remove(num);
     }
     
+	@Override
     public void modifyGarment(String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size, long code) {
-    		for(Garment elem : this.garmentList){
+		// TODO Auto-generated method stub
+		for(Garment elem : this.garmentList){
     			if(elem.getCodeNum() == code){
     				elem.setName(name);
     				elem.setPrice(price);
@@ -62,63 +67,65 @@ public class ShopImpl implements Shop, Serializable{
     		}
     }
     
+	@Override
     public List<Garment> getistofGarment(){
+		// TODO Auto-generated method stub
     		return this.garmentList;
     }
     
+	@Override
     public void addNewShelf(int pX, int pY) {
-    		
+		// TODO Auto-generated method stub
     		Shelf s = new ShelfImpl(this.shelfCode.getCode(), pX, pY);
     		this.list.add(s);
     }
     
+	@Override
     public void deleteShelf(final int x, final int y) {
-    		
-    	
-    	
-    	for (Iterator<Shelf> iterator = this.list.iterator(); iterator.hasNext(); ) {
-		    
+		// TODO Auto-generated method stub
+    		for (Iterator<Shelf> iterator = this.list.iterator(); iterator.hasNext(); ) { 
 			Shelf shelf = iterator.next();
-			
 			if (shelf.getPosXShelf() == x && shelf.getPosYShelf() == y) {
-       
-					iterator.remove();
-    
+				iterator.remove();
 			}			
-    	}
+		}
     		
     }
     
+	@Override
     public void modifyShelf(final int num, int nX, int nY, int n) {
+		// TODO Auto-generated method stub
     		this.list.get(num).setPosShelf(nX, nY);
     		this.list.get(num).setNShelf(n);
     }
    
+	@Override
 	public List<Shelf> getListofShelfs() { //La lista degli scaffali equivale automaticamente alla mappa del negozio
 		// TODO Auto-generated method stub
 		return this.list;
 	}
 	
-	public void setListofGarment(List<Garment> list) {
-		this.garmentList=list;
-	}
-	
-	public void setListofShelfs(List<Shelf> list) {
-		this.list=list;
-	}
-	
+	@Override
 	public int getPositionX(ShelfImpl s){
+		// TODO Auto-generated method stub
 		return s.getPosXShelf();
 	}
+	
+	@Override
 	public int getPositionY(ShelfImpl s){
+		// TODO Auto-generated method stub
 		return s.getPosYShelf();
 	}
 	
+	@Override
 	public IdCodeCounterImpl getCodeCounter() {
+		// TODO Auto-generated method stub
 		return this.dressCode;
 	}
 	
+	@Override
 	public ShelfCodeCounterImpl getShelfCodeCounter() {
+		// TODO Auto-generated method stub
 		return this.shelfCode;
 	}
 	

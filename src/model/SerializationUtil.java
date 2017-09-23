@@ -8,9 +8,14 @@ import java.io.ObjectOutputStream;
 
 public class SerializationUtil {
 
-	// Deserialize di un oggetto
-	public static Object deserialize(String fileName) throws IOException,
-			ClassNotFoundException {
+	/**
+	 * this method is used to serialize a generic object
+	 * @param fileName
+	 * @return object
+	 * @throws IOException
+	 * @throws ClassNotFoundException
+	 */
+	public static Object deserialize(String fileName) throws IOException, ClassNotFoundException {
 		FileInputStream fis = new FileInputStream(fileName);
 		ObjectInputStream ois = new ObjectInputStream(fis);
 		Object obj = ois.readObject();
@@ -18,7 +23,12 @@ public class SerializationUtil {
 		return obj;
 	}
 
-	// Serialize di un oggetto
+	/**
+	 * this method is used to deserialize a generic object
+	 * @param obj
+	 * @param fileName
+	 * @throws IOException
+	 */
 	public static void serialize(Object obj, String fileName) throws IOException {
 		FileOutputStream fos = new FileOutputStream(fileName);
 		ObjectOutputStream oos = new ObjectOutputStream(fos);
