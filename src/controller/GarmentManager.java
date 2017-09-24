@@ -30,7 +30,7 @@ public class GarmentManager {
 		
 		static void deleteGarmentToShop(long code, ShopImpl shop){
 			
-				for (Iterator<Garment> iterator = shop.getistofGarment().iterator(); iterator.hasNext(); ) {
+				for (Iterator<Garment> iterator = shop.getListofGarment().iterator(); iterator.hasNext(); ) {
 			    
 						Garment garment = iterator.next();
 						

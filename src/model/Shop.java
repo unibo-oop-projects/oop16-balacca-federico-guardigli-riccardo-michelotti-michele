@@ -48,7 +48,7 @@ public interface Shop {
      * this method is used to get the list of garments in the shop
      * @return garmentList
      */
-    List<Garment> getistofGarment();
+    List<Garment> getListofGarment();
     
     /**
      * this method add a new shelf to the shop

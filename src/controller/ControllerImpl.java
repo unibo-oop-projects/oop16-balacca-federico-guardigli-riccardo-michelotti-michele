@@ -70,7 +70,7 @@ public class ControllerImpl implements Controller{
 		@Override
 		public List<Garment> getGarmentList() {
 			
-				return this.shop.getistofGarment();
+				return this.shop.getListofGarment();
 			
 		}
 		
@@ -103,7 +103,7 @@ public class ControllerImpl implements Controller{
 		@Override
 		public List<Garment> multiSearch(TypeDress dress, Brand brand, DressSize size, boolean onSale, double priceMin, double priceMax ) {
 		
-				return sci.search(this.shop.getistofGarment(), dress, brand, size, onSale, priceMin, priceMax);
+				return sci.search(this.shop.getListofGarment(), dress, brand, size, onSale, priceMin, priceMax);
 	
 		}
 	
@@ -147,7 +147,7 @@ public class ControllerImpl implements Controller{
 			this.saveShop();
 			ShopCreatorController shopCreator = ShopCreatorController.getIstance();
 			UsrGListImpl flowPane = UsrGListImpl.getIstance();
-			flowPane.garmentListView(this.shop.getistofGarment(), shopCreator.getFlp_list());
+			flowPane.garmentListView(this.shop.getListofGarment(), shopCreator.getFlp_list());
 			
 		}
 

@@ -68,7 +68,7 @@ public class ShopImpl implements Shop, Serializable{
     }
     
 	@Override
-    public List<Garment> getistofGarment(){
+    public List<Garment> getListofGarment(){
 		// TODO Auto-generated method stub
     		return this.garmentList;
     }

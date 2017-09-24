@@ -24,6 +24,10 @@ public class MailSender {
 	public void sendMail(String recipients[ ], String subject, String message , String from, String username, String password) throws MessagingException
 	{
 	  boolean debug = false;
+	  
+	  /**
+	   * Creating session, authenticate and setting properties
+	   */
 	 
 	  Properties props = new Properties();
 	  props.put("mail.smtp.starttls.enable", true);
@@ -41,9 +45,17 @@ public class MailSender {
                                 username+"@gmail.com", password);
                 }});
 	  session.setDebug(debug);
+	  
+	  /*
+	   * Create the message
+	   */
 	 
 	  Message msg = new MimeMessage(session);
 	 
+	  /*
+	   * InternetAdress class built an object describing an e-mail adress
+	   */
+	  
 	  InternetAddress addressFrom = new InternetAddress(from);
 	  msg.setFrom(addressFrom);
 	 
@@ -52,10 +64,26 @@ public class MailSender {
 	  {
 	    addressTo[i] = new InternetAddress(recipients[i]);
 	  }
+	  
+	  /*
+	   * Setting message recipients
+	   */
+	  
 	  msg.setRecipients(Message.RecipientType.TO, addressTo);
 	 
+	  /*
+	   * Setting message subject
+	   */
 	  msg.setSubject(subject);
+	  
+	  /*
+	   * Setting message content
+	   */
 	  msg.setContent(message, "text/plain");
+	  
+	  /*
+	   * Send method in Transport class effectively send the message
+	   */
 	  
 	  Transport.send(msg);
 	}
