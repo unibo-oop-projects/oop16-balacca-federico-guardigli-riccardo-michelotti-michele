@@ -25,46 +25,31 @@ public class Main extends Application {
 	public void start(final Stage primaryStage) {
 		
 		SerializerController.stampa();
-		try {
-			//a thread for starting the SpeechRecognition
-			new Thread(new Runnable() {
-			     public void run() {
-						try {
-							final SpeechModel model = SpeechModelImpl.getInstance();
-							final Speech_Controller controller= Speech_ControllerImpl.getInstance();
-							controller.setModel(model);
-						} catch (IOException e) {
-							// TODO Auto-generated catch block
-							e.printStackTrace();
-						}
-			     }
-			}).start();
 			ControllerImpl ci = ControllerImpl.getIstance();
-			ci.loadShop();
 			System.out.println(ci.getGarmentList().size());
 			System.out.println(ci.getShelfList().size());
 			ClientController cc = ClientController.getIstance();
 			final FXMLLoader loader = new FXMLLoader();
 		    loader.setController(cc);
 		    loader.setLocation(view.utils.Utils.class.getResource("/view/client/Client.fxml"));
-		    final Parent root = (Parent) loader.load();
-			final Scene scene = new Scene(root,800,600);
-			primaryStage.setScene(scene);
-			primaryStage.setMinWidth(810);
-			primaryStage.setMinHeight(610);
-			primaryStage.setTitle("ShopAssistant");
-			primaryStage.resizableProperty().setValue(Boolean.FALSE);
-			Thread.sleep(3000);
-			primaryStage.show();
+            try {
+                Parent root = (Parent) loader.load();
+                final Scene scene = new Scene(root,800,600);
+                primaryStage.setScene(scene);
+                primaryStage.setMinWidth(810);
+                primaryStage.setMinHeight(610);
+                primaryStage.setTitle("ShopAssistant");
+                primaryStage.resizableProperty().setValue(Boolean.FALSE);
+                primaryStage.show();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
 			
 			primaryStage.setOnCloseRequest(new EventHandler<WindowEvent>() {
                 public void handle(WindowEvent we) {
                 	Platform.exit();
                 }
-            });        
-		} catch(Exception e) {
-			e.printStackTrace();
-		}
+            });
 	}
 	public static void main(String[] args) {
 		
