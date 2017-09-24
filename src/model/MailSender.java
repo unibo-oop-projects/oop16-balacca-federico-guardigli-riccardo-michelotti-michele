@@ -7,11 +7,11 @@ import java.util.*;
 public class MailSender {
 	
 	/**
-	 * this generic class is used to send a mail to a specif recipient using google smtp server
+	 * this generic class is used to send a mail to a specific recipient using smtp protocol
 	 */
 	
 	/**
-	 * this method send a mail when a product is out of stock
+	 * this method send a mail when a product is in stock again
 	 * @param recipients
 	 * @param subject
 	 * @param message

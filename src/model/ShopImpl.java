@@ -52,19 +52,18 @@ public class ShopImpl implements Shop, Serializable{
 	@Override
     public void modifyGarment(String name, double price, Brand brand, boolean discount, Integer shelfN, TypeDress type, String URI, DressSize size, long code) {
 		// TODO Auto-generated method stub
-		for(Garment elem : this.garmentList){
-    			if(elem.getCodeNum() == code){
-    				elem.setName(name);
-    				elem.setPrice(price);
-    				elem.setBrand(brand);
-    				elem.setDiscount(discount);
-    				elem.setShelfNum(shelfN);
-    				elem.setType(type);
-    				elem.setPhoto(URI);
-    				elem.setSize(size);
-    			}
-    			
-    		}
+		garmentList.forEach(e->{
+			if(e.getCodeNum() == code) {
+				e.setName(name);
+				e.setPrice(price);
+				e.setBrand(brand);
+				e.setDiscount(discount);
+				e.setShelfNum(shelfN);
+				e.setType(type);
+				e.setPhoto(URI);
+				e.setSize(size);
+			}
+		});
     }
     
 	@Override
