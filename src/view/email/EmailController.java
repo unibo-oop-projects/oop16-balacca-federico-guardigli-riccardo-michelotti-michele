@@ -1,6 +1,7 @@
 package view.email;
 
 import com.jfoenix.controls.JFXButton;
+import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXPasswordField;
 import com.jfoenix.controls.JFXTextField;
 
@@ -19,6 +20,9 @@ public class EmailController {
 
     @FXML
     private JFXPasswordField txt_password;
+    
+    @FXML
+    private JFXComboBox<String> chb_message;
 
     @FXML
     private JFXButton btn_send;
@@ -41,9 +45,30 @@ public class EmailController {
     }
     
     @FXML
+    void initialize() {
+        chb_message.getItems().setAll("Out of stock","Restocked");
+        chb_message.setValue("Out of stock");
+    }
+    
+    @FXML
     void SendEmail(MouseEvent event) {
         String[] recipient = {txt_recipient.getText()};
-        ci.SendMail(recipient, "Prodotto esaurito", "Il prodotto "+prod+" è esaurito", txt_username.getText(), txt_username.getText(), txt_password.getText());
+        String message = "";
+        String title = "";
+        
+        switch (chb_message.getSelectionModel().getSelectedIndex()) {
+        case 0:
+        default:
+            title = "Product out of stock";
+            message = "The product "+prod+ " is out of stock"; 
+            break;
+        case 1:
+            title = "Product restocked";
+            message = "The product "+prod+ " has been restocked";
+            break;
+        }
+        
+        ci.SendMail(recipient, title, message, txt_username.getText(), txt_username.getText(), txt_password.getText());
         Stage stage = (Stage) btn_send.getScene().getWindow();
         stage.hide();
 
