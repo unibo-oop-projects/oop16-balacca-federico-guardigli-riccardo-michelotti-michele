@@ -61,23 +61,6 @@ public class UsrGListImpl implements UsrGList{
 						JFXButton buttonModify = new JFXButton("Modify");
 						JFXButton buttonDelete = new JFXButton("Delete");
 						deletebutton.add(new JFXButton("Delete"));
-						
-
-						ItemdetailsController itc = ItemdetailsController.getIstance();
-				    	
-				    	itc.setAdmin(true);
-				    	itc.setMode(1);
-				    	view.utils.Utils.newWindow( "/view/itemdetails/Itemdetails.fxml",itc);
-				    	itc.setCode(elem.getCodeNum());
-                        itc.setImg_item(elem.getPhoto().toString());
-                        itc.setTxt_name(elem.getName());
-                        itc.setTxt_price(String.valueOf(elem.getPrice()));
-                        itc.setChb_size(elem.getSize());
-                        itc.setChb_brand(elem.getBrand());
-                        itc.setChb_type(elem.getTypeDress());
-                        itc.setTxt_shelf(String.valueOf(elem.getShelfNum()));
-                        itc.setChk_discount(elem.getDiscount());
-                        itc.setTargetShelf(elem.getShelfNum());
 
 						buttonDelete.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
 							
@@ -94,13 +77,20 @@ public class UsrGListImpl implements UsrGList{
 							
 								@Override
 								public void handle(MouseEvent event) {
-									
-										ItemdetailsController itc = ItemdetailsController.getIstance();
-								    	
-								    	itc.setAdmin(true);
-								    	itc.setMode(1);
-								    	itc.setCode(elem.getCodeNum());
-								    	view.utils.Utils.newWindow( "/view/itemdetails/Itemdetails.fxml",itc);
+			                        ItemdetailsController itc = ItemdetailsController.getIstance();
+	                                itc.setAdmin(true);
+	                                itc.setMode(1);
+			                        view.utils.Utils.newWindow( "/view/itemdetails/Itemdetails.fxml",itc);
+			                        itc.setCode(elem.getCodeNum());
+			                        itc.setImg_item(elem.getPhoto().toString());
+			                        itc.setTxt_name(elem.getName());
+			                        itc.setTxt_price(String.valueOf(elem.getPrice()));
+			                        itc.setChb_size(elem.getSize());
+			                        itc.setChb_brand(elem.getBrand());
+			                        itc.setChb_type(elem.getTypeDress());
+			                        itc.setTxt_shelf(String.valueOf(elem.getShelfNum()));
+			                        itc.setChk_discount(elem.getDiscount());
+			                        itc.setTargetShelf(elem.getShelfNum());
 									
 								};
 							
