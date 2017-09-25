@@ -21,15 +21,8 @@
       <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <top>
             <BorderPane BorderPane.alignment="CENTER">
-               <top>
-                  <Label fx:id="lbl_title" text="Item info" BorderPane.alignment="CENTER">
-                     <font>
-                        <Font size="24.0" />
-                     </font>
-                  </Label>
-               </top>
                <center>
-                  <FlowPane alignment="CENTER" hgap="10.0" BorderPane.alignment="CENTER">
+                  <FlowPane alignment="CENTER" BorderPane.alignment="CENTER">
                      <children>
                         <GridPane fx:id="grd_shop" alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="312.0" prefWidth="400.0" style="-fx-background-color: #fff; -fx-border-width: 3; -fx-border-color: #000;">
                            <columnConstraints>
@@ -58,7 +51,7 @@
                         <ImageView fx:id="img_item" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true" />
                      </children>
                      <padding>
-                        <Insets top="10.0" />
+                        <Insets bottom="10.0" />
                      </padding>
                   </FlowPane>
                </center>
@@ -153,9 +146,6 @@
                         </JFXCheckBox>
                      </children></VBox>
                </children>
-               <padding>
-                  <Insets top="-35.0" />
-               </padding>
             </FlowPane>
          </center>
          <bottom>
