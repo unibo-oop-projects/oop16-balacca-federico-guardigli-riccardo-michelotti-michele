@@ -30,7 +30,7 @@ public interface SpeechModel {
 	void recognizeShopping();
 
 	/**
-	 * A method that implements a calculator that executes, with voices commands, simple operations
+	 * A method that implements a calculator that executes, with voice commands, simple operations
 	 * It could be useful for example if a customer wants to check if he/she has got enough money to buy what he/she has chosen
 	 * This sometimes has some difficulties to recognize the number you want, for the pronunciation
 	 * @return void

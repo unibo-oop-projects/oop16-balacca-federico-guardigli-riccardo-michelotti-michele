@@ -99,7 +99,7 @@ public class SpeechModelImpl implements SpeechModel{
 
 	//istance of the SpeechController, for doing the SpeechOutput 
 	SpeechController sc=SpeechController.getIstance();
-	//istance of the FilterBarController, for calling the setters and getters method that I need
+	//istance of the FilterBarController, for calling the setters and getters methods that I need
 	FilterBarController types=FilterBarController.getIstance();
 	//istance of Client Controller
 	ClientController controller=ClientController.getIstance();
@@ -317,7 +317,7 @@ public class SpeechModelImpl implements SpeechModel{
 		jsgfRecognizer.stopRecognition();
 	}
 	/**
-	 * a method utility for recognizeShopping(), where they discuss about the size
+	 * a method that is called in recognizeShopping(), where they discuss about the size
 	 * Sometimes is hard to recognize 'large' , maybe for the pronunciation
 	 * @param string that is a specific item I've chosen
 	 * @return void
@@ -398,7 +398,7 @@ public class SpeechModelImpl implements SpeechModel{
 	}
 
 	/**
-	 * a method utility for recognizeShopping(), when they discuss about the price
+	 * a method that is called in recognizeShopping(), when they discuss about the price
 	 * @param string that is a specific item I've chosen
 	 * @return void
 	 */
@@ -479,7 +479,7 @@ public class SpeechModelImpl implements SpeechModel{
 		}
 	}
 	/**
-	 * a method utility for recognizeShopping(), when they finish the dialog
+	 * a method that is called in recognizeShopping(), when they finish the dialog
 	 * @param string that is the specific item I've chosen
 	 */
 
@@ -525,10 +525,10 @@ public class SpeechModelImpl implements SpeechModel{
 		}
 	}
 	/**
-	 * dialog with the salesperson, with other methods for discussing about the size, the price..
+	 * dialog with the salesperson, Other methods for discussing about the size, the price and likes are called
 	 * ps: avoid uttering T-shirt, scarf ,skirt. They are contained in the SpeechRecognition vocabulary but the speechRecognition difficultly recognizes them
 	 * Sometimes it can happen that it recognizes them, but it's more rarely. Maybe it could depends also from the pronunciation
-	  */
+	 */
 
 	public void recognizeShopping() {
 		ClearOutput();
