@@ -62,7 +62,7 @@ public class UsrGListImpl implements UsrGList{
 						JFXButton buttonDelete = new JFXButton("Delete");
 						deletebutton.add(new JFXButton("Delete"));
 						
-<<<<<<< Updated upstream
+
 						ItemdetailsController itc = ItemdetailsController.getIstance();
 				    	
 				    	itc.setAdmin(true);
@@ -78,7 +78,7 @@ public class UsrGListImpl implements UsrGList{
                         itc.setTxt_shelf(String.valueOf(elem.getShelfNum()));
                         itc.setChk_discount(elem.getDiscount());
                         itc.setTargetShelf(elem.getShelfNum());
-=======
+
 						buttonDelete.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
 							
 								@Override
@@ -88,7 +88,7 @@ public class UsrGListImpl implements UsrGList{
 								};
 							
 						});
->>>>>>> Stashed changes
+
 						
 						buttonModify.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
 							
