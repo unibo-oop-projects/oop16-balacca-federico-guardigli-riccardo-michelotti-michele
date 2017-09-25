@@ -35,7 +35,7 @@ import com.github.fedy2.weather.data.Forecast;
 import com.github.fedy2.weather.data.unit.DegreeUnit;
 
 
- //use of the jsgf grammar, contained in config_speech
+//use of the jsgf grammar, contained in config_speech
 
 //PS: ho lasciato i Sysout per sicurezza, così almeno le stampe si vedono anche su console
 
@@ -216,7 +216,7 @@ public class SpeechModelImpl implements SpeechModel{
 				//Recognizer.State status=State.READY;
 				SetOutput("Speech Recognition exited");
 				stopRecognition();
-				
+
 				/*Recognizer.State status=State.DEALLOCATED;
 				if(status==State.RECOGNIZING){
 					status=State.DEALLOCATED;
@@ -693,7 +693,6 @@ public class SpeechModelImpl implements SpeechModel{
 						try {
 							service = new YahooWeatherService();
 						} catch (JAXBException e) {
-							// TODO Auto-generated catch block
 							e.printStackTrace();
 						}
 						Channel channel=null;
@@ -701,7 +700,6 @@ public class SpeechModelImpl implements SpeechModel{
 							//the first parameter is the code of the city of Cesena
 							channel = service.getForecast("713883", DegreeUnit.CELSIUS);
 						} catch (JAXBException | IOException e) {
-							// TODO Auto-generated catch block
 							e.printStackTrace();
 						}
 						SetOutput("**************************************************************\n");
