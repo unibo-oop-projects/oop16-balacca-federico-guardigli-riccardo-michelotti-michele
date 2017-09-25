@@ -175,9 +175,6 @@ public class SpeechModelImpl implements SpeechModel{
 				);
 	}
 
-	/**
-	 * Start of the recognition, with the view of the principal menu
-	 */
 	public void startRecognition(){
 		flag=true;
 		jsgfRecognizer.startRecognition(true);	
@@ -254,9 +251,6 @@ public class SpeechModelImpl implements SpeechModel{
 		new Thread(task).start();
 	}
 
-	/**
-	 * Stops recognition process until the call of another process
-	 */
 	public void stopRecognition(){
 		flag=false;
 		jsgfRecognizer.stopRecognition();
@@ -524,11 +518,6 @@ public class SpeechModelImpl implements SpeechModel{
 
 		}
 	}
-	/**
-	 * dialog with the salesperson, Other methods for discussing about the size, the price and likes are called
-	 * ps: avoid uttering T-shirt, scarf ,skirt. They are contained in the SpeechRecognition vocabulary but the speechRecognition difficultly recognizes them
-	 * Sometimes it can happen that it recognizes them, but it's more rarely. Maybe it could depends also from the pronunciation
-	 */
 
 	public void recognizeShopping() {
 		ClearOutput();
@@ -602,11 +591,7 @@ public class SpeechModelImpl implements SpeechModel{
 		recognizeLike(string);
 	}
 
-	/**
-	 * A method that implements a calculator that executes, with voices commands, simple operations
-	 * It could be useful for example if a customer wants to check if he/she has got enough money to buy what he/she has chosen
-	 * This sometimes has some difficulties to recognize the number you want, for the pronunciation
-	 */
+
 	public void recognizerCalculator() {
 		ClearOutput();
 		SetOutput("This is a ' very simple calculator' voice menu\n");
@@ -663,10 +648,6 @@ public class SpeechModelImpl implements SpeechModel{
 
 		jsgfRecognizer.stopRecognition();
 	}
-	/**
-	 * a method that implements a real weather forecast. You can say a day you are interested in for knowing the weather
-	 * Sometimes thursay and sunday are hard to be recognized, maybe for my pronunciation
-	 */
 
 	public void recognizeWeather() {
 		ClearOutput();
