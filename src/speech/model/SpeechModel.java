@@ -21,7 +21,7 @@ public interface SpeechModel {
 	void recognizeDiscount();
 
 	/**
-	 * it implements a dialog with the salesperson, with other private methods for discussing about the size(recognizeSize()),
+	 * it implements a dialog with the salesperson, and it calls other private methods for discussing about the size(recognizeSize()),
 	 * the price(recognizePrice()), likes(RecognizeLike())..
 	 * ps: avoid uttering T-shirt, scarf ,skirt. They are contained in the SpeechRecognition vocabulary but the speechRecognition difficultly recognizes them
 	 * Sometimes it can happen that it recognizes them, but it's more rarely. Maybe it could depends also from the pronunciation
