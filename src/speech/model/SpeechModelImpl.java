@@ -257,11 +257,6 @@ public class SpeechModelImpl implements SpeechModel{
 	}
 
 
-	/**
-	 * method for viewing a shop window with no brand clothes or discounts
-	 * 
-	 * @return void
-	 */
 	public void recognizeDiscount() {
 		//the previous menu is cleared after a choise
 		ClearOutput();
