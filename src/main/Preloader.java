@@ -20,8 +20,8 @@ public class Preloader extends javafx.application.Preloader{
         final SpeechModel model = SpeechModelImpl.getInstance();
         final Speech_Controller controller= Speech_ControllerImpl.getInstance();
         controller.setModel(model);
-        SplashScreen splash = SplashScreen.getSplashScreen();
-        splash.close();
+        //SplashScreen splash = SplashScreen.getSplashScreen();
+        //splash.close();
         
     }
 }

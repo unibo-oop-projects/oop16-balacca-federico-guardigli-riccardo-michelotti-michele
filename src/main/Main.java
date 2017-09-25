@@ -3,6 +3,8 @@ package main;
 import java.io.File;
 import java.io.IOException;
 
+import com.sun.javafx.application.LauncherImpl;
+
 import controller.ControllerImpl;
 import controller.SerializerController;
 import javafx.application.Application;
@@ -52,8 +54,6 @@ public class Main extends Application {
             });
 	}
 	public static void main(String[] args) {
-		
-		System.out.println(File.separator);
-		launch(args);
+	    LauncherImpl.launchApplication(Main.class, Preloader.class, args);
 	}
 }
