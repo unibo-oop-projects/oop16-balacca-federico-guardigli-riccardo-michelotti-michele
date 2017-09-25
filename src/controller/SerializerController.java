@@ -25,7 +25,9 @@ public class SerializerController {
 		}
 	
 	
-	
+		/**
+		 * this method create a new directory
+		 */
 		public static void inizializedDirectory(){
 		
 				File dir = new File(DIRECTORY);
@@ -34,13 +36,19 @@ public class SerializerController {
 		
 		}
 	
-	
+		/**
+		 * this method return path of directory
+		 */
 		public String getDirectory(){
 		
 				return DIRECTORY;
 		
 		}
 	
+		/**
+		 * this method use SerializationUtil.deserialize to load shop to shop.ser
+		 * @param shop
+		 */
 		public static ShopImpl loadShop(ShopImpl shop) {
 	
 				if(new File(DIRECTORY + SEPARATOR + SHOP_FILE_NAME).exists()){
@@ -64,7 +72,10 @@ public class SerializerController {
 	
 		}
 
-
+		/**
+		 * this method use SerializationUtil.serialize to save shop to shop.ser
+		 * @param shop
+		 */
 		public static void saveShop(ShopImpl shop) {
 		
 				try {
@@ -75,7 +86,10 @@ public class SerializerController {
 		
 		}
 	
-    
+		/**
+		 * this method use SerializationUtil.deserialize to load shop map to shopmap.ser
+		 * @param map
+		 */
 		public static ShopMapImpl loadShopMap(ShopMapImpl map) {
 		
 				if(new File(DIRECTORY + SEPARATOR + SHOP_MAP_NAME).exists()){
@@ -100,7 +114,10 @@ public class SerializerController {
 		
 		}
 
-
+		/**
+		 * this method use SerializationUtil.serialize to save shop map to shopmap.ser
+		 * @param shop
+		 */
 		public static void saveShopMap(ShopMapImpl map) {
 			
 			try {
