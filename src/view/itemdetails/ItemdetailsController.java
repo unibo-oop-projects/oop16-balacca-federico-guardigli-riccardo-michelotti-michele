@@ -98,7 +98,7 @@ public final class ItemdetailsController {
 
     private int mode = 0; //0 : add   1 : change
 
-    private boolean urlshit=false;
+    private boolean badurl=false;
 
     private ControllerImpl ci = ControllerImpl.getIstance();
 
@@ -133,7 +133,7 @@ public final class ItemdetailsController {
         if(Admin) {
             isAdmin();
         }
-        urlshit=false;
+        badurl=false;
         chb_type.getItems().setAll(TypeDress.values());
         chb_size.getItems().setAll(DressSize.values());
         chb_brand.getItems().setAll(Brand.values());
@@ -190,8 +190,8 @@ public final class ItemdetailsController {
             if(huc.getResponseCode()==404 || huc.getResponseCode()==403 
                     || huc.getResponseCode()==500 || (!huc.getHeaderField("Content-Type").contains("image")) )
             {
-                System.out.println("WTF");
-                urlshit=true;
+                System.err.println("Bad url");
+                badurl=true;
                 img_item.setImage(new Image("null.png"));
                 Utils.alert(AlertType.ERROR, "ERROR", "ERROR", "Wrong url or resource not found!");
                 Utils.playSound("error.wav");
@@ -248,7 +248,7 @@ public final class ItemdetailsController {
                 }
             }
 
-            if(urlshit){
+            if(badurl){
                 txt_url.setText("null.png");
             }
 
