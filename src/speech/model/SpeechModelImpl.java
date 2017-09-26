@@ -158,25 +158,20 @@ public class SpeechModelImpl implements SpeechModel{
 		Platform.runLater(new Runnable(){
 			public void run(){
 				controller.search(event);
-			}
-		}
-				);
+			}});
 	}
 	void Close(){
 		Platform.runLater(new Runnable(){
 			public void run(){
 				sc.close();
-			}
-		});
+			}});
 	}
 
 	void ActivateFilters(){
 		Platform.runLater(new Runnable(){
 			public void run(){
 				types.enableFilters();
-			}
-		}
-				);
+			}});
 	}
 
 	public void startRecognition(){
