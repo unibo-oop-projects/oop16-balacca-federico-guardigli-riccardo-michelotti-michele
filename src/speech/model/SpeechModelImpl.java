@@ -200,7 +200,7 @@ public class SpeechModelImpl implements SpeechModel{
 			SetOutput("-> Weather forecast\n");
 			SetOutput("-> Calculator\n");
 			SetOutput("-> Exit the program\n");
-			SetOutput("Don't close the window until you've said 'Exit the program'\n");
+			SetOutput("If you want to close the window and exit you have to say 'Exit the program'\n");
 			SetOutput("-----------------------------------------------------------\n");
 
 			System.out.println("Choose menu item");
