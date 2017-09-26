@@ -13,10 +13,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.effect.GaussianBlur;
+import javafx.scene.image.Image;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.media.AudioClip;
+import javafx.scene.paint.ImagePattern;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import javafx.stage.WindowEvent;
@@ -36,6 +38,11 @@ public final class Utils {
             loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
             final Parent root = (Parent) loader.load();
             final Scene scene = new Scene(root);
+            
+            root.setStyle("-fx-background-image: url('" + "bg.jpg" + "'); " +
+                    "-fx-background-position: center center; " +
+                    "-fx-background-repeat: stretch;");
+            
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
