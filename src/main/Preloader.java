@@ -1,6 +1,5 @@
 package main;
 
-import java.awt.SplashScreen;
 import java.io.IOException;
 
 import controller.ControllerImpl;

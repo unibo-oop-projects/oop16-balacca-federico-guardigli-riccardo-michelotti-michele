@@ -1,23 +1,6 @@
 package speech.model;
 
 
-import edu.cmu.sphinx.api.Configuration;
-
-import edu.cmu.sphinx.api.LiveSpeechRecognizer;
-import edu.cmu.sphinx.recognizer.Recognizer;
-import edu.cmu.sphinx.recognizer.Recognizer.State;
-import javafx.application.Platform;
-import javafx.event.ActionEvent;
-import javafx.scene.input.MouseEvent;
-import utils.Constants;
-import utilities.TypeDress;
-import view.client.ClientController;
-import view.filterbar.FilterBarController;
-import view.speech.SpeechController;
-import utilities.Brand;
-import utilities.DressSize;
-
-
 import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -28,11 +11,24 @@ import java.util.List;
 import java.util.Map;
 
 import javax.xml.bind.JAXBException;
+
 //imports for the real weather forecasts
 import com.github.fedy2.weather.YahooWeatherService;
 import com.github.fedy2.weather.data.Channel;
 import com.github.fedy2.weather.data.Forecast;
 import com.github.fedy2.weather.data.unit.DegreeUnit;
+
+import edu.cmu.sphinx.api.Configuration;
+import edu.cmu.sphinx.api.LiveSpeechRecognizer;
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import utilities.Brand;
+import utilities.DressSize;
+import utilities.TypeDress;
+import utils.Constants;
+import view.client.ClientController;
+import view.filterbar.FilterBarController;
+import view.speech.SpeechController;
 
 
 //use of the jsgf grammar, contained in config_speech

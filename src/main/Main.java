@@ -1,6 +1,5 @@
 package main;
 	
-import java.io.File;
 import java.io.IOException;
 
 import com.sun.javafx.application.LauncherImpl;
@@ -10,16 +9,12 @@ import controller.SerializerController;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
-import javafx.stage.Stage;
-import javafx.stage.WindowEvent;
-import speech.controller.Speech_Controller;
-import speech.controller.Speech_ControllerImpl;
-import speech.model.SpeechModel;
-import speech.model.SpeechModelImpl;
-import view.client.ClientController;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.fxml.FXMLLoader;
+import javafx.stage.Stage;
+import javafx.stage.WindowEvent;
+import view.client.ClientController;
 
 
 public class Main extends Application {
