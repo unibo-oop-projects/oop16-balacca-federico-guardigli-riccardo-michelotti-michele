@@ -1,9 +1,7 @@
 package view.speech;
 
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
@@ -34,5 +32,11 @@ public final class SpeechController {
     
     public void clearOutput(){
     	txt_speech.clear();
+    }
+    
+    public void close(){
+    	Stage stage=(Stage) txt_speech.getScene().getWindow();
+    	stage.close();
+    	//txt_speech.getScene().getWindow().hide();
     }
 }

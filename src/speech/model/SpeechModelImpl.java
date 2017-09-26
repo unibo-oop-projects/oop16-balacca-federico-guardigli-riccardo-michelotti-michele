@@ -162,6 +162,13 @@ public class SpeechModelImpl implements SpeechModel{
 		}
 				);
 	}
+	void Close(){
+		Platform.runLater(new Runnable(){
+			public void run(){
+				sc.close();
+			}
+		});
+	}
 
 	void ActivateFilters(){
 		Platform.runLater(new Runnable(){
@@ -210,7 +217,7 @@ public class SpeechModelImpl implements SpeechModel{
 				//Recognizer.State status=State.READY;
 				SetOutput("Speech Recognition exited");
 				stopRecognition();
-
+				Close();
 				/*Recognizer.State status=State.DEALLOCATED;
 				if(status==State.RECOGNIZING){
 					status=State.DEALLOCATED;
