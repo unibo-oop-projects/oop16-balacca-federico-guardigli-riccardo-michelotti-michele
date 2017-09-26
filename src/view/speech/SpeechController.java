@@ -1,12 +1,19 @@
 package view.speech;
 
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextArea;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
 
 public final class SpeechController {
 
     @FXML
     private TextArea txt_speech;
+    
+    @FXML
+    private BorderPane bp_root;
     
     private static SpeechController istance=null;
     
@@ -20,8 +27,7 @@ public final class SpeechController {
         }
         return istance;
     }
-    
-    
+
     public void setOutput(String output){
     	txt_speech.appendText(output);
     }
