@@ -56,11 +56,5 @@ public class SidebarController {
     void openMenu(ActionEvent event) {
     	view.utils.Utils.changeFxml(btn_about,"/view/client/Client.fxml",cc);
     }
-
-    @FXML
-    void openSettings(MouseEvent event) {
-    	System.err.println("not yet implemented");
-
-    }
     
 }
