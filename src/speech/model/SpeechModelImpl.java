@@ -20,6 +20,7 @@ import com.github.fedy2.weather.data.unit.DegreeUnit;
 
 import edu.cmu.sphinx.api.Configuration;
 import edu.cmu.sphinx.api.LiveSpeechRecognizer;
+import edu.cmu.sphinx.frontend.util.Microphone;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import utilities.Brand;
@@ -81,6 +82,7 @@ public class SpeechModelImpl implements SpeechModel{
 	private static SpeechModel instance;
 	private boolean flag;
 	private ActionEvent event;
+	Microphone microphone=new Microphone();
 
 
 	//variables and constants for the RecognizePrice() method
@@ -129,6 +131,7 @@ public class SpeechModelImpl implements SpeechModel{
 				new LiveSpeechRecognizer(configuration);
 
 		configuration.setUseGrammar(false);
+
 	}
 
 
