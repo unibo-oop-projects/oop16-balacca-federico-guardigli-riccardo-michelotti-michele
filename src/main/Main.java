@@ -15,6 +15,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.stage.WindowEvent;
 import view.client.ClientController;
+import view.utils.Utils;
 
 
 public class Main extends Application {
@@ -37,6 +38,7 @@ public class Main extends Application {
                 primaryStage.setMinHeight(610);
                 primaryStage.setTitle("ShopAssistant");
                 primaryStage.resizableProperty().setValue(Boolean.FALSE);
+                Utils.setBackground(root);
                 primaryStage.show();
             } catch (IOException e) {
                 e.printStackTrace();

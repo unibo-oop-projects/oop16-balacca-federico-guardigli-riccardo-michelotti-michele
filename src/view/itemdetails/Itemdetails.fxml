@@ -136,9 +136,6 @@
                            <VBox.margin>
                               <Insets left="-10.0" top="15.0" />
                            </VBox.margin>
-                           <padding>
-                              <Insets bottom="-50.0" />
-                           </padding>
                         </JFXCheckBox>
                      </children>
                      <padding>

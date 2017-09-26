@@ -38,11 +38,7 @@ public final class Utils {
             loader.setLocation(view.utils.Utils.class.getResource(FxmlFile));
             final Parent root = (Parent) loader.load();
             final Scene scene = new Scene(root);
-            
-            root.setStyle("-fx-background-image: url('" + "bg.jpg" + "'); " +
-                    "-fx-background-position: center center; " +
-                    "-fx-background-repeat: stretch;");
-            
+            setBackground(root);
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
@@ -52,7 +48,6 @@ public final class Utils {
 
     public final static void newWindow(String FxmlFile,Object controller){
         try {
-
             final Stage stage = new Stage();
             final FXMLLoader loader = new FXMLLoader();
             loader.setController(controller);
@@ -64,7 +59,6 @@ public final class Utils {
                 stage.initStyle(StageStyle.UNDECORATED);
                 
                 root1.setOnMousePressed(new EventHandler<MouseEvent>() {
-
                     @Override
                     public void handle(MouseEvent event) {
                         xOffset = stage.getX() - event.getScreenX();
@@ -117,6 +111,12 @@ public final class Utils {
         alert.setHeaderText(header);
         alert.setContentText(context);
         alert.show();
+    }
+    
+    public final static void setBackground(Parent root) {
+        root.setStyle("-fx-background-image: url('" + "bg.jpg" + "'); " +
+                "-fx-background-position: center center; " +
+                "-fx-background-repeat: stretch;");
     }
 
     public final static void blurNodes(Node node, GaussianBlur blur) {
