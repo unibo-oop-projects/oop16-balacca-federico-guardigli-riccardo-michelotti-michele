@@ -262,7 +262,7 @@ public class SpeechModelImpl implements SpeechModel{
 
 
 	public void recognizeDiscount() {
-		//the previous menu is cleared after a choise
+		//the previous menu is cleared after a choice
 		ClearOutput();
 
 		SetOutput("Choose menu item:\n");
@@ -282,7 +282,7 @@ public class SpeechModelImpl implements SpeechModel{
 		while (flag) {
 			utterance = jsgfRecognizer.getResult().getHypothesis();
 			if (utterance.equals("back")){
-				//it turns to the principal menu and it clear the previous output
+				//it turns to the principal menu and it clears the previous output
 				break;
 			}
 			else if( utterance.equals("shop")){
@@ -297,7 +297,7 @@ public class SpeechModelImpl implements SpeechModel{
 			}
 
 			else if(utterance.equals("discounts")){
-				//reset previous filters
+				//it resets previous filters
 				ResetFilters();
 				SetOutput("New entries in discount: ... End with 'back'\n");
 
