@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8.0.111" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/8.0.141" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <BorderPane id="borderpane" prefHeight="600.0" prefWidth="800.0">
          <top>
@@ -151,9 +151,9 @@
             </VBox>
          </left>
          <bottom>
-            <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="200.0" prefWidth="780.0" BorderPane.alignment="CENTER">
+            <ScrollPane fitToHeight="true" fitToWidth="true" BorderPane.alignment="CENTER">
                <content>
-                  <FlowPane fx:id="flp_list" hgap="20.0" prefHeight="217.0" prefWidth="778.0" vgap="20.0" />
+                  <FlowPane fx:id="flp_list" hgap="20.0" prefHeight="217.0" vgap="20.0" />
                </content>
                <BorderPane.margin>
                   <Insets bottom="10.0" top="10.0" />
