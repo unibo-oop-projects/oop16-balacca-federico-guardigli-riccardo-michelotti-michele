@@ -90,8 +90,8 @@ public class SpeechModelImpl implements SpeechModel{
 	private static final int MAX_RANGE=80;
 	private static final int RANGE=10;
 	//initial values
-	double min=0;
-	double high=100;
+	private double min=0;
+	private double high=100;
 
 	//istance of the SpeechController, for doing the SpeechOutput 
 	private SpeechController sc=SpeechController.getIstance();
