@@ -90,8 +90,8 @@ public class SpeechModelImpl implements SpeechModel{
 	private static final int MAX_RANGE=80;
 	private static final int RANGE=10;
 	//initial values
-	private int min=0;
-	private int high=100;
+	private int min=MINIMUM_PRICE;
+	private int high=MAXIMUM_PRICE;
 
 	//istance of the SpeechController, for doing the SpeechOutput 
 	private SpeechController sc=SpeechController.getIstance();
@@ -375,11 +375,11 @@ public class SpeechModelImpl implements SpeechModel{
 	// a private method for the method RecognizePrice()
 	private boolean finish(){
 		if(min==MINIMUM_PRICE && high==MIN_RANGE){
-			SetOutput("the least limit reached. Stop\n");
+			SetOutput("The least limit reached. Stop\n");
 			return true;
 		}
 		if(min==MAX_RANGE && high==MAXIMUM_PRICE){
-			SetOutput("The bigger limit reached.Stop\n");
+			SetOutput("The bigger limit reached. Stop\n");
 			return true;
 		}
 		return false;
@@ -483,8 +483,8 @@ public class SpeechModelImpl implements SpeechModel{
 			if(utterance.startsWith("ok")){
 				ClearOutput();
 				//it resets also price
-				min=0;
-				high=100;
+				min=MINIMUM_PRICE;
+				high=MAXIMUM_PRICE;
 
 				SetOutput("The fitting rooms are at the end of the corridor, on the right\n");
 				SetOutput("You have to pay at the cash desk, it's at the end of the corridor, on the left\n");
@@ -497,8 +497,8 @@ public class SpeechModelImpl implements SpeechModel{
 			}else if(utterance.endsWith("no")){
 				ClearOutput();
 				//it resets also price
-				min=0;
-				high=100;
+				min=MINIMUM_PRICE;
+				high=MAXIMUM_PRICE;
 
 				SetOutput("Say 'back' if you want to view other items or exit\n");
 
