@@ -1,9 +1,7 @@
 package speech.controller;
 
 import java.io.IOException;
-
 import speech.model.SpeechModel;
-
 /**
  * 
  *Controller, that implements the control logic. Use of the pattern singleton
@@ -14,7 +12,6 @@ public class Speech_ControllerImpl implements Speech_Controller {
 	//enable the voice recognition
 	public void enableVoiceRecognition(){
 		model.startRecognition();
-
 	}
 	private static Speech_Controller instance;
 	private SpeechModel model;
@@ -36,6 +33,7 @@ public class Speech_ControllerImpl implements Speech_Controller {
 	public void setModel(SpeechModel model){
 		this.model=model;
 	}
+
 }
 
 

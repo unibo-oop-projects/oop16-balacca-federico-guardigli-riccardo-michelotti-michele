@@ -43,10 +43,4 @@ public interface SpeechModel {
 	 * @return void
 	 */
 	void recognizeWeather();
-
-
-
-
-
-
 }

@@ -1,6 +1,8 @@
 package speech.controller;
 
+
 import speech.model.SpeechModel;
+
 
 public interface Speech_Controller {
 
@@ -15,7 +17,6 @@ public interface Speech_Controller {
 	 * @param model
 	 */
 	void setModel(SpeechModel model);
-
-
-
 }
+
+

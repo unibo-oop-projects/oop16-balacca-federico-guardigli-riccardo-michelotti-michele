@@ -94,11 +94,11 @@ public class SpeechModelImpl implements SpeechModel{
 	double high=100;
 
 	//istance of the SpeechController, for doing the SpeechOutput 
-	SpeechController sc=SpeechController.getIstance();
+	private SpeechController sc=SpeechController.getIstance();
 	//istance of the FilterBarController, for calling the setters and getters methods that I need
-	FilterBarController types=FilterBarController.getIstance();
+	private FilterBarController types=FilterBarController.getIstance();
 	//istance of Client Controller
-	ClientController controller=ClientController.getIstance();
+	private ClientController controller=ClientController.getIstance();
 
 	/**
 	 * method for creating the singleton at the first call
