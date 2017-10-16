@@ -1,0 +1,33 @@
+Found a 7 line (58 tokens) duplication in the following files: 
+Starting at line 425 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/shopassistant/src/speech/model/SpeechModelImpl.java
+Starting at line 441 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/shopassistant/src/speech/model/SpeechModelImpl.java
+
+				System.out.println("Cheaper");
+				System.out.println("min is:" + min);
+				System.out.println("max is:" + high);
+
+				Platform.runLater(new Runnable() {public void run() { types.setSld_pricerange(min, high); }});
+				Search();
+			}else if(utterance.startsWith("more expensive")){
+=====================================================================
+Found a 3 line (58 tokens) duplication in the following files: 
+Starting at line 153 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/shopassistant/src/view/itemdetails/ItemdetailsController.java
+Starting at line 158 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/shopassistant/src/view/itemdetails/ItemdetailsController.java
+
+                ci.createNewGarment(txt_name.getText(),Double.parseDouble(txt_price.getText()),chb_brand.getValue(),
+                        chk_discount.isSelected(), Integer.parseInt(txt_shelf.getText()),chb_type.getValue(),
+                        txt_url.getText(),chb_size.getValue());
+=====================================================================
+Found a 9 line (53 tokens) duplication in the following files: 
+Starting at line 169 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/shopassistant/src/view/client/ClientController.java
+Starting at line 110 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/shopassistant/src/view/shopcreator/UsrGListImpl.java
+
+			client_flowpane.getChildren().add(label);
+
+			label.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<MouseEvent>() {
+				@Override
+				public void handle(MouseEvent event) {
+					ItemdetailsController ic = ItemdetailsController.getIstance();
+    			    ic.setAdmin(false);
+    				Utils.newWindow("/view/itemdetails/Itemdetails.fxml",ic);
+    				ic.setCode(i.getCodeNum());

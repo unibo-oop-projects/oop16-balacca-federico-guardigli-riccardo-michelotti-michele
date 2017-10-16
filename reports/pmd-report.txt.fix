@@ -1,0 +1,175 @@
+Violated encapsulation: 17
+src/view/about/AboutController.java:33:	Use explicit scoping instead of the default package private level
+src/view/login/LoginController.java:52:	Use explicit scoping instead of the default package private level
+src/view/login/LoginController.java:53:	Use explicit scoping instead of the default package private level
+src/view/login/LoginController.java:55:	Use explicit scoping instead of the default package private level
+src/view/login/LoginController.java:60:	Use explicit scoping instead of the default package private level
+src/view/menu/MenuController.java:33:	Use explicit scoping instead of the default package private level
+src/view/shopcreator/ShopMapImpl.java:13:	Use explicit scoping instead of the default package private level
+src/view/shopcreator/ShopMapImpl.java:14:	Use explicit scoping instead of the default package private level
+src/view/sidebar/SidebarController.java:30:	Use explicit scoping instead of the default package private level
+src/view/sidebar/SidebarController.java:34:	Use explicit scoping instead of the default package private level
+src/view/sidebar/SidebarController.java:39:	Use explicit scoping instead of the default package private level
+src/view/sidebar/SidebarController.java:40:	Use explicit scoping instead of the default package private level
+src/view/sidebar/SidebarController.java:41:	Use explicit scoping instead of the default package private level
+src/view/sidebar/SidebarController.java:42:	Use explicit scoping instead of the default package private level
+src/view/sidebar/SidebarController.java:44:	Use explicit scoping instead of the default package private level
+src/view/sidebar/SidebarController.java:49:	Use explicit scoping instead of the default package private level
+src/view/sidebar/SidebarController.java:55:	Use explicit scoping instead of the default package private level
+
+Poor design: 19
+src/controller/Controller.java:104:	Rather than using a lot of String arguments, consider using a container object for those values.
+src/controller/SearchControllerImpl.java:12:	A class which only has private constructors should be final
+src/controller/SearchControllerImpl.java:14:	Perhaps 'itemViewList' could be replaced by a local variable.
+src/controller/SerializerController.java:15:	The field name indicates a constant but its modifiers do not
+src/model/GarmentImpl.java:21:	The field name indicates a constant but its modifiers do not
+src/speech/controller/Speech_ControllerImpl.java:11:	A class which only has private constructors should be final
+src/speech/controller/Speech_ControllerImpl.java:27:	Singleton is not thread safe
+src/view/about/AboutController.java:12:	Avoid unused private fields such as 'resources'.
+src/view/about/AboutController.java:15:	Avoid unused private fields such as 'location'.
+src/view/login/LoginController.java:21:	Avoid unused private fields such as 'resources'.
+src/view/login/LoginController.java:24:	Avoid unused private fields such as 'location'.
+src/view/menu/MenuController.java:22:	Avoid unused private fields such as 'resources'.
+src/view/menu/MenuController.java:25:	Avoid unused private fields such as 'location'.
+src/view/shopcreator/ShopMapImpl.java:7:	A class which only has private constructors should be final
+src/view/sidebar/SidebarController.java:16:	Avoid unused private fields such as 'btn_admin'.
+src/view/sidebar/SidebarController.java:19:	Avoid unused private fields such as 'btn_menu'.
+src/view/sidebar/SidebarController.java:22:	Avoid unused private fields such as 'btn_settings'.
+src/view/sidebar/SidebarController.java:28:	Avoid unused private fields such as 'btn_quit'.
+src/view/speech/SpeechController.java:14:	Avoid unused private fields such as 'bp_root'.
+
+Very bad code practices and potential bugs: 0
+
+Bad exception handling: 0
+
+Portability issues: 0
+
+Bad naming: 2
+src/view/login/LoginController.java:57:	Unnecessary use of fully qualified name 'view.utils.Utils.loadSidebar' due to existing import 'view.utils.Utils'
+src/view/login/LoginController.java:64:	Unnecessary use of fully qualified name 'view.utils.Utils.changeFxml' due to existing import 'view.utils.Utils'
+
+Bad code practices: 13
+src/controller/SearchControllerImpl.java:68:	Avoid unnecessary comparisons in boolean expressions
+src/controller/SerializerController.java:52:	Avoid reassigning parameters such as 'shop'
+src/controller/SerializerController.java:93:	Avoid reassigning parameters such as 'map'
+src/speech/controller/Speech_ControllerImpl.java:16:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/speech/controller/Speech_ControllerImpl.java:17:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/utilities/DressSize.java:24:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/utilities/TypeDress.java:26:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/login/LoginController.java:52:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/login/LoginController.java:53:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/sidebar/SidebarController.java:39:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/sidebar/SidebarController.java:40:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/sidebar/SidebarController.java:41:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/view/sidebar/SidebarController.java:42:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+
+Magic numbers: 0
+
+Use modern Java: 0
+
+Performance and resource waste: 6
+src/controller/SearchControllerImpl.java:17:	Avoid using redundant field initializer for 'istance'
+src/utilities/ShopElement.java:7:	Avoid using redundant field initializer for 'angle'
+src/view/about/AboutController.java:20:	Avoid using redundant field initializer for 'istance'
+src/view/login/LoginController.java:38:	Avoid using redundant field initializer for 'istance'
+src/view/shopcreator/ShopMapImpl.java:15:	Avoid using redundant field initializer for 'istance'
+src/view/speech/SpeechController.java:16:	Avoid using redundant field initializer for 'istance'
+
+Potentially dangerous side effects: 2
+src/view/shopcreator/ShopMapImpl.java:51:	Returning 'map' may expose an internal array.
+src/view/shopcreator/ShopMapImpl.java:72:	Returning 'agleMap' may expose an internal array.
+
+Use final: 66
+src/controller/SearchControllerImpl.java:12:	A class which only has private constructors should be final
+src/controller/SearchControllerImpl.java:15:	Private field 'fbc' could be made final; it is only initialized in the declaration or constructor.
+src/controller/SearchControllerImpl.java:40:	Parameter 'brand' is not assigned and could be declared final
+src/controller/SearchControllerImpl.java:40:	Parameter 'dress' is not assigned and could be declared final
+src/controller/SearchControllerImpl.java:40:	Parameter 'list' is not assigned and could be declared final
+src/controller/SearchControllerImpl.java:40:	Parameter 'onSale' is not assigned and could be declared final
+src/controller/SearchControllerImpl.java:40:	Parameter 'priceMax' is not assigned and could be declared final
+src/controller/SearchControllerImpl.java:40:	Parameter 'priceMin' is not assigned and could be declared final
+src/controller/SearchControllerImpl.java:40:	Parameter 'size' is not assigned and could be declared final
+src/controller/SerializerController.java:33:	Local variable 'dir' could be declared final
+src/controller/SerializerController.java:79:	Parameter 'shop' is not assigned and could be declared final
+src/controller/SerializerController.java:121:	Parameter 'map' is not assigned and could be declared final
+src/model/GarmentImpl.java:22:	Private field 'codeNum' could be made final; it is only initialized in the declaration or constructor.
+src/model/GarmentImpl.java:24:	Parameter 'URI' is not assigned and could be declared final
+src/model/GarmentImpl.java:24:	Parameter 'brand' is not assigned and could be declared final
+src/model/GarmentImpl.java:24:	Parameter 'codeNum' is not assigned and could be declared final
+src/model/GarmentImpl.java:24:	Parameter 'discount' is not assigned and could be declared final
+src/model/GarmentImpl.java:24:	Parameter 'name' is not assigned and could be declared final
+src/model/GarmentImpl.java:24:	Parameter 'price' is not assigned and could be declared final
+src/model/GarmentImpl.java:24:	Parameter 'shelfN' is not assigned and could be declared final
+src/model/GarmentImpl.java:24:	Parameter 'size' is not assigned and could be declared final
+src/model/GarmentImpl.java:24:	Parameter 'type' is not assigned and could be declared final
+src/model/GarmentImpl.java:90:	Parameter 'name' is not assigned and could be declared final
+src/model/GarmentImpl.java:96:	Parameter 'path' is not assigned and could be declared final
+src/model/GarmentImpl.java:101:	Parameter 'dress' is not assigned and could be declared final
+src/model/GarmentImpl.java:107:	Parameter 'fPrice' is not assigned and could be declared final
+src/model/GarmentImpl.java:112:	Parameter 'brand' is not assigned and could be declared final
+src/model/GarmentImpl.java:117:	Parameter 'size' is not assigned and could be declared final
+src/model/GarmentImpl.java:123:	Parameter 'b' is not assigned and could be declared final
+src/model/GarmentImpl.java:129:	Parameter 'nShelf' is not assigned and could be declared final
+src/model/ShelfImpl.java:16:	Parameter 'n' is not assigned and could be declared final
+src/model/ShelfImpl.java:16:	Parameter 'pX' is not assigned and could be declared final
+src/model/ShelfImpl.java:16:	Parameter 'pY' is not assigned and could be declared final
+src/model/ShelfImpl.java:29:	Parameter 'n' is not assigned and could be declared final
+src/model/ShelfImpl.java:47:	Parameter 'nX' is not assigned and could be declared final
+src/model/ShelfImpl.java:47:	Parameter 'nY' is not assigned and could be declared final
+src/speech/controller/Speech_ControllerImpl.java:11:	A class which only has private constructors should be final
+src/speech/controller/Speech_ControllerImpl.java:33:	Parameter 'model' is not assigned and could be declared final
+src/utilities/DressSize.java:11:	Parameter 'word' is not assigned and could be declared final
+src/utilities/DressSize.java:27:	Local variable 'ds' could be declared final
+src/utilities/DressSize.java:35:	Parameter 'word' is not assigned and could be declared final
+src/utilities/ShopElement.java:21:	Parameter 'angle' is not assigned and could be declared final
+src/utilities/TypeDress.java:16:	Parameter 'word' is not assigned and could be declared final
+src/utilities/TypeDress.java:30:	Local variable 'td' could be declared final
+src/utilities/TypeDress.java:37:	Parameter 'word' is not assigned and could be declared final
+src/view/login/LoginController.java:61:	Parameter 'event' is not assigned and could be declared final
+src/view/menu/MenuController.java:44:	Local variable 'transition' could be declared final
+src/view/menu/MenuController.java:49:	Local variable 'scene' could be declared final
+src/view/menu/MenuController.java:50:	Local variable 'root' could be declared final
+src/view/shopcreator/ShopMapImpl.java:7:	A class which only has private constructors should be final
+src/view/shopcreator/ShopMapImpl.java:56:	Parameter 'elem' is not assigned and could be declared final
+src/view/shopcreator/ShopMapImpl.java:56:	Parameter 'x' is not assigned and could be declared final
+src/view/shopcreator/ShopMapImpl.java:56:	Parameter 'y' is not assigned and could be declared final
+src/view/shopcreator/ShopMapImpl.java:63:	Parameter 'x' is not assigned and could be declared final
+src/view/shopcreator/ShopMapImpl.java:63:	Parameter 'y' is not assigned and could be declared final
+src/view/shopcreator/ShopMapImpl.java:77:	Parameter 'x' is not assigned and could be declared final
+src/view/shopcreator/ShopMapImpl.java:77:	Parameter 'y' is not assigned and could be declared final
+src/view/shopcreator/ShopMapImpl.java:84:	Parameter 'angle' is not assigned and could be declared final
+src/view/shopcreator/ShopMapImpl.java:84:	Parameter 'x' is not assigned and could be declared final
+src/view/shopcreator/ShopMapImpl.java:84:	Parameter 'y' is not assigned and could be declared final
+src/view/sidebar/SidebarController.java:35:	Parameter 'event' is not assigned and could be declared final
+src/view/sidebar/SidebarController.java:45:	Parameter 'event' is not assigned and could be declared final
+src/view/sidebar/SidebarController.java:50:	Parameter 'event' is not assigned and could be declared final
+src/view/sidebar/SidebarController.java:56:	Parameter 'event' is not assigned and could be declared final
+src/view/speech/SpeechController.java:29:	Parameter 'output' is not assigned and could be declared final
+src/view/speech/SpeechController.java:38:	Local variable 'stage' could be declared final
+
+Complex code: 0
+
+Concurrency issues: 0
+
+Testing issues: 0
+
+Android-specific issues: 0
+
+Javadoc issues: 0
+
+Bad indentation: 0
+
+Inconsistent spacing: 0
+
+Minor issues: 1
+src/controller/MapController.java:35:	Consider using varargs for methods or constructors which take an array the last parameter.
+
+Other errors: 7
+src/controller/SerializerController.java:59:	Avoid printStackTrace(); use a logger call instead.
+src/controller/SerializerController.java:61:	Avoid printStackTrace(); use a logger call instead.
+src/controller/SerializerController.java:84:	Avoid printStackTrace(); use a logger call instead.
+src/controller/SerializerController.java:101:	Avoid printStackTrace(); use a logger call instead.
+src/controller/SerializerController.java:103:	Avoid printStackTrace(); use a logger call instead.
+src/controller/SerializerController.java:126:	Avoid printStackTrace(); use a logger call instead.
+src/view/menu/MenuController.java:41:	Avoid printStackTrace(); use a logger call instead.
+
